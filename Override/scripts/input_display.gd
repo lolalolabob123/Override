@@ -1,0 +1,148 @@
+extends Control
+
+const KEY_SIZE: Vector2 = Vector2(36, 36)
+
+const ACTIVE_COLOR: Color = Color("#39d9b0")
+const INACTIVE_COLOR: Color = Color("#303840")
+const BORDER_COLOR: Color = Color("#626c76")
+const BACKGROUND_COLOR: Color = Color("#171c21")
+
+var mouse_motion: Vector2 = Vector2.ZERO
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	custom_minimum_size = Vector2(284, 172)
+
+
+func _process(delta: float) -> void:
+	mouse_motion = mouse_motion.lerp(
+		Vector2.ZERO,
+		1.0 - exp(-12.0 * delta)
+	)
+
+	queue_redraw()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			mouse_motion += event.relative
+
+
+func _draw() -> void:
+	draw_rect(
+		Rect2(Vector2.ZERO, Vector2(284, 172)),
+		BACKGROUND_COLOR
+	)
+
+	# Movement keys
+	draw_key("W", "move_forward", Vector2(50, 10))
+	draw_key("A", "move_left", Vector2(10, 50))
+	draw_key("S", "move_backward", Vector2(50, 50))
+	draw_key("D", "move_right", Vector2(90, 50))
+
+	# Jumping and sliding
+	draw_key(
+		"CTRL", "slide",
+		Vector2(10, 90), Vector2(48, 36)
+	)
+
+	draw_key(
+		"SPACE", "jump",
+		Vector2(62, 90), Vector2(104, 36)
+	)
+
+	# Restart controls
+	draw_key("R", "restart_race", Vector2(130, 10))
+	draw_key("T", "restart_checkpoint", Vector2(130, 50))
+
+	# Mouse buttons
+	draw_key("LMB", "fire", Vector2(180, 10), Vector2(44, 36))
+	draw_key("RMB", "grapple", Vector2(230, 10), Vector2(44, 36))
+
+	# Mouse movement
+	draw_mouse_motion()
+
+
+func draw_key(
+	key_text: String,
+	action: String,
+	key_position: Vector2,
+	key_size: Vector2 = KEY_SIZE
+) -> void:
+	var pressed: bool = Input.is_action_pressed(action)
+
+	var background: Color = (
+		ACTIVE_COLOR if pressed else INACTIVE_COLOR
+	)
+
+	var text_color: Color = (
+		Color("#102c26") if pressed else Color.WHITE
+	)
+
+	var rect := Rect2(key_position, key_size)
+
+	draw_rect(rect, background)
+	draw_rect(rect, BORDER_COLOR, false, 1.0)
+
+	var font: Font = ThemeDB.fallback_font
+	var font_size: int = 13
+
+	var text_size := font.get_string_size(
+		key_text,
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		font_size
+	)
+
+	var text_position := key_position + Vector2(
+		(key_size.x - text_size.x) / 2.0,
+		(key_size.y + font.get_ascent(font_size)
+			- font.get_descent(font_size)) / 2.0
+	)
+
+	draw_string(
+		font,
+		text_position,
+		key_text,
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		font_size,
+		text_color
+	)
+
+
+func draw_mouse_motion() -> void:
+	var center := Vector2(227, 101)
+	var radius: float = 36.0
+
+	draw_circle(center, radius, INACTIVE_COLOR)
+	draw_arc(center, radius, 0.0, TAU, 48, BORDER_COLOR, 1.0)
+
+	draw_line(
+		center - Vector2(radius, 0),
+		center + Vector2(radius, 0),
+		BORDER_COLOR
+	)
+
+	draw_line(
+		center - Vector2(0, radius),
+		center + Vector2(0, radius),
+		BORDER_COLOR
+	)
+
+	var offset := (mouse_motion * 0.35).limit_length(radius - 5.0)
+
+	draw_line(center, center + offset, ACTIVE_COLOR, 2.0)
+	draw_circle(center + offset, 5.0, ACTIVE_COLOR)
+
+	draw_string(
+		ThemeDB.fallback_font,
+		Vector2(180, 153),
+		"MOUSE MOTION",
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		12,
+		Color.WHITE
+	)

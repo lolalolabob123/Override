@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dr02qkfhem2s5"]
+
+[ext_resource type="Script" uid="uid://ru8qmp8apgaq" path="res://scripts/debug_hud.gd" id="1_b7bo0"]
+[ext_resource type="PackedScene" uid="uid://b0opo0hdxfyri" path="res://scenes/ui/input_display.tscn" id="2_j6o1s"]
+
+[node name="DebugHud" type="CanvasLayer" unique_id=288896886]
+script = ExtResource("1_b7bo0")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=369013107]
+custom_minimum_size = Vector2(0, 230)
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 56.0
+offset_bottom = 174.0
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=149567500]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Stats" type="VBoxContainer" parent="Panel/Margin" unique_id=409038200]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Panel/Margin/Stats" unique_id=1994596013]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "MOVEMENT DEBUG"
+
+[node name="Speed" type="Label" parent="Panel/Margin/Stats" unique_id=984725015]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "	0.0 km/h"
+
+[node name="HorizontalSpeed" type="Label" parent="Panel/Margin/Stats" unique_id=2054359033]
+layout_mode = 2
+text = "	Horizontal: 0.00 m/s"
+
+[node name="VerticalSpeed" type="Label" parent="Panel/Margin/Stats" unique_id=28751219]
+layout_mode = 2
+text = "Vertical: 0.00 m/s"
+
+[node name="PeakSpeed" type="Label" parent="Panel/Margin/Stats" unique_id=1371324723]
+layout_mode = 2
+text = "Peak: 0.0 km/h"
+
+[node name="MovementState" type="Label" parent="Panel/Margin/Stats" unique_id=1482847598]
+layout_mode = 2
+text = "	State: GROUNDED"
+
+[node name="InputDisplay" parent="." unique_id=1932787231 instance=ExtResource("2_j6o1s")]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -188.0
+offset_right = 300.0
+offset_bottom = -16.0
+grow_vertical = 0

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bg6c1mpov7yrq"]
+
+[ext_resource type="PackedScene" uid="uid://cep7nwh20bi7f" path="res://scenes/player/player.tscn" id="1_vi4pi"]
+[ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="2_f8q6g"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f8q6g"]
+
+[sub_resource type="Sky" id="Sky_vi4pi"]
+sky_material = SubResource("ProceduralSkyMaterial_f8q6g")
+
+[sub_resource type="Environment" id="Environment_btvvb"]
+background_mode = 2
+sky = SubResource("Sky_vi4pi")
+
+[node name="MovementTest" type="Node3D" unique_id=729035365]
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=1443962818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(200, 1, 200)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=885443928]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1204789706]
+environment = SubResource("Environment_btvvb")
+
+[node name="Player" parent="." unique_id=1643768163 instance=ExtResource("1_vi4pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0.1, 40)
+
+[node name="DebugHud" parent="." unique_id=288896886 node_paths=PackedStringArray("player") instance=ExtResource("2_f8q6g")]
+player = NodePath("../Player")
+
+[node name="TestBuildings" type="Node3D" parent="." unique_id=619763133]
+
+[node name="Building1" type="CSGBox3D" parent="TestBuildings" unique_id=321603975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 4, -20)
+use_collision = true
+size = Vector3(20, 8, 30)
+
+[node name="Building2" type="CSGBox3D" parent="TestBuildings" unique_id=1290457039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6, -20)
+use_collision = true
+size = Vector3(20, 12, 30)
+
+[node name="Building3" type="CSGBox3D" parent="TestBuildings" unique_id=2054434674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, 20)
+use_collision = true
+size = Vector3(20, 10, 30)
+
+[node name="Building4" type="CSGBox3D" parent="TestBuildings" unique_id=149219352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, 20)
+use_collision = true
+size = Vector3(20, 6, 30)

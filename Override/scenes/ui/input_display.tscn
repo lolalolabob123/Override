@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b0opo0hdxfyri"]
+
+[ext_resource type="Script" uid="uid://dexeshaor386y" path="res://scripts/input_display.gd" id="1_qx0ly"]
+
+[node name="InputDisplay" type="Control" unique_id=1932787231]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_qx0ly")
