@@ -1,12 +1,20 @@
 [gd_scene format=3 uid="uid://cep7nwh20bi7f"]
 
 [ext_resource type="Script" uid="uid://dw3r75nu7qffa" path="res://scripts/player.gd" id="1_8afob"]
+[ext_resource type="AudioStream" uid="uid://iejdf4gnoa80" path="res://assets/audio/movement/slide.wav" id="2_dovo2"]
+[ext_resource type="AudioStream" uid="uid://bfr4mocw53726" path="res://assets/audio/movement/wind.wav" id="3_gmlin"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0gddg"]
 radius = 0.4
 height = 1.8
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vpnm2"]
+radius = 0.4
+height = 1.8
+
 [node name="Player" type="CharacterBody3D" unique_id=1643768163]
+floor_constant_speed = true
+floor_snap_length = 0.4
 script = ExtResource("1_8afob")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1585815808]
@@ -20,3 +28,51 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 current = true
 fov = 90.0
 far = 1000.0
+
+[node name="GrappleRay" type="RayCast3D" parent="Head/Camera" unique_id=1622327302]
+target_position = Vector3(0, 0, -40)
+
+[node name="MovementAudio" type="Node" parent="." unique_id=120880126]
+
+[node name="SlideAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1898022240]
+stream = ExtResource("2_dovo2")
+volume_db = -12.0
+
+[node name="WindAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1591622850]
+stream = ExtResource("3_gmlin")
+volume_db = -60.0
+
+[node name="StandCheck" type="ShapeCast3D" parent="." unique_id=1067752017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_vpnm2")
+target_position = Vector3(0, 0, 0)
+
+[node name="EdgeDetector" type="Node3D" parent="." unique_id=540235638]
+
+[node name="CentreRay" type="RayCast3D" parent="EdgeDetector" unique_id=830711395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+target_position = Vector3(0, -0.8, 0)
+
+[node name="LeftRay" type="RayCast3D" parent="EdgeDetector" unique_id=279250866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.3, 0)
+target_position = Vector3(0, -0.8, 0)
+
+[node name="RightRay" type="RayCast3D" parent="EdgeDetector" unique_id=817643132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, 0)
+target_position = Vector3(0, -0.8, 0)
+
+[node name="FrontLeftRay" type="RayCast3D" parent="EdgeDetector" unique_id=872436142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.3, -0.4)
+target_position = Vector3(0, -0.8, 0)
+
+[node name="FrontRightRay" type="RayCast3D" parent="EdgeDetector" unique_id=573113516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, -0.4)
+target_position = Vector3(0, -0.8, 0)
+
+[node name="RearLeftRay" type="RayCast3D" parent="EdgeDetector" unique_id=1416875031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.3, 0.4)
+target_position = Vector3(0, -0.8, 0)
+
+[node name="RearRightRay" type="RayCast3D" parent="EdgeDetector" unique_id=1009802627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, 0.4)
+target_position = Vector3(0, -0.8, 0)

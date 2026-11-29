@@ -2,11 +2,15 @@ extends CharacterBody3D
 
 @export_group("Movement")
 @export var move_speed: float = 16.0
-@export var ground_acceleration: float = 16.0
-@export var ground_deceleration: float = 12.0
+@export var ground_acceleration: float = 24.0
+@export var ground_deceleration: float = 32.0
 @export var gravity: float = 9.8
-@export var ground_turn_speed: float = 3.0
-@export var sharp_turn_braking: float = 10.0
+
+@export var ground_turn_speed: float = 5.0
+@export var sharp_turn_braking: float = 30.0
+
+@export var precision_speed: float = 6.0
+@export var precision_acceleration: float = 45.0
 
 @export_group("Jumping")
 @export var jump_velocity: float = 6.0
@@ -16,22 +20,115 @@ extends CharacterBody3D
 @export_group("Sliding")
 @export var slide_min_speed: float = 8.0
 @export var slide_stop_speed: float = 3.0
-@export var slide_friction: float = 2.0
 @export var slide_turn_speed: float = 1.0
+@export var slide_friction: float = 2.0
+
+@export var slide_boost_multiplier: float = 1.3
+@export var slide_boost_duration: float = 0.3
+@export var slide_preserve_duration: float = 0.3
+@export var slide_speed_limit: float = 25.0
+@export var slide_boost_cooldown: float = 0.0
+
+@export_group("Camera Effects")
+@export var standing_camera_height: float = 1.6
+@export var sliding_camera_height: float = 0.7
+
+@export var normal_fov: float = 90.0
+@export var sliding_fov: float = 100.0
+
+@export var slide_camera_tilt: float = 3.0
+@export var camera_transition_speed: float = 12.0
+
+@export_group("Movement Audio")
+@export var slide_min_volume: float = -30.0
+@export var slide_max_volume: float = -18.0
+@export var slide_min_pitch: float = 0.85
+@export var slide_max_pitch: float = 1.05
+@export var audio_transition_speed: float = 12.0
+
+@export_group("Wind Audio")
+@export var wind_start_speed: float = 5.5
+@export var wind_max_speed: float = 25.0
+@export var wind_min_volume: float = -40.0
+@export var wind_max_volume: float = -16.0
+@export var wind_min_pitch: float = 0.85
+@export var wind_max_pitch: float = 1.15
+@export var wind_transition_speed: float = 5.0
+
+@export_group("Collision")
+@export var standing_height: float = 1.8
+@export var sliding_height: float = 1.0
+
+@export_group("Slopes")
+@export var slope_min_angle: float = 3.0
+
+@export var running_slope_acceleration: float = 12.0
+@export var running_slope_speed_limit: float = 22.0
+
+@export var sliding_slope_acceleration: float = 32.0
+@export var sliding_slope_speed_limit: float = 35.0
+
+@export_group("Edge Grinding")
+@export var edge_min_speed: float = 12.0
+@export var edge_acceleration: float = 14.0
+@export var edge_speed_limit: float = 40.0
+
+@export_group("Grappling")
+@export var grapple_range: float = 40.0
 
 var is_sliding: bool = false
+var slide_time: float = 0.0
+var slide_entry_speed: float = 0.0
+var slide_target_speed: float = 0.0
+var slide_cooldown_remaining: float = 0.0
+var detected_edge: String = "NONE"
+var edge_debug: String = ""
+var is_crouched: bool = false
+var is_grinding: bool = false
+var spawn_transform: Transform3D
+var can_grapple: bool = false
+var grapple_target: Vector3 = Vector3.ZERO
+var grapple_distance: float = 0.0
 
 @export var mouse_sensitivity: float = 0.002
 
-var spawn_transform: Transform3D
-
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
+@onready var slide_audio: AudioStreamPlayer = $MovementAudio/SlideAudio
+@onready var wind_audio: AudioStreamPlayer = $MovementAudio/WindAudio
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var stand_check: ShapeCast3D = $StandCheck
+@onready var edge_detector: Node3D = $EdgeDetector
+@onready var centre_ray: RayCast3D = $EdgeDetector/CentreRay
+@onready var left_ray: RayCast3D = $EdgeDetector/LeftRay
+@onready var right_ray: RayCast3D = $EdgeDetector/RightRay
+@onready var front_left_ray: RayCast3D = $EdgeDetector/FrontLeftRay
+@onready var front_right_ray: RayCast3D = $EdgeDetector/FrontRightRay
+@onready var rear_left_ray: RayCast3D = $EdgeDetector/RearLeftRay
+@onready var rear_right_ray: RayCast3D = $EdgeDetector/RearRightRay
+@onready var grapple_ray: RayCast3D = $Head/Camera/GrappleRay
 
 
 func _ready() -> void:
 	spawn_transform = global_transform
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	collision_shape.shape = collision_shape.shape.duplicate()
+	
+	centre_ray.add_exception(self)
+	left_ray.add_exception(self)
+	right_ray.add_exception(self)
+	front_left_ray.add_exception(self)
+	front_right_ray.add_exception(self)
+	rear_left_ray.add_exception(self)
+	rear_right_ray.add_exception(self)
+	
+	grapple_ray.add_exception(self)
+	grapple_ray.target_position = Vector3(
+		0.0,
+		0.0,
+		-grapple_range
+	)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -62,10 +159,13 @@ func _physics_process(delta: float) -> void:
 		return
 
 	apply_gravity(delta)
-	update_slide_state()
+	update_slide_state(delta)
 	handle_movement(delta)
 	handle_jump()
+	update_posture()
 	move_and_slide()
+	update_edge_detection()
+	update_grapple_target()
 
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
@@ -73,6 +173,9 @@ func apply_gravity(delta: float) -> void:
 
 func handle_jump() -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
+		if (is_crouched or is_sliding) and not can_stand():
+			return
+
 		is_sliding = false
 		velocity.y = jump_velocity
 
@@ -125,6 +228,7 @@ func handle_ground_movement(
 	delta: float
 ) -> Vector3:
 
+	# Brake when no movement input is held.
 	if direction == Vector3.ZERO:
 		return horizontal_velocity.move_toward(
 			Vector3.ZERO,
@@ -133,13 +237,30 @@ func handle_ground_movement(
 
 	var speed: float = horizontal_velocity.length()
 
-	if speed < 0.01:
-		return direction * ground_acceleration * delta
+	# Responsive movement at lower speeds.
+	if speed < precision_speed:
+		var new_velocity := horizontal_velocity.move_toward(
+			direction * move_speed,
+			precision_acceleration * delta
+		)
+
+		return apply_slope_acceleration(
+			new_velocity,
+			delta
+		)
 
 	var current_direction := horizontal_velocity.normalized()
 
-	var alignment: float = current_direction.dot(direction)
+	var alignment := current_direction.dot(direction)
 
+	# Actively brake when opposing current momentum.
+	if alignment < -0.5:
+		return horizontal_velocity.move_toward(
+			Vector3.ZERO,
+			sharp_turn_braking * delta
+		)
+
+	# Rotate towards the desired movement direction.
 	var current_2d := Vector2(
 		current_direction.x,
 		current_direction.z
@@ -150,8 +271,8 @@ func handle_ground_movement(
 		direction.z
 	)
 
-	var turn_angle: float = current_2d.angle_to(target_2d)
-	var max_turn: float = ground_turn_speed * delta
+	var turn_angle := current_2d.angle_to(target_2d)
+	var max_turn := ground_turn_speed * delta
 
 	var new_2d := current_2d.rotated(
 		clampf(turn_angle, -max_turn, max_turn)
@@ -163,12 +284,15 @@ func handle_ground_movement(
 		new_2d.y
 	).normalized()
 
-	if alignment < 0.0:
+	# Reduce speed during sharper directional changes.
+	if alignment < 0.5:
 		speed = move_toward(
 			speed,
 			0.0,
-			sharp_turn_braking * -alignment * delta
+			sharp_turn_braking * (0.5 - alignment) * delta
 		)
+
+	# Accelerate without removing boosted momentum.
 	elif speed < move_speed:
 		speed = move_toward(
 			speed,
@@ -176,13 +300,39 @@ func handle_ground_movement(
 			ground_acceleration * delta
 		)
 
-	return new_direction * speed
+	return apply_slope_acceleration(
+		new_direction * speed,
+		delta
+	)
+
 
 func respawn() -> void:
 	global_transform = spawn_transform
 	velocity = Vector3.ZERO
 	head.rotation = Vector3.ZERO
+
 	is_sliding = false
+	slide_time = 0.0
+	slide_entry_speed = 0.0
+	slide_target_speed = 0.0
+	slide_cooldown_remaining = 0.0
+	
+	head.position.y = standing_camera_height
+	camera.fov = normal_fov
+	camera.rotation.z = 0.0
+	
+	slide_audio.stop()
+	slide_audio.volume_db = -60.0
+	slide_audio.pitch_scale = 1.0
+	
+	wind_audio.stop()
+	wind_audio.volume_db = wind_min_volume
+	wind_audio.pitch_scale = wind_min_pitch
+	
+	set_crouched(false)
+	
+	detected_edge = "NONE"
+	is_grinding = false
 
 func handle_air_movement(
 	horizontal_velocity: Vector3,
@@ -232,7 +382,12 @@ func handle_air_movement(
 
 	return new_direction * speed
 
-func update_slide_state() -> void:
+func update_slide_state(delta: float) -> void:
+	slide_cooldown_remaining = maxf(
+		0.0,
+		slide_cooldown_remaining - delta
+	)
+
 	var horizontal_speed := Vector2(
 		velocity.x,
 		velocity.z
@@ -245,8 +400,10 @@ func update_slide_state() -> void:
 	if is_sliding:
 		if horizontal_speed <= slide_stop_speed:
 			is_sliding = false
+
 	elif horizontal_speed >= slide_min_speed:
-		is_sliding = true
+		start_slide(horizontal_speed)
+
 
 func handle_slide_movement(
 	horizontal_velocity: Vector3,
@@ -285,10 +442,393 @@ func handle_slide_movement(
 			new_2d.y
 		).normalized()
 
-	speed = move_toward(
-		speed,
-		0.0,
-		slide_friction * delta
+	slide_time += delta
+
+	if slide_time <= slide_boost_duration:
+		var boost_acceleration: float = (
+			(slide_target_speed - slide_entry_speed)
+			/ slide_boost_duration
+		)
+
+		if speed < slide_target_speed:
+			speed = minf(
+				speed + boost_acceleration * delta,
+				slide_target_speed
+			)
+
+	elif slide_time > slide_boost_duration + slide_preserve_duration:
+		speed = move_toward(
+			speed,
+			0.0,
+			slide_friction * delta
+		)
+
+	var final_velocity := current_direction * speed
+
+	final_velocity = apply_slope_acceleration(
+		final_velocity,
+		delta
 	)
 
-	return current_direction * speed
+	final_velocity = apply_edge_acceleration(
+		final_velocity,
+		delta
+	)
+
+	return final_velocity
+
+func start_slide(horizontal_speed: float) -> void:
+	is_sliding = true
+	slide_time = 0.0
+	slide_entry_speed = horizontal_speed
+	slide_target_speed = horizontal_speed
+	
+	if slide_cooldown_remaining <= 0.0:
+		slide_target_speed = maxf(
+			horizontal_speed,
+			minf(
+				horizontal_speed * slide_boost_multiplier,
+				slide_speed_limit
+			)
+		)
+		
+		slide_cooldown_remaining = slide_boost_cooldown
+
+func update_camera_effects(delta: float) -> void:
+	var target_height: float = (
+		sliding_camera_height if is_crouched
+		else standing_camera_height
+	)
+
+	var target_fov: float = (
+		sliding_fov if is_sliding
+		else normal_fov
+	)
+
+	var target_tilt: float = (
+		deg_to_rad(slide_camera_tilt) if is_sliding
+		else 0.0
+	)
+
+	var weight: float = (
+		1.0 - exp(-camera_transition_speed * delta)
+	)
+
+	head.position.y = lerpf(
+		head.position.y,
+		target_height,
+		weight
+	)
+
+	camera.fov = lerpf(
+		camera.fov,
+		target_fov,
+		weight
+	)
+
+	camera.rotation.z = lerpf(
+		camera.rotation.z,
+		target_tilt,
+		weight
+	)
+
+func _process(delta: float) -> void:
+	update_camera_effects(delta)
+	update_slide_audio(delta)
+	update_wind_audio(delta)
+
+func update_slide_audio(delta: float) -> void:
+	var speed := Vector2(
+		velocity.x,
+		velocity.z
+	).length()
+
+	var speed_ratio := clampf(
+		speed / slide_speed_limit,
+		0.0,
+		1.0
+	)
+
+	var target_volume: float = -60.0
+	var target_pitch: float = 1.0
+
+	if is_sliding:
+		target_volume = lerpf(
+			slide_min_volume,
+			slide_max_volume,
+			speed_ratio
+		)
+
+		target_pitch = lerpf(
+			slide_min_pitch,
+			slide_max_pitch,
+			speed_ratio
+		)
+
+		if not slide_audio.playing:
+			slide_audio.volume_db = -60.0
+			slide_audio.play()
+
+	var weight := 1.0 - exp(
+		-audio_transition_speed * delta
+	)
+
+	slide_audio.volume_db = lerpf(
+		slide_audio.volume_db,
+		target_volume,
+		weight
+	)
+
+	slide_audio.pitch_scale = lerpf(
+		slide_audio.pitch_scale,
+		target_pitch,
+		weight
+	)
+
+	if not is_sliding and slide_audio.volume_db <= -55.0:
+		slide_audio.stop()
+
+func update_wind_audio(delta: float) -> void:
+	var speed := Vector2(
+		velocity.x,
+		velocity.z
+	).length()
+
+	var speed_ratio := clampf(
+		inverse_lerp(
+			wind_start_speed,
+			wind_max_speed,
+			speed
+		),
+		0.0,
+		1.0
+	)
+
+	var target_volume := lerpf(
+		wind_min_volume,
+		wind_max_volume,
+		speed_ratio
+	)
+
+	var target_pitch := lerpf(
+		wind_min_pitch,
+		wind_max_pitch,
+		speed_ratio
+	)
+
+	var weight := 1.0 - exp(
+		-wind_transition_speed * delta
+	)
+
+	if speed > wind_start_speed and not wind_audio.playing:
+		wind_audio.volume_db = wind_min_volume
+		wind_audio.play()
+
+	wind_audio.volume_db = lerpf(
+		wind_audio.volume_db,
+		target_volume,
+		weight
+	)
+
+	wind_audio.pitch_scale = lerpf(
+		wind_audio.pitch_scale,
+		target_pitch,
+		weight
+	)
+
+	if speed <= wind_start_speed and wind_audio.volume_db <= wind_min_volume + 2.0:
+		wind_audio.stop()
+
+func set_crouched(crouched: bool) -> void:
+	is_crouched = crouched
+
+	var target_height: float = (
+		sliding_height if is_crouched
+		else standing_height
+	)
+
+	var capsule := collision_shape.shape as CapsuleShape3D
+
+	capsule.height = target_height
+	collision_shape.position.y = target_height / 2.0
+
+func update_posture() -> void:
+	if is_sliding:
+		if not is_crouched:
+			set_crouched(true)
+
+	elif is_crouched and can_stand():
+		set_crouched(false)
+
+func can_stand() -> bool:
+	stand_check.force_shapecast_update()
+	return not stand_check.is_colliding()
+
+func apply_slope_acceleration(
+	horizontal_velocity: Vector3,
+	delta: float
+) -> Vector3:
+
+	if not is_on_floor():
+		return horizontal_velocity
+
+	var floor_normal := get_floor_normal()
+
+	var slope_angle := rad_to_deg(
+		floor_normal.angle_to(Vector3.UP)
+	)
+
+	if slope_angle < slope_min_angle:
+		return horizontal_velocity
+
+	var downhill := Vector3.DOWN.slide(floor_normal)
+	downhill.y = 0.0
+
+	var slope_strength := downhill.length()
+
+	if slope_strength < 0.001:
+		return horizontal_velocity
+
+	var downhill_direction := downhill.normalized()
+	var speed := horizontal_velocity.length()
+
+	if speed < 0.01:
+		return horizontal_velocity
+
+	var movement_direction := horizontal_velocity.normalized()
+
+	var alignment := maxf(
+		movement_direction.dot(downhill_direction),
+		0.0
+	)
+
+	var acceleration_strength := (
+		sliding_slope_acceleration if is_sliding
+		else running_slope_acceleration
+	)
+
+	var speed_limit := (
+		sliding_slope_speed_limit if is_sliding
+		else running_slope_speed_limit
+	)
+
+	var acceleration := (
+		acceleration_strength
+		* slope_strength
+		* alignment
+	)
+
+	if speed < speed_limit:
+		speed = minf(
+			speed + acceleration * delta,
+			speed_limit
+		)
+
+	return movement_direction * speed
+
+func update_edge_detection() -> void:
+	detected_edge = "NONE"
+	is_grinding = false
+	edge_debug = "Not grounded"
+
+	if not is_on_floor() or not is_sliding:
+		return
+
+	var horizontal_velocity := Vector3(
+		velocity.x,
+		0.0,
+		velocity.z
+	)
+
+	if horizontal_velocity.length() < maxf(edge_min_speed, 0.1):
+		return
+
+	edge_detector.look_at(
+		edge_detector.global_position
+		+ horizontal_velocity.normalized(),
+		Vector3.UP
+	)
+
+	centre_ray.force_raycast_update()
+	left_ray.force_raycast_update()
+	right_ray.force_raycast_update()
+
+	front_left_ray.force_raycast_update()
+	front_right_ray.force_raycast_update()
+	rear_left_ray.force_raycast_update()
+	rear_right_ray.force_raycast_update()
+	
+	edge_debug = "C:%s L:%s R:%s\nFL:%s FR:%s RL:%s RR:%s" % [
+	int(centre_ray.is_colliding()),
+	int(left_ray.is_colliding()),
+	int(right_ray.is_colliding()),
+	int(front_left_ray.is_colliding()),
+	int(front_right_ray.is_colliding()),
+	int(rear_left_ray.is_colliding()),
+	int(rear_right_ray.is_colliding())
+	]
+
+	var centre_ground := centre_ray.is_colliding()
+	var left_ground := left_ray.is_colliding()
+	var right_ground := right_ray.is_colliding()
+
+	if not centre_ground:
+		return
+
+	if left_ground and not right_ground:
+		detected_edge = "RIGHT"
+
+		is_grinding = (
+			front_left_ray.is_colliding()
+			and rear_left_ray.is_colliding()
+			and not front_right_ray.is_colliding()
+			and not rear_right_ray.is_colliding()
+		)
+
+	elif right_ground and not left_ground:
+		detected_edge = "LEFT"
+
+		is_grinding = (
+			front_right_ray.is_colliding()
+			and rear_right_ray.is_colliding()
+			and not front_left_ray.is_colliding()
+			and not rear_left_ray.is_colliding()
+		)
+
+func apply_edge_acceleration(
+	horizontal_velocity: Vector3,
+	delta: float
+) -> Vector3:
+
+	if not is_grinding or not is_sliding or not is_on_floor():
+		return horizontal_velocity
+
+	var speed := horizontal_velocity.length()
+
+	if speed < edge_min_speed or speed < 0.01:
+		return horizontal_velocity
+
+	if speed >= edge_speed_limit:
+		return horizontal_velocity
+
+	var new_speed := minf(
+		speed + edge_acceleration * delta,
+		edge_speed_limit
+	)
+
+	return horizontal_velocity.normalized() * new_speed
+
+func update_grapple_target() -> void:
+	grapple_ray.force_raycast_update()
+
+	can_grapple = grapple_ray.is_colliding()
+
+	if can_grapple:
+		grapple_target = grapple_ray.get_collision_point()
+
+		grapple_distance = camera.global_position.distance_to(
+			grapple_target
+		)
+	else:
+		grapple_target = Vector3.ZERO
+		grapple_distance = 0.0

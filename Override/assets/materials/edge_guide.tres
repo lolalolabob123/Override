@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2fdj3m6ivxi2"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_42v6a"]
+
+[resource]
+resource_name = "EdgeMaterial"
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(0.9490196, 0.9764706, 0, 1)
+emission_texture = SubResource("CanvasTexture_42v6a")

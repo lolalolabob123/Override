@@ -50,6 +50,13 @@ text = "Peak: 0.0 km/h"
 layout_mode = 2
 text = "	State: GROUNDED"
 
+[node name="EdgeState" type="Label" parent="Panel/Margin/Stats" unique_id=447771757]
+layout_mode = 2
+text = "NONE"
+
+[node name="GrappleState" type="Label" parent="Panel/Margin/Stats" unique_id=1875314627]
+layout_mode = 2
+
 [node name="InputDisplay" parent="." unique_id=1932787231 instance=ExtResource("2_j6o1s")]
 anchors_preset = -1
 anchor_top = 1.0
