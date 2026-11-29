@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://d4haarhviq2pv"]
+
+[ext_resource type="Script" uid="uid://erboucgiicf4" path="res://scripts/race_results.gd" id="1_anqqs"]
+
+[node name="RaceResults" type="CanvasLayer" unique_id=1160389673]
+script = ExtResource("1_anqqs")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1535129161]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -20.0
+offset_right = -180.0
+offset_bottom = 180.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=1220234747]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin" unique_id=646673107]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Margin/Content" unique_id=1928468449]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "RACE COMPLETE"
+
+[node name="FinalTimeTitle" type="Label" parent="Panel/Margin/Content" unique_id=1591046434]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "FINAL TIME"
+
+[node name="FinalTime" type="Label" parent="Panel/Margin/Content" unique_id=1045725165]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "	00:00.000"
+
+[node name="Seperator" type="HSeparator" parent="Panel/Margin/Content" unique_id=128915025]
+layout_mode = 2
+
+[node name="LapTimes" type="VBoxContainer" parent="Panel/Margin/Content" unique_id=70755589]
+layout_mode = 2
+
+[node name="Seperator2" type="HSeparator" parent="Panel/Margin/Content" unique_id=1942966447]
+layout_mode = 2
+
+[node name="FastestLap" type="Label" parent="Panel/Margin/Content" unique_id=1501924464]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.9098039, 0.5294118, 1)
+theme_override_font_sizes/font_size = 14
+text = "	FASTEST LAP: --"
+
+[node name="PersonalBest" type="Label" parent="Panel/Margin/Content" unique_id=2044963477]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "	PERSONAL BEST: --"
+
+[node name="TimeDifference" type="Label" parent="Panel/Margin/Content" unique_id=1617655251]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "	NEW PERSONAL BEST"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RestartHint" type="Label" parent="Panel/Margin/Content" unique_id=315137730]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "	[R] Restart race"

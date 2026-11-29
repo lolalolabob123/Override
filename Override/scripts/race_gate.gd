@@ -3,7 +3,8 @@ extends Area3D
 enum GateType {
 	START,
 	FINISH,
-	CHECKPOINT
+	CHECKPOINT,
+	START_FINISH
 }
 
 @export var gate_type: GateType = GateType.START
@@ -11,39 +12,98 @@ enum GateType {
 @export var race_manager: Node
 @export var player: CharacterBody3D
 
+@export_group("Gate Colours")
+@export var completed_color: Color = Color("#39E887")
+@export var active_color: Color = Color("#FFDA20")
+@export var inactive_color: Color = Color("#82909F")
+@export var finish_color: Color = Color("#589DFA")
+
+var gate_material: StandardMaterial3D
+
 @onready var gate_visual: MeshInstance3D = $GateVisual
 @onready var gate_label: Label3D = $GateLabel
-
+@onready var respawn_point: Marker3D = $RespawnPoint
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+
+	gate_material = StandardMaterial3D.new()
+
+	gate_material.shading_mode = (
+		BaseMaterial3D.SHADING_MODE_UNSHADED
+	)
+
+	gate_material.emission_enabled = true
+	gate_visual.material_override = gate_material
+
+	if is_instance_valid(race_manager):
+		race_manager.race_started.connect(update_visuals)
+		race_manager.race_reset.connect(update_visuals)
+		race_manager.checkpoint_reached.connect(_on_checkpoint_reached)
+		race_manager.race_finished.connect(_on_race_finished)
+		race_manager.lap_completed.connect(_on_lap_completed)
+
 	update_visuals()
 
-
 func update_visuals() -> void:
-	var color: Color = Color.WHITE
+	var color: Color = inactive_color
+
+	if not is_instance_valid(race_manager):
+		return
 
 	match gate_type:
 		GateType.START:
-			color = Color("#39E887")
 			gate_label.text = "START"
 
-		GateType.FINISH:
-			color = Color("#589DFA")
-			gate_label.text = "FINISH"
+			if race_manager.race_state == 0:
+				color = completed_color
 
 		GateType.CHECKPOINT:
-			color = Color("#FFDA20")
 			gate_label.text = "CHECKPOINT %d" % checkpoint_index
 
-	var material := StandardMaterial3D.new()
+			if checkpoint_index < race_manager.next_checkpoint:
+				color = completed_color
 
-	material.albedo_color = color
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.emission_enabled = true
-	material.emission = color
+			elif (
+				checkpoint_index == race_manager.next_checkpoint
+				and race_manager.race_state == 1
+			):
+				color = active_color
 
-	gate_visual.material_override = material
+		GateType.FINISH:
+			gate_label.text = "FINISH"
+
+			if race_manager.race_state == 2:
+				color = completed_color
+
+			elif (
+				race_manager.race_state == 1
+				and race_manager.all_checkpoints_completed()
+			):
+				color = finish_color
+		
+		GateType.START_FINISH:
+			gate_label.text = "START / FINISH"
+
+			if race_manager.race_state == 0:
+				color = completed_color
+
+			elif race_manager.race_state == 2:
+				color = completed_color
+
+			elif race_manager.all_checkpoints_completed():
+				color = finish_color
+
+				if race_manager.current_lap < race_manager.total_laps:
+					gate_label.text = "NEXT LAP"
+				else:
+					gate_label.text = "FINISH"
+
+			else:
+				color = inactive_color
+
+	gate_material.albedo_color = color
+	gate_material.emission = color
 	gate_label.modulate = color
 
 func _on_body_entered(body: Node3D) -> void:
@@ -62,5 +122,29 @@ func _on_body_entered(body: Node3D) -> void:
 
 		GateType.CHECKPOINT:
 			race_manager.reach_checkpoint(
-				checkpoint_index
+			checkpoint_index,
+			respawn_point.global_transform
 			)
+		
+		GateType.START_FINISH:
+			var previous_lap: int = race_manager.current_lap
+
+			race_manager.cross_start_finish()
+
+			if race_manager.current_lap > previous_lap:
+				race_manager.save_checkpoint_spawn(
+				respawn_point.global_transform
+				)
+
+func _on_checkpoint_reached(_index: int) -> void:
+	update_visuals()
+
+
+func _on_race_finished(_final_time: float) -> void:
+	update_visuals()
+
+func _on_lap_completed(
+	_lap_number: int,
+	_lap_time: float
+) -> void:
+	update_visuals()

@@ -10,12 +10,23 @@ signal race_started
 signal race_finished(final_time: float)
 signal race_reset
 signal checkpoint_reached(checkpoint_index: int)
+signal lap_completed(lap_number: int, lap_time: float)
 
+@export var track_id: String = "movement_test"
 @export var total_checkpoints: int = 3
+@export_range(1, 10) var total_laps: int = 3
 
 var race_state: RaceState = RaceState.WAITING
 var elapsed_time: float = 0.0
 var next_checkpoint: int = 1
+var current_lap: int = 1
+var lap_start_time: float = 0.0
+var lap_times: Array[float] = []
+var has_checkpoint_spawn: bool = false
+var checkpoint_spawn: Transform3D = Transform3D.IDENTITY
+var personal_best: float = -1.0
+var previous_personal_best: float = -1.0
+var is_new_personal_best: bool = false
 
 func _physics_process(delta: float) -> void:
 	if race_state == RaceState.RACING:
@@ -27,8 +38,15 @@ func start_race() -> void:
 
 	elapsed_time = 0.0
 	next_checkpoint = 1
-	race_state = RaceState.RACING
 
+	current_lap = 1
+	lap_start_time = 0.0
+	lap_times.clear()
+	
+	has_checkpoint_spawn = false
+	checkpoint_spawn = Transform3D.IDENTITY
+
+	race_state = RaceState.RACING
 	race_started.emit()
 
 func finish_race() -> void:
@@ -39,17 +57,35 @@ func finish_race() -> void:
 		return
 
 	race_state = RaceState.FINISHED
+
+	update_personal_best()
+
 	race_finished.emit(elapsed_time)
 
 func reset_race() -> void:
 	elapsed_time = 0.0
 	next_checkpoint = 1
+
+	current_lap = 1
+	lap_start_time = 0.0
+	lap_times.clear()
+	
+	has_checkpoint_spawn = false
+	checkpoint_spawn = Transform3D.IDENTITY
+	
 	race_state = RaceState.WAITING
+	
+	is_new_personal_best = false
+	previous_personal_best = -1.0
 
 	race_reset.emit()
 
 func get_formatted_time() -> String:
-	var total_ms := int(elapsed_time * 1000.0)
+	return format_time(elapsed_time)
+
+
+func format_time(time: float) -> String:
+	var total_ms := int(time * 1000.0)
 	var minutes := total_ms / 60000
 	var seconds := (total_ms / 1000) % 60
 	var milliseconds := total_ms % 1000
@@ -59,12 +95,15 @@ func get_formatted_time() -> String:
 		seconds,
 		milliseconds
 	]
-	
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart_race"):
 		reset_race()
 
-func reach_checkpoint(checkpoint_index: int) -> void:
+func reach_checkpoint(
+	checkpoint_index: int,
+	spawn: Transform3D
+) -> void:
 	if race_state != RaceState.RACING:
 		return
 
@@ -74,9 +113,73 @@ func reach_checkpoint(checkpoint_index: int) -> void:
 	if checkpoint_index > total_checkpoints:
 		return
 
+	save_checkpoint_spawn(spawn)
+
 	next_checkpoint += 1
 
 	checkpoint_reached.emit(checkpoint_index)
 
 func all_checkpoints_completed() -> bool:
 	return next_checkpoint > total_checkpoints
+
+func complete_lap() -> void:
+	if race_state != RaceState.RACING:
+		return
+
+	if not all_checkpoints_completed():
+		return
+
+	var completed_lap := current_lap
+	var lap_time := elapsed_time - lap_start_time
+
+	lap_times.append(lap_time)
+
+	if current_lap >= total_laps:
+		finish_race()
+		lap_completed.emit(completed_lap, lap_time)
+		return
+
+	current_lap += 1
+	next_checkpoint = 1
+	lap_start_time = elapsed_time
+
+	lap_completed.emit(completed_lap, lap_time)
+
+
+func cross_start_finish() -> void:
+	match race_state:
+		RaceState.WAITING:
+			start_race()
+
+		RaceState.RACING:
+			complete_lap()
+
+func save_checkpoint_spawn(spawn: Transform3D) -> void:
+	checkpoint_spawn = spawn
+	has_checkpoint_spawn = true
+
+func get_record_key() -> String:
+	return "%s_%d_laps" % [track_id, total_laps]
+
+
+func update_personal_best() -> void:
+	var record_key := get_record_key()
+
+	previous_personal_best = SaveManager.get_personal_best(
+		record_key
+	)
+
+	personal_best = previous_personal_best
+
+	is_new_personal_best = (
+		previous_personal_best < 0.0
+		or elapsed_time < previous_personal_best
+	)
+
+	if is_new_personal_best:
+		personal_best = elapsed_time
+
+		SaveManager.save_personal_best(
+			record_key,
+			personal_best
+		)

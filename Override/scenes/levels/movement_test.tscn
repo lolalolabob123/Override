@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c1infbskkwqh" path="res://scenes/components/race_manager.tscn" id="5_s0blp"]
 [ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="6_s2wjp"]
 [ext_resource type="PackedScene" uid="uid://c0f11g3i2vdon" path="res://scenes/components/race_gate.tscn" id="7_s2wjp"]
+[ext_resource type="PackedScene" uid="uid://d4haarhviq2pv" path="res://scenes/ui/race_results.tscn" id="8_ferib"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f8q6g"]
 
@@ -39,8 +40,9 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1204789706]
 environment = SubResource("Environment_btvvb")
 
-[node name="Player" parent="." unique_id=1643768163 instance=ExtResource("1_vi4pi")]
+[node name="Player" parent="." unique_id=1643768163 node_paths=PackedStringArray("race_manager") instance=ExtResource("1_vi4pi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5.1, 28)
+race_manager = NodePath("../RaceManager")
 edge_min_speed = 0.0
 
 [node name="DebugHud" parent="." unique_id=288896886 node_paths=PackedStringArray("player") instance=ExtResource("2_f8q6g")]
@@ -101,28 +103,48 @@ mesh = SubResource("BoxMesh_vpnm2")
 [node name="RaceHUD" parent="." unique_id=2075991016 node_paths=PackedStringArray("race_manager") instance=ExtResource("6_s2wjp")]
 race_manager = NodePath("../RaceManager")
 
-[node name="StartGate" parent="." unique_id=2085275853 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
+[node name="StartFinishGate" parent="." unique_id=2085275853 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, 22)
+gate_type = 3
 race_manager = NodePath("../RaceManager")
 player = NodePath("../Player")
 
 [node name="Checkpoint1" parent="." unique_id=1060127436 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, 22)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, -2)
+gate_type = 2
 race_manager = NodePath("../RaceManager")
 player = NodePath("../Player")
 
 [node name="Checkpoint2" parent="." unique_id=893531924 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, 22)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 78, 5, -26)
+gate_type = 2
+checkpoint_index = 2
 race_manager = NodePath("../RaceManager")
 player = NodePath("../Player")
 
 [node name="Checkpoint3" parent="." unique_id=1535885399 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, 22)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 96, 5, 0)
+gate_type = 2
+checkpoint_index = 3
 race_manager = NodePath("../RaceManager")
 player = NodePath("../Player")
 
-[node name="FinisgRace" parent="." unique_id=538616495 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, -25)
-gate_type = 1
+[node name="CircuitPlatforms" type="Node3D" parent="." unique_id=1814012953]
+
+[node name="TopPlatform" type="CSGBox3D" parent="CircuitPlatforms" unique_id=342023407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 4.5, -26)
+use_collision = true
+size = Vector3(44, 1, 8)
+
+[node name="ReturnPlatform" type="CSGBox3D" parent="CircuitPlatforms" unique_id=666042195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 4.5, 0)
+use_collision = true
+size = Vector3(8, 1, 60)
+
+[node name="BottomPlatform" type="CSGBox3D" parent="CircuitPlatforms" unique_id=1405869598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 4.5, 26)
+use_collision = true
+size = Vector3(44, 1, 8)
+
+[node name="RaceResults" parent="." unique_id=1160389673 node_paths=PackedStringArray("race_manager") instance=ExtResource("8_ferib")]
 race_manager = NodePath("../RaceManager")
-player = NodePath("../Player")

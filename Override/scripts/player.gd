@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+@export var race_manager: Node
+
 @export_group("Movement")
 @export var move_speed: float = 16.0
 @export var ground_acceleration: float = 24.0
@@ -181,8 +183,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		)
 
 func _physics_process(delta: float) -> void:
-	if global_position.y < -20.0 or Input.is_action_just_pressed("restart_race"):
+	if Input.is_action_just_pressed("restart_race"):
 		respawn()
+		return
+
+	if Input.is_action_just_pressed("restart_checkpoint"):
+		respawn(true)
+		return
+
+	if global_position.y < -20.0:
+		respawn(true)
 		return
 
 	apply_gravity(delta)
@@ -335,8 +345,16 @@ func handle_ground_movement(
 	)
 
 
-func respawn() -> void:
-	global_transform = spawn_transform
+func respawn(use_checkpoint: bool = false) -> void:
+	if (
+		use_checkpoint
+		and is_instance_valid(race_manager)
+		and race_manager.has_checkpoint_spawn
+	):
+		global_transform = race_manager.checkpoint_spawn
+	else:
+		global_transform = spawn_transform
+
 	velocity = Vector3.ZERO
 	head.rotation = Vector3.ZERO
 

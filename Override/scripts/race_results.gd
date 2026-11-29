@@ -1,0 +1,137 @@
+extends CanvasLayer
+
+@export var race_manager: Node
+
+@onready var panel: PanelContainer = $Panel
+
+@onready var final_time_label: Label = (
+	$Panel/Margin/Content/FinalTime
+)
+
+@onready var lap_times_container: VBoxContainer = (
+	$Panel/Margin/Content/LapTimes
+)
+
+@onready var fastest_lap_label: Label = (
+	$Panel/Margin/Content/FastestLap
+)
+
+@onready var personal_best_label: Label = (
+	$Panel/Margin/Content/PersonalBest
+)
+
+@onready var time_difference_label: Label = (
+	$Panel/Margin/Content/TimeDifference
+)
+
+func _ready() -> void:
+	panel.hide()
+
+	if not is_instance_valid(race_manager):
+		return
+
+	race_manager.race_finished.connect(_on_race_finished)
+	race_manager.race_reset.connect(_on_race_reset)
+
+
+func _on_race_finished(final_time: float) -> void:
+	final_time_label.text = race_manager.format_time(final_time)
+
+	populate_lap_times()
+	update_personal_best_display()
+
+	panel.show()
+
+func _on_race_reset() -> void:
+	panel.hide()
+	clear_lap_times()
+
+	fastest_lap_label.text = "FASTEST LAP: --"
+
+func create_lap_row(
+	lap_number: int,
+	lap_time: float,
+	is_fastest: bool
+) -> void:
+	var row := HBoxContainer.new()
+
+	var lap_label := Label.new()
+	lap_label.text = "LAP %d" % lap_number
+	lap_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var time_label := Label.new()
+	time_label.text = race_manager.format_time(lap_time)
+	time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+	lap_label.add_theme_font_size_override("font_size", 16)
+	time_label.add_theme_font_size_override("font_size", 16)
+
+	if is_fastest:
+		lap_label.modulate = Color("#39E887")
+		time_label.modulate = Color("#39E887")
+
+	row.add_child(lap_label)
+	row.add_child(time_label)
+
+	lap_times_container.add_child(row)
+
+func clear_lap_times() -> void:
+	for child in lap_times_container.get_children():
+		lap_times_container.remove_child(child)
+		child.queue_free()
+
+func populate_lap_times() -> void:
+	clear_lap_times()
+
+	var lap_times: Array[float] = race_manager.lap_times
+
+	if lap_times.is_empty():
+		fastest_lap_label.text = "FASTEST LAP: --"
+		return
+
+	var fastest_time: float = lap_times.min()
+	var fastest_index: int = lap_times.find(fastest_time)
+
+	for i in range(lap_times.size()):
+		create_lap_row(
+			i + 1,
+			lap_times[i],
+			i == fastest_index
+		)
+
+	fastest_lap_label.text = "FASTEST LAP: %s" % (
+		race_manager.format_time(fastest_time)
+	)
+
+func update_personal_best_display() -> void:
+	var best: float = race_manager.personal_best
+	var previous: float = race_manager.previous_personal_best
+
+	personal_best_label.text = "PERSONAL BEST: %s" % (
+		race_manager.format_time(best)
+	)
+
+	if previous < 0.0:
+		time_difference_label.text = "FIRST RECORD SET"
+		time_difference_label.modulate = Color("#39E887")
+		return
+
+	var difference: float = race_manager.elapsed_time - previous
+
+	if race_manager.is_new_personal_best:
+		time_difference_label.text = (
+			"NEW PERSONAL BEST\n%.3fs" % difference
+		)
+
+		time_difference_label.modulate = Color("#39E887")
+
+	elif is_zero_approx(difference):
+		time_difference_label.text = "PERSONAL BEST MATCHED"
+		time_difference_label.modulate = Color.WHITE
+
+	else:
+		time_difference_label.text = (
+			"BEHIND PERSONAL BEST\n+%.3fs" % difference
+		)
+
+		time_difference_label.modulate = Color("#E88759")
