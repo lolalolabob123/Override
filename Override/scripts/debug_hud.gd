@@ -62,11 +62,16 @@ func _process(_delta: float) -> void:
 		else Color("#e5b65c")
 	)
 	
-	if player.get("can_grapple") == true:
+	if player.get("is_grappling") == true:
+		grapple_label.text = "Grapple: ATTACHED"
+		grapple_label.modulate = Color("#589DFA")
+
+	elif player.get("can_grapple") == true:
 		grapple_label.text = "Grapple: READY (%.1f m)" % float(
 			player.get("grapple_distance")
 		)
 		grapple_label.modulate = Color("#39E887")
+
 	else:
 		grapple_label.text = "Grapple: NO TARGET"
 		grapple_label.modulate = Color.WHITE

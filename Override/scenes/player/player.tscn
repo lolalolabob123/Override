@@ -32,6 +32,9 @@ far = 1000.0
 [node name="GrappleRay" type="RayCast3D" parent="Head/Camera" unique_id=1622327302]
 target_position = Vector3(0, 0, -40)
 
+[node name="GrappleOrigin" type="Marker3D" parent="Head/Camera" unique_id=884321150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.3, -0.6)
+
 [node name="MovementAudio" type="Node" parent="." unique_id=120880126]
 
 [node name="SlideAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1898022240]
@@ -76,3 +79,5 @@ target_position = Vector3(0, -0.8, 0)
 [node name="RearRightRay" type="RayCast3D" parent="EdgeDetector" unique_id=1009802627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, 0.4)
 target_position = Vector3(0, -0.8, 0)
+
+[node name="GrappleCable" type="MeshInstance3D" parent="." unique_id=680093487]

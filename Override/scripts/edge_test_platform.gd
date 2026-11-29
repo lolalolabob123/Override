@@ -12,7 +12,6 @@ extends CSGBox3D
 var left_material: StandardMaterial3D
 var right_material: StandardMaterial3D
 
-
 func _ready() -> void:
 	left_material = left_guide.get_active_material(0).duplicate() as StandardMaterial3D
 	right_material = right_guide.get_active_material(0).duplicate() as StandardMaterial3D

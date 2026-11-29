@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="2_f8q6g"]
 [ext_resource type="Material" uid="uid://c2fdj3m6ivxi2" path="res://assets/materials/edge_guide.tres" id="3_42v6a"]
 [ext_resource type="Script" uid="uid://b3e72q1re8w6w" path="res://scripts/edge_test_platform.gd" id="3_e40ch"]
+[ext_resource type="PackedScene" uid="uid://c1infbskkwqh" path="res://scenes/components/race_manager.tscn" id="5_s0blp"]
+[ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="6_s2wjp"]
+[ext_resource type="PackedScene" uid="uid://c0f11g3i2vdon" path="res://scenes/components/race_gate.tscn" id="7_s2wjp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f8q6g"]
 
@@ -37,7 +40,7 @@ shadow_enabled = true
 environment = SubResource("Environment_btvvb")
 
 [node name="Player" parent="." unique_id=1643768163 instance=ExtResource("1_vi4pi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5.1, 25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5.1, 28)
 edge_min_speed = 0.0
 
 [node name="DebugHud" parent="." unique_id=288896886 node_paths=PackedStringArray("player") instance=ExtResource("2_f8q6g")]
@@ -86,8 +89,40 @@ player = NodePath("../Player")
 
 [node name="LeftEdgeGuide" type="MeshInstance3D" parent="EdgeTestPlatform" unique_id=1804548327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0.51, 0)
+material_override = ExtResource("3_42v6a")
 mesh = SubResource("BoxMesh_0gddg")
 
 [node name="RightEdgeGuide" type="MeshInstance3D" parent="EdgeTestPlatform" unique_id=545611364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.51, 0)
 mesh = SubResource("BoxMesh_vpnm2")
+
+[node name="RaceManager" parent="." unique_id=2099500948 instance=ExtResource("5_s0blp")]
+
+[node name="RaceHUD" parent="." unique_id=2075991016 node_paths=PackedStringArray("race_manager") instance=ExtResource("6_s2wjp")]
+race_manager = NodePath("../RaceManager")
+
+[node name="StartGate" parent="." unique_id=2085275853 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, 22)
+race_manager = NodePath("../RaceManager")
+player = NodePath("../Player")
+
+[node name="Checkpoint1" parent="." unique_id=1060127436 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, 22)
+race_manager = NodePath("../RaceManager")
+player = NodePath("../Player")
+
+[node name="Checkpoint2" parent="." unique_id=893531924 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, 22)
+race_manager = NodePath("../RaceManager")
+player = NodePath("../Player")
+
+[node name="Checkpoint3" parent="." unique_id=1535885399 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, 22)
+race_manager = NodePath("../RaceManager")
+player = NodePath("../Player")
+
+[node name="FinisgRace" parent="." unique_id=538616495 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("7_s2wjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5, -25)
+gate_type = 1
+race_manager = NodePath("../RaceManager")
+player = NodePath("../Player")

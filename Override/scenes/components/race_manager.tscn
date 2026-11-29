@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1infbskkwqh"]
+
+[ext_resource type="Script" uid="uid://bixoenfeum26w" path="res://scripts/race_manager.gd" id="1_cmb7n"]
+
+[node name="RaceManager" type="Node" unique_id=2099500948]
+script = ExtResource("1_cmb7n")

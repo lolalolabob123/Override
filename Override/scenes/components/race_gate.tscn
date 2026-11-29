@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c0f11g3i2vdon"]
+
+[ext_resource type="Script" uid="uid://c8dj3jq5vika4" path="res://scripts/race_gate.gd" id="1_qcred"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_73rov"]
+size = Vector3(8, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_73rov"]
+size = Vector3(8, 0.03, 1)
+
+[node name="RaceGate" type="Area3D" unique_id=2085275853]
+collision_layer = 0
+script = ExtResource("1_qcred")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1995889125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_73rov")
+
+[node name="GateVisual" type="MeshInstance3D" parent="." unique_id=564999807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_73rov")
+
+[node name="GateLabel" type="Label3D" parent="." unique_id=240279357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+pixel_size = 0.01
+billboard = 1
+text = "START"
+font_size = 96
+outline_size = 8

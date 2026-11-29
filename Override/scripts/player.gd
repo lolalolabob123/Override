@@ -75,6 +75,11 @@ extends CharacterBody3D
 
 @export_group("Grappling")
 @export var grapple_range: float = 40.0
+@export var grapple_acceleration: float = 30.0
+@export var grapple_speed_limit: float = 45.0
+@export var grapple_release_distance: float = 1.5
+@export var grapple_cable_radius: float = 0.025
+@export var grapple_obstruction_tolerance: float = 0.15
 
 var is_sliding: bool = false
 var slide_time: float = 0.0
@@ -89,6 +94,8 @@ var spawn_transform: Transform3D
 var can_grapple: bool = false
 var grapple_target: Vector3 = Vector3.ZERO
 var grapple_distance: float = 0.0
+var is_grappling: bool = false
+var grapple_anchor: Vector3 = Vector3.ZERO
 
 @export var mouse_sensitivity: float = 0.002
 
@@ -107,7 +114,8 @@ var grapple_distance: float = 0.0
 @onready var rear_left_ray: RayCast3D = $EdgeDetector/RearLeftRay
 @onready var rear_right_ray: RayCast3D = $EdgeDetector/RearRightRay
 @onready var grapple_ray: RayCast3D = $Head/Camera/GrappleRay
-
+@onready var grapple_cable: MeshInstance3D = $GrappleCable
+@onready var grapple_origin: Marker3D = $Head/Camera/GrappleOrigin
 
 func _ready() -> void:
 	spawn_transform = global_transform
@@ -129,6 +137,25 @@ func _ready() -> void:
 		0.0,
 		-grapple_range
 	)
+	
+	var cable_mesh := CylinderMesh.new()
+
+	cable_mesh.top_radius = grapple_cable_radius
+	cable_mesh.bottom_radius = grapple_cable_radius
+	cable_mesh.height = 1.0
+	cable_mesh.radial_segments = 8
+
+	grapple_cable.mesh = cable_mesh
+	grapple_cable.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	var cable_material := StandardMaterial3D.new()
+	cable_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	cable_material.albedo_color = Color("#58C4FF")
+	cable_material.emission_enabled = true
+	cable_material.emission = Color("#58C4FF")
+
+	grapple_cable.material_override = cable_material
+	grapple_cable.visible = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -160,9 +187,11 @@ func _physics_process(delta: float) -> void:
 
 	apply_gravity(delta)
 	update_slide_state(delta)
+	handle_grapple_input()
 	handle_movement(delta)
 	handle_jump()
 	update_posture()
+	apply_grapple_acceleration(delta)
 	move_and_slide()
 	update_edge_detection()
 	update_grapple_target()
@@ -333,6 +362,7 @@ func respawn() -> void:
 	
 	detected_edge = "NONE"
 	is_grinding = false
+	stop_grapple()
 
 func handle_air_movement(
 	horizontal_velocity: Vector3,
@@ -387,6 +417,10 @@ func update_slide_state(delta: float) -> void:
 		0.0,
 		slide_cooldown_remaining - delta
 	)
+	
+	if is_grappling:
+		is_sliding = false
+		return
 
 	var horizontal_speed := Vector2(
 		velocity.x,
@@ -536,6 +570,7 @@ func _process(delta: float) -> void:
 	update_camera_effects(delta)
 	update_slide_audio(delta)
 	update_wind_audio(delta)
+	update_grapple_cable()
 
 func update_slide_audio(delta: float) -> void:
 	var speed := Vector2(
@@ -832,3 +867,112 @@ func update_grapple_target() -> void:
 	else:
 		grapple_target = Vector3.ZERO
 		grapple_distance = 0.0
+
+func start_grapple() -> void:
+	update_grapple_target()
+
+	if not can_grapple:
+		return
+
+	grapple_anchor = grapple_target
+	is_grappling = true
+	is_sliding = false
+	is_grinding = false
+
+
+func stop_grapple() -> void:
+	is_grappling = false
+	grapple_anchor = Vector3.ZERO
+
+func handle_grapple_input() -> void:
+	if Input.is_action_just_pressed("grapple"):
+		start_grapple()
+
+	if not Input.is_action_pressed("grapple"):
+		if is_grappling:
+			stop_grapple()
+
+func apply_grapple_acceleration(delta: float) -> void:
+	if not is_grappling:
+		return
+	
+	if is_grapple_obstructed():
+		stop_grapple()
+		return
+
+	var offset := grapple_anchor - camera.global_position
+	var distance := offset.length()
+
+	if distance <= grapple_release_distance:
+		stop_grapple()
+		return
+
+	var grapple_direction := offset.normalized()
+	var previous_speed := velocity.length()
+
+	velocity += (
+		grapple_direction
+		* grapple_acceleration
+		* delta
+	)
+
+	var speed_limit := maxf(
+		previous_speed,
+		grapple_speed_limit
+	)
+
+	velocity = velocity.limit_length(speed_limit)
+
+func update_grapple_cable() -> void:
+	if not is_grappling:
+		grapple_cable.visible = false
+		return
+
+	var start := grapple_origin.global_position
+	var end := grapple_anchor
+
+	var offset := end - start
+	var distance := offset.length()
+
+	if distance < 0.01:
+		grapple_cable.visible = false
+		return
+
+	grapple_cable.visible = true
+
+	grapple_cable.global_position = (start + end) / 2.0
+
+	var cable_mesh := grapple_cable.mesh as CylinderMesh
+	cable_mesh.height = distance
+
+	var cable_direction := offset.normalized()
+
+	grapple_cable.global_basis = Basis(
+		Quaternion(Vector3.UP, cable_direction)
+	)
+
+func is_grapple_obstructed() -> bool:
+	if not is_grappling:
+		return false
+
+	var origin := camera.global_position
+	var space_state := get_world_3d().direct_space_state
+
+	var query := PhysicsRayQueryParameters3D.create(
+		origin,
+		grapple_anchor,
+		grapple_ray.collision_mask
+	)
+
+	query.exclude = [get_rid()]
+
+	var result := space_state.intersect_ray(query)
+
+	if result.is_empty():
+		return false
+
+	var hit_position: Vector3 = result["position"]
+
+	return hit_position.distance_to(
+		grapple_anchor
+	) > grapple_obstruction_tolerance
