@@ -35,6 +35,11 @@ target_position = Vector3(0, 0, -40)
 [node name="GrappleOrigin" type="Marker3D" parent="Head/Camera" unique_id=884321150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.3, -0.6)
 
+[node name="PulseRay" type="RayCast3D" parent="Head/Camera" unique_id=1301548945]
+target_position = Vector3(0, 0, -100)
+collision_mask = 3
+collide_with_areas = true
+
 [node name="MovementAudio" type="Node" parent="." unique_id=120880126]
 
 [node name="SlideAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1898022240]
@@ -81,3 +86,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, 0.4)
 target_position = Vector3(0, -0.8, 0)
 
 [node name="GrappleCable" type="MeshInstance3D" parent="." unique_id=680093487]
+
+[node name="PulseBeam" type="MeshInstance3D" parent="." unique_id=540395494]
+
+[node name="PulseImpact" type="MeshInstance3D" parent="." unique_id=88479744]

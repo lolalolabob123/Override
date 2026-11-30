@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cc42ab53jsb0"]
+
+[ext_resource type="Script" uid="uid://cxwyibk1l7emo" path="res://scripts/environment_manager.gd" id="1_yp50l"]
+
+[node name="EnvironmentManager" type="Node" unique_id=186629644]
+script = ExtResource("1_yp50l")

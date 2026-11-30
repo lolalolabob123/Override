@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dnlrptyc6pbrs"]
+
+[ext_resource type="Script" uid="uid://cpu8u0acjmeog" path="res://scripts/pulse_switch.gd" id="1_4u7l0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0dqfo"]
+size = Vector3(1.2, 1.2, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0dqfo"]
+albedo_color = Color(0.14509805, 0.16862746, 0.19607843, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0dqfo"]
+material = SubResource("StandardMaterial3D_0dqfo")
+size = Vector3(1.2, 1.2, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4u7l0"]
+size = Vector3(0.9, 0.9, 0.1)
+
+[node name="PulseSwitch" type="StaticBody3D" unique_id=1487983635]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_4u7l0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2020446375]
+shape = SubResource("BoxShape3D_0dqfo")
+
+[node name="Housing" type="MeshInstance3D" parent="." unique_id=1309575155]
+mesh = SubResource("BoxMesh_0dqfo")
+
+[node name="Indicator" type="MeshInstance3D" parent="." unique_id=1361953906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.16)
+mesh = SubResource("BoxMesh_4u7l0")
+
+[node name="StateLabel" type="Label3D" parent="." unique_id=1990990192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.23)
+pixel_size = 0.01
+text = "	OFF"
+font_size = 64
+outline_size = 6

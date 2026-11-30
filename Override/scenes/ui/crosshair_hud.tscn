@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c3lq6y4agay1w"]
+
+[ext_resource type="Script" uid="uid://blayxmy6hcfrv" path="res://scripts/crosshair.gd" id="1_5dkwc"]
+
+[node name="CrosshairHUD" type="CanvasLayer" unique_id=1778288817]
+
+[node name="Crosshair" type="Control" parent="." unique_id=718711768]
+layout_mode = 3
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_5dkwc")

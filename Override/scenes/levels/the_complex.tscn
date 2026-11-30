@@ -1,0 +1,268 @@
+[gd_scene format=3 uid="uid://bh3xx338y75s3"]
+
+[ext_resource type="PackedScene" uid="uid://cep7nwh20bi7f" path="res://scenes/player/player.tscn" id="1_6qi64"]
+[ext_resource type="Material" uid="uid://c28dqpmribbxp" path="res://assets/materials/mat_structure_dark.tres" id="1_mcufo"]
+[ext_resource type="Material" uid="uid://eh72vv2raogr" path="res://assets/materials/mat_route_main.tres" id="1_y81u0"]
+[ext_resource type="Material" uid="uid://b3hxbfqwcijd5" path="res://assets/materials/mat_route_ramp.tres" id="2_1l1p5"]
+[ext_resource type="PackedScene" uid="uid://c1infbskkwqh" path="res://scenes/components/race_manager.tscn" id="2_y81u0"]
+[ext_resource type="PackedScene" uid="uid://cc42ab53jsb0" path="res://scenes/components/environment_manager.tscn" id="3_1l1p5"]
+[ext_resource type="PackedScene" uid="uid://cs5qfoh4lb8y7" path="res://scenes/components/route_markings.tscn" id="3_3kepo"]
+[ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="4_mcufo"]
+[ext_resource type="Material" uid="uid://c6ultw3y62qf" path="res://assets/materials/mat_obstacle_warning.tres" id="5_vs4x5"]
+[ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="5_wkmke"]
+[ext_resource type="Material" uid="uid://bxdwbikbkgrar" path="res://assets/materials/mat_route_advanced.tres" id="6_3kepo"]
+[ext_resource type="PackedScene" uid="uid://d4haarhviq2pv" path="res://scenes/ui/race_results.tscn" id="6_vs4x5"]
+[ext_resource type="PackedScene" uid="uid://c3lq6y4agay1w" path="res://scenes/ui/crosshair_hud.tscn" id="7_3kepo"]
+[ext_resource type="PackedScene" uid="uid://dnlrptyc6pbrs" path="res://scenes/components/pulse_switch.tscn" id="7_xw4vj"]
+[ext_resource type="PackedScene" uid="uid://b60k2j2jfd2m6" path="res://scenes/components/moving_platform.tscn" id="8_t2rwf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_82m6p"]
+material = ExtResource("5_vs4x5")
+size = Vector3(10, 0.25, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_afyma"]
+material = ExtResource("6_3kepo")
+size = Vector3(0.4, 0.02, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t2rwf"]
+size = Vector3(8, 2, 28.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t2rwf"]
+material = ExtResource("1_y81u0")
+size = Vector3(8, 2, 28.4)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f18p8"]
+
+[sub_resource type="Sky" id="Sky_vi4pi"]
+sky_material = SubResource("ProceduralSkyMaterial_f18p8")
+
+[sub_resource type="Environment" id="Environment_veusf"]
+background_mode = 2
+sky = SubResource("Sky_vi4pi")
+
+[node name="TheComplex" type="Node3D" unique_id=326911552]
+
+[node name="Environment" type="Node3D" parent="." unique_id=1214662184]
+
+[node name="Foundation" type="CSGBox3D" parent="Environment" unique_id=2018068360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+use_collision = true
+size = Vector3(340, 3, 340)
+material = ExtResource("1_mcufo")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=592423099]
+
+[node name="Sector01_Launch" type="Node3D" parent="Geometry" unique_id=1191741947]
+
+[node name="LaunchUpper" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=590214982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 9, 70)
+use_collision = true
+size = Vector3(16, 2, 60)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector01_Launch/LaunchUpper" unique_id=849605830 instance=ExtResource("3_3kepo")]
+
+[node name="LaunchRamp" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=1714305186]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, -100, 6.915, 20.105)
+use_collision = true
+size = Vector3(16, 2, 40)
+material = ExtResource("2_1l1p5")
+
+[node name="RouteMarkings" parent="Geometry/Sector01_Launch/LaunchRamp" unique_id=1360070451 instance=ExtResource("3_3kepo")]
+
+[node name="LaunchLower" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=194825123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 4.819, -9.785)
+use_collision = true
+size = Vector3(16, 2, 20)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector01_Launch/LaunchLower" unique_id=1906173828 instance=ExtResource("3_3kepo")]
+
+[node name="SlideObstacle01" type="Node3D" parent="Geometry/Sector01_Launch" unique_id=1279568405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 10, 55)
+
+[node name="OverheadBeam" type="CSGBox3D" parent="Geometry/Sector01_Launch/SlideObstacle01" unique_id=1966648483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+use_collision = true
+size = Vector3(10, 2, 2)
+material = ExtResource("1_mcufo")
+
+[node name="LeftSupport" type="CSGBox3D" parent="Geometry/Sector01_Launch/SlideObstacle01" unique_id=1482293082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.125, 0)
+use_collision = true
+size = Vector3(0.5, 2.25, 2)
+material = ExtResource("1_mcufo")
+
+[node name="RightSupport" type="CSGBox3D" parent="Geometry/Sector01_Launch/SlideObstacle01" unique_id=602255532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 1.125, 0)
+use_collision = true
+size = Vector3(0.5, 2.25, 2)
+material = ExtResource("1_mcufo")
+
+[node name="WarningStrip" type="MeshInstance3D" parent="Geometry/Sector01_Launch/SlideObstacle01" unique_id=860048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 1.02)
+mesh = SubResource("BoxMesh_82m6p")
+
+[node name="Sector02_Ascent" type="Node3D" parent="Geometry" unique_id=1155207495]
+
+[node name="AscentRamp" type="CSGBox3D" parent="Geometry/Sector02_Ascent" unique_id=2050434236]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, -100, 10.053, -49.428)
+use_collision = true
+size = Vector3(16, 2, 60)
+material = ExtResource("2_1l1p5")
+
+[node name="RouteMarkings" parent="Geometry/Sector02_Ascent/AscentRamp" unique_id=1551961591 instance=ExtResource("3_3kepo")]
+
+[node name="AscentLanding" type="CSGBox3D" parent="Geometry/Sector02_Ascent" unique_id=231512497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 15.238, -98.837)
+use_collision = true
+size = Vector3(16, 2, 40)
+material = ExtResource("1_y81u0")
+
+[node name="GrappleBuilding01" type="Node3D" parent="Geometry/Sector02_Ascent" unique_id=771758916]
+
+[node name="BuildingBody" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleBuilding01" unique_id=714074557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 6.5, -47)
+use_collision = true
+size = Vector3(18, 13, 24)
+material = ExtResource("1_mcufo")
+
+[node name="Rooftop" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleBuilding01" unique_id=500850154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 14, -47)
+use_collision = true
+size = Vector3(18, 2, 24)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector02_Ascent/GrappleBuilding01/Rooftop" unique_id=475822637 instance=ExtResource("3_3kepo")]
+marking_material = ExtResource("6_3kepo")
+
+[node name="ShortcutExit" type="CSGBox3D" parent="Geometry/Sector02_Ascent" unique_id=59463088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84, 15.238, -98.873)
+use_collision = true
+size = Vector3(16, 2, 24)
+material = ExtResource("1_y81u0")
+
+[node name="GrapplePillar01" type="CSGBox3D" parent="Geometry/Sector02_Ascent" unique_id=121524768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68, 11, -75)
+use_collision = true
+size = Vector3(6, 22, 6)
+material = ExtResource("1_mcufo")
+
+[node name="Sector03_Rooftops" type="Node3D" parent="Geometry" unique_id=2033484052]
+
+[node name="RooftopApproach" type="CSGBox3D" parent="Geometry/Sector03_Rooftops" unique_id=610271998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 15.238, -110.873)
+use_collision = true
+size = Vector3(52, 2, 16)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Rooftops/RooftopApproach" unique_id=923045638 instance=ExtResource("3_3kepo")]
+route_direction = 1
+
+[node name="RooftopBuilding01" type="Node3D" parent="Geometry/Sector03_Rooftops" unique_id=137821464]
+
+[node name="BuildingBody" type="CSGBox3D" parent="Geometry/Sector03_Rooftops/RooftopBuilding01" unique_id=240583721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 7.619, -110.873)
+use_collision = true
+size = Vector3(40, 15.238, 36)
+material = ExtResource("1_mcufo")
+
+[node name="Rooftop" type="CSGBox3D" parent="Geometry/Sector03_Rooftops/RooftopBuilding01" unique_id=1675585790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 15.238, -110.873)
+use_collision = true
+size = Vector3(40, 2, 36)
+material = ExtResource("1_y81u0")
+
+[node name="JumpEdge" type="MeshInstance3D" parent="Geometry/Sector03_Rooftops/RooftopBuilding01/Rooftop" unique_id=1398849483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 1.02, 0)
+mesh = SubResource("BoxMesh_afyma")
+
+[node name="RooftopbBuilding02" type="Node3D" parent="Geometry/Sector03_Rooftops" unique_id=540290955]
+
+[node name="BuildingBody" type="CSGBox3D" parent="Geometry/Sector03_Rooftops/RooftopbBuilding02" unique_id=781983183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.619, -110.873)
+use_collision = true
+size = Vector3(40, 15.238, 36)
+material = ExtResource("1_mcufo")
+
+[node name="Rooftop" type="CSGBox3D" parent="Geometry/Sector03_Rooftops/RooftopbBuilding02" unique_id=1713494493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 15.238, -110.873)
+use_collision = true
+size = Vector3(40, 2, 36)
+material = ExtResource("1_y81u0")
+
+[node name="GrappleTower" type="CSGBox3D" parent="Geometry/Sector03_Rooftops/RooftopbBuilding02" unique_id=2063281523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 21.238, -122.873)
+use_collision = true
+size = Vector3(6, 10, 6)
+material = ExtResource("1_mcufo")
+
+[node name="RooftopBridge01" type="CSGBox3D" parent="Geometry/Sector03_Rooftops" unique_id=1863060040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 15.238, -97.873)
+use_collision = true
+size = Vector3(12.2, 2, 8)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Rooftops/RooftopBridge01" unique_id=1527918310 instance=ExtResource("3_3kepo")]
+route_direction = 1
+chevron_spacing = 6.0
+
+[node name="Sector04_Crossing" type="Node3D" parent="Geometry" unique_id=880103678]
+
+[node name="Sector05_Descent" type="Node3D" parent="Geometry" unique_id=235100746]
+
+[node name="RaceGates" type="Node3D" parent="." unique_id=1190779851]
+
+[node name="Interactables" type="Node3D" parent="." unique_id=651008292]
+
+[node name="AscentBridgeSwitch" parent="Interactables" unique_id=1487983635 instance=ExtResource("7_xw4vj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89, 10, -31)
+
+[node name="AscentBridge" parent="Interactables" unique_id=570524204 node_paths=PackedStringArray("controlling_switch") instance=ExtResource("8_t2rwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58, 14, -73.2)
+controlling_switch = NodePath("../AscentBridgeSwitch")
+movement_offset = Vector3(-19, 0, 0)
+
+[node name="CollisionShape3D" parent="Interactables/AscentBridge" index="0" unique_id=1940018133]
+shape = SubResource("BoxShape3D_t2rwf")
+
+[node name="PlatformMesh" parent="Interactables/AscentBridge" index="1" unique_id=1187366858]
+mesh = SubResource("BoxMesh_t2rwf")
+
+[node name="Landmarks" type="Node3D" parent="." unique_id=245111509]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=796929878]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1330800876]
+environment = SubResource("Environment_veusf")
+
+[node name="Player" parent="." unique_id=1643768163 node_paths=PackedStringArray("race_manager", "environment_manager") instance=ExtResource("1_6qi64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 10.1, 90)
+race_manager = NodePath("../RaceManager")
+environment_manager = NodePath("../EnvironmentManager")
+
+[node name="RaceManager" parent="." unique_id=2099500948 instance=ExtResource("2_y81u0")]
+track_id = "the_complex"
+
+[node name="EnvironmentManager" parent="." unique_id=186629644 node_paths=PackedStringArray("race_manager") instance=ExtResource("3_1l1p5")]
+race_manager = NodePath("../RaceManager")
+
+[node name="DebugHud" parent="." unique_id=288896886 node_paths=PackedStringArray("player") instance=ExtResource("4_mcufo")]
+player = NodePath("../Player")
+
+[node name="RaceHUD" parent="." unique_id=2075991016 node_paths=PackedStringArray("race_manager") instance=ExtResource("5_wkmke")]
+race_manager = NodePath("../RaceManager")
+
+[node name="RaceResults" parent="." unique_id=1160389673 node_paths=PackedStringArray("race_manager") instance=ExtResource("6_vs4x5")]
+race_manager = NodePath("../RaceManager")
+
+[node name="CrosshairHUD" parent="." unique_id=1778288817 instance=ExtResource("7_3kepo")]
+
+[node name="Crosshair" parent="CrosshairHUD" index="0" unique_id=718711768 node_paths=PackedStringArray("player")]
+anchors_preset = 8
+player = NodePath("../../Player")
+
+[editable path="Interactables/AscentBridge"]
+[editable path="CrosshairHUD"]

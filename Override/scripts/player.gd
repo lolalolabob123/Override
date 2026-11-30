@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 @export var race_manager: Node
+@export var environment_manager: Node
+@export var mouse_sensitivity: float = 0.002
 
 @export_group("Movement")
 @export var move_speed: float = 16.0
@@ -83,6 +85,15 @@ extends CharacterBody3D
 @export var grapple_cable_radius: float = 0.025
 @export var grapple_obstruction_tolerance: float = 0.15
 
+@export_group("Pulse Weapon")
+@export var pulse_range: float = 100.0
+@export var pulse_cooldown: float = 0.3
+@export var pulse_beam_duration: float = 0.08
+@export var pulse_beam_radius: float = 0.015
+@export var pulse_impact_duration: float = 0.12
+@export var pulse_impact_radius: float = 0.12
+@export var pulse_color: Color = Color("#FFDA20")
+
 var is_sliding: bool = false
 var slide_time: float = 0.0
 var slide_entry_speed: float = 0.0
@@ -98,8 +109,14 @@ var grapple_target: Vector3 = Vector3.ZERO
 var grapple_distance: float = 0.0
 var is_grappling: bool = false
 var grapple_anchor: Vector3 = Vector3.ZERO
-
-@export var mouse_sensitivity: float = 0.002
+var pulse_cooldown_remaining: float = 0.0
+var pulse_beam_remaining: float = 0.0
+var pulse_impact_remaining: float = 0.0
+var pulse_visual_start: Vector3 = Vector3.ZERO
+var pulse_visual_end: Vector3 = Vector3.ZERO
+var has_pulse_target: bool = false
+var grapple_attached_body: Node3D = null
+var grapple_local_anchor: Vector3 = Vector3.ZERO
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
@@ -118,6 +135,9 @@ var grapple_anchor: Vector3 = Vector3.ZERO
 @onready var grapple_ray: RayCast3D = $Head/Camera/GrappleRay
 @onready var grapple_cable: MeshInstance3D = $GrappleCable
 @onready var grapple_origin: Marker3D = $Head/Camera/GrappleOrigin
+@onready var pulse_ray: RayCast3D = $Head/Camera/PulseRay
+@onready var pulse_beam: MeshInstance3D = $PulseBeam
+@onready var pulse_impact: MeshInstance3D = $PulseImpact
 
 func _ready() -> void:
 	spawn_transform = global_transform
@@ -158,7 +178,16 @@ func _ready() -> void:
 
 	grapple_cable.material_override = cable_material
 	grapple_cable.visible = false
+	
+	pulse_ray.add_exception(self)
 
+	pulse_ray.target_position = Vector3(
+		0.0,
+		0.0,
+		-pulse_range
+	)
+	
+	setup_pulse_visuals()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -205,6 +234,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	update_edge_detection()
 	update_grapple_target()
+	update_pulse_target()
+	handle_pulse_input(delta)
 
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
@@ -346,6 +377,9 @@ func handle_ground_movement(
 
 
 func respawn(use_checkpoint: bool = false) -> void:
+	if use_checkpoint and is_instance_valid(environment_manager):
+		environment_manager.restore_snapshot()
+	
 	if (
 		use_checkpoint
 		and is_instance_valid(race_manager)
@@ -381,6 +415,13 @@ func respawn(use_checkpoint: bool = false) -> void:
 	detected_edge = "NONE"
 	is_grinding = false
 	stop_grapple()
+	
+	pulse_cooldown_remaining = 0.0
+	pulse_beam_remaining = 0.0
+	pulse_impact_remaining = 0.0
+	pulse_beam.hide()
+	pulse_impact.hide()
+	has_pulse_target = false
 
 func handle_air_movement(
 	horizontal_velocity: Vector3,
@@ -588,7 +629,9 @@ func _process(delta: float) -> void:
 	update_camera_effects(delta)
 	update_slide_audio(delta)
 	update_wind_audio(delta)
+	update_grapple_anchor()
 	update_grapple_cable()
+	update_pulse_visuals(delta)
 
 func update_slide_audio(delta: float) -> void:
 	var speed := Vector2(
@@ -892,15 +935,28 @@ func start_grapple() -> void:
 	if not can_grapple:
 		return
 
+	var collider := grapple_ray.get_collider()
+
+	if not collider is Node3D:
+		return
+
+	grapple_attached_body = collider as Node3D
 	grapple_anchor = grapple_target
+
+	grapple_local_anchor = grapple_attached_body.to_local(
+		grapple_anchor
+	)
+
 	is_grappling = true
 	is_sliding = false
 	is_grinding = false
 
-
 func stop_grapple() -> void:
 	is_grappling = false
 	grapple_anchor = Vector3.ZERO
+
+	grapple_attached_body = null
+	grapple_local_anchor = Vector3.ZERO
 
 func handle_grapple_input() -> void:
 	if Input.is_action_just_pressed("grapple"):
@@ -913,7 +969,12 @@ func handle_grapple_input() -> void:
 func apply_grapple_acceleration(delta: float) -> void:
 	if not is_grappling:
 		return
-	
+
+	update_grapple_anchor()
+
+	if not is_grappling:
+		return
+
 	if is_grapple_obstructed():
 		stop_grapple()
 		return
@@ -994,3 +1055,176 @@ func is_grapple_obstructed() -> bool:
 	return hit_position.distance_to(
 		grapple_anchor
 	) > grapple_obstruction_tolerance
+
+func fire_pulse() -> void:
+	pulse_cooldown_remaining = pulse_cooldown
+
+	pulse_ray.force_raycast_update()
+
+	var start := grapple_origin.global_position
+	var end := pulse_ray.to_global(
+		pulse_ray.target_position
+	)
+
+	pulse_impact_remaining = 0.0
+	pulse_impact.hide()
+
+	if pulse_ray.is_colliding():
+		var collider := pulse_ray.get_collider()
+		
+		if is_instance_valid(collider):
+			if collider.has_method("receive_pulse"):
+				collider.receive_pulse()
+
+		end = pulse_ray.get_collision_point()
+
+		pulse_impact.global_position = (
+			end + pulse_ray.get_collision_normal() * 0.05
+		)
+
+		pulse_impact_remaining = pulse_impact_duration
+		pulse_impact.show()
+
+		print("PULSE HIT: ", collider)
+
+	else:
+		print("PULSE MISSED")
+
+	show_pulse_beam(start, end)
+
+func handle_pulse_input(delta: float) -> void:
+	pulse_cooldown_remaining = maxf(
+		pulse_cooldown_remaining - delta,
+		0.0
+	)
+
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+
+	if pulse_cooldown_remaining > 0.0:
+		return
+
+	if Input.is_action_just_pressed("fire"):
+		fire_pulse()
+	else:
+		print("PULSE MISSED")
+
+func setup_pulse_visuals() -> void:
+	var beam_mesh := CylinderMesh.new()
+
+	beam_mesh.top_radius = pulse_beam_radius
+	beam_mesh.bottom_radius = pulse_beam_radius
+	beam_mesh.height = 1.0
+	beam_mesh.radial_segments = 8
+
+	pulse_beam.mesh = beam_mesh
+
+	var impact_mesh := SphereMesh.new()
+
+	impact_mesh.radius = pulse_impact_radius
+	impact_mesh.height = pulse_impact_radius * 2.0
+	impact_mesh.radial_segments = 12
+	impact_mesh.rings = 6
+
+	pulse_impact.mesh = impact_mesh
+
+	var material := StandardMaterial3D.new()
+
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = pulse_color
+	material.emission_enabled = true
+	material.emission = pulse_color
+
+	pulse_beam.material_override = material
+	pulse_impact.material_override = material
+
+	pulse_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pulse_impact.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	pulse_beam.hide()
+	pulse_impact.hide()
+	
+	pulse_beam.top_level = true
+	pulse_impact.top_level = true
+
+func show_pulse_beam(
+	start: Vector3,
+	end: Vector3
+) -> void:
+	var offset := end - start
+	var distance := offset.length()
+
+	if distance < 0.01:
+		return
+
+	pulse_visual_start = start
+	pulse_visual_end = end
+
+	pulse_beam_remaining = pulse_beam_duration
+	pulse_beam.show()
+
+	var beam_mesh := pulse_beam.mesh as CylinderMesh
+	beam_mesh.height = distance
+
+	pulse_beam.global_position = (start + end) / 2.0
+
+	pulse_beam.global_basis = Basis(
+		Quaternion(Vector3.UP, offset.normalized())
+	)
+
+func update_pulse_visuals(delta: float) -> void:
+	if pulse_beam_remaining > 0.0:
+		pulse_beam_remaining = maxf(
+			pulse_beam_remaining - delta,
+			0.0
+		)
+
+		pulse_beam.global_position = (
+			pulse_visual_start + pulse_visual_end
+		) / 2.0
+
+		pulse_beam.global_basis = Basis(
+			Quaternion(
+				Vector3.UP,
+				(pulse_visual_end - pulse_visual_start).normalized()
+			)
+		)
+
+		if pulse_beam_remaining <= 0.0:
+			pulse_beam.hide()
+
+	if pulse_impact_remaining > 0.0:
+		pulse_impact_remaining = maxf(
+			pulse_impact_remaining - delta,
+			0.0
+		)
+
+		if pulse_impact_remaining <= 0.0:
+			pulse_impact.hide()
+
+func update_pulse_target() -> void:
+	has_pulse_target = false
+
+	pulse_ray.force_raycast_update()
+
+	if not pulse_ray.is_colliding():
+		return
+
+	var collider := pulse_ray.get_collider()
+
+	if is_instance_valid(collider):
+		has_pulse_target = collider.has_method(
+			"receive_pulse"
+		)
+
+func update_grapple_anchor() -> void:
+	if not is_grappling:
+		return
+
+	if not is_instance_valid(grapple_attached_body):
+		stop_grapple()
+		return
+
+	grapple_anchor = grapple_attached_body.to_global(
+		grapple_local_anchor
+	)

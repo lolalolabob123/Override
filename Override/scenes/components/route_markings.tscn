@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cs5qfoh4lb8y7"]
+
+[ext_resource type="Script" uid="uid://bbdius5pu0qlp" path="res://scripts/route_markings.gd" id="1_jq0ms"]
+[ext_resource type="Material" uid="uid://dd0f213gjfib1" path="res://assets/materials/mat_route_marking.tres" id="2_chapo"]
+[ext_resource type="Material" uid="uid://5gowe6208kql" path="res://assets/materials/mat_route_chevron.tres" id="3_mim74"]
+
+[node name="RouteMarkings" type="Node3D" unique_id=849605830]
+script = ExtResource("1_jq0ms")
+marking_material = ExtResource("2_chapo")
+chevron_material = ExtResource("3_mim74")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="." unique_id=767738700]
+
+[node name="RightEdge" type="MeshInstance3D" parent="." unique_id=565797176]
+
+[node name="Chevrons" type="MeshInstance3D" parent="." unique_id=144754106]

@@ -127,14 +127,18 @@ func _on_body_entered(body: Node3D) -> void:
 			)
 		
 		GateType.START_FINISH:
+			var was_waiting: bool = race_manager.race_state == 0
 			var previous_lap: int = race_manager.current_lap
 
 			race_manager.cross_start_finish()
 
-			if race_manager.current_lap > previous_lap:
+			if (
+				was_waiting
+				or race_manager.current_lap > previous_lap
+			):
 				race_manager.save_checkpoint_spawn(
 				respawn_point.global_transform
-				)
+			)
 
 func _on_checkpoint_reached(_index: int) -> void:
 	update_visuals()

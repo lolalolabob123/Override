@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="6_s2wjp"]
 [ext_resource type="PackedScene" uid="uid://c0f11g3i2vdon" path="res://scenes/components/race_gate.tscn" id="7_s2wjp"]
 [ext_resource type="PackedScene" uid="uid://d4haarhviq2pv" path="res://scenes/ui/race_results.tscn" id="8_ferib"]
+[ext_resource type="PackedScene" uid="uid://c3lq6y4agay1w" path="res://scenes/ui/crosshair_hud.tscn" id="9_ecwhf"]
+[ext_resource type="PackedScene" uid="uid://dnlrptyc6pbrs" path="res://scenes/components/pulse_switch.tscn" id="10_ddkq2"]
+[ext_resource type="PackedScene" uid="uid://b60k2j2jfd2m6" path="res://scenes/components/moving_platform.tscn" id="11_y81om"]
+[ext_resource type="PackedScene" uid="uid://cc42ab53jsb0" path="res://scenes/components/environment_manager.tscn" id="12_2xwjw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f8q6g"]
 
@@ -40,9 +44,10 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1204789706]
 environment = SubResource("Environment_btvvb")
 
-[node name="Player" parent="." unique_id=1643768163 node_paths=PackedStringArray("race_manager") instance=ExtResource("1_vi4pi")]
+[node name="Player" parent="." unique_id=1643768163 node_paths=PackedStringArray("race_manager", "environment_manager") instance=ExtResource("1_vi4pi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5.1, 28)
 race_manager = NodePath("../RaceManager")
+environment_manager = NodePath("../EnvironmentManager")
 edge_min_speed = 0.0
 
 [node name="DebugHud" parent="." unique_id=288896886 node_paths=PackedStringArray("player") instance=ExtResource("2_f8q6g")]
@@ -148,3 +153,31 @@ size = Vector3(44, 1, 8)
 
 [node name="RaceResults" parent="." unique_id=1160389673 node_paths=PackedStringArray("race_manager") instance=ExtResource("8_ferib")]
 race_manager = NodePath("../RaceManager")
+
+[node name="CrosshairHUD" parent="." unique_id=1778288817 instance=ExtResource("9_ecwhf")]
+
+[node name="Crosshair" parent="CrosshairHUD" index="0" unique_id=718711768 node_paths=PackedStringArray("player")]
+anchors_preset = 8
+player = NodePath("../../Player")
+
+[node name="Switch1" parent="." unique_id=1487983635 instance=ExtResource("10_ddkq2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 7, -12)
+
+[node name="Switch2" parent="." unique_id=316908278 instance=ExtResource("10_ddkq2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.5, 7, -12)
+starts_active = true
+
+[node name="VerticalPlatform" parent="." unique_id=570524204 node_paths=PackedStringArray("controlling_switch") instance=ExtResource("11_y81om")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 4.5, -8)
+controlling_switch = NodePath("../Switch1")
+
+[node name="HorizontalPlatform" parent="." unique_id=1581402603 node_paths=PackedStringArray("controlling_switch") instance=ExtResource("11_y81om")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 4.5, 8)
+controlling_switch = NodePath("../Switch2")
+movement_offset = Vector3(10, 0, 0)
+movement_speed = 10.0
+
+[node name="EnvironmentManager" parent="." unique_id=186629644 node_paths=PackedStringArray("race_manager") instance=ExtResource("12_2xwjw")]
+race_manager = NodePath("../RaceManager")
+
+[editable path="CrosshairHUD"]
