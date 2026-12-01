@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://pdh5dyrwx3aj"]
+
+[ext_resource type="Script" uid="uid://chtv2dierm23l" path="res://scripts/suspension_supports.gd" id="1_sip1n"]
+[ext_resource type="Material" uid="uid://eh72vv2raogr" path="res://assets/materials/mat_route_main.tres" id="2_n81w4"]
+
+[node name="SuspensionSupports" type="Node3D" unique_id=1066432832]
+script = ExtResource("1_sip1n")
+support_material = ExtResource("2_n81w4")
+
+[node name="LeftSupport" type="MeshInstance3D" parent="." unique_id=158307721]
+
+[node name="RightSupport" type="MeshInstance3D" parent="." unique_id=630188657]
