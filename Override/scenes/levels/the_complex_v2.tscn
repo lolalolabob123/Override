@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://b60k2j2jfd2m6" path="res://scenes/components/moving_platform.tscn" id="10_xxrxi"]
 [ext_resource type="PackedScene" uid="uid://dnlrptyc6pbrs" path="res://scenes/components/pulse_switch.tscn" id="11_74jmd"]
 [ext_resource type="PackedScene" uid="uid://cc42ab53jsb0" path="res://scenes/components/environment_manager.tscn" id="11_l0don"]
+[ext_resource type="PackedScene" uid="uid://ctokj3ve77wuu" path="res://scenes/components/rotating_platform.tscn" id="12_4rlhm"]
 [ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="12_dg55m"]
 [ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="13_uloql"]
 [ext_resource type="PackedScene" uid="uid://d4haarhviq2pv" path="res://scenes/ui/race_results.tscn" id="14_rho56"]
@@ -382,7 +383,35 @@ light_color = Color(0.8980392, 0.9137255, 0.9411765, 1)
 light_energy = 3.0
 omni_range = 35.0
 
-[node name="Sector03_Rooftops" type="Node3D" parent="Geometry" unique_id=2033484052]
+[node name="Sector03_Transfer" type="Node3D" parent="Geometry" unique_id=2033484052]
+
+[node name="TransferChamber" type="Node3D" parent="Geometry/Sector03_Transfer" unique_id=2032062543]
+
+[node name="LowerArrival" type="CSGBox3D" parent="Geometry/Sector03_Transfer/TransferChamber" unique_id=2109987449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -175)
+use_collision = true
+size = Vector3(30, 2, 40.2)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/TransferChamber/LowerArrival" unique_id=1607945275 instance=ExtResource("3_xxrxi")]
+chevron_spacing = 12.0
+chevron_width = 3.0
+
+[node name="UpperArrival" type="CSGBox3D" parent="Geometry/Sector03_Transfer/TransferChamber" unique_id=2109370925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 37, -274)
+use_collision = true
+size = Vector3(24, 2, 44.2)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/TransferChamber/UpperArrival" unique_id=77214296 instance=ExtResource("3_xxrxi")]
+marking_material = ExtResource("6_fuso8")
+chevron_material = ExtResource("6_fuso8")
+chevron_spacing = 12.0
+chevron_width = 3.0
+
+[node name="TransferMechanism" parent="Geometry/Sector03_Transfer/TransferChamber" unique_id=1716933794 node_paths=PackedStringArray("controlling_switch") instance=ExtResource("12_4rlhm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -219)
+controlling_switch = NodePath("../../../../Interactables/TransferMechanismSwitch")
 
 [node name="Sector04_Crossing" type="Node3D" parent="Geometry" unique_id=880103678]
 
@@ -420,6 +449,9 @@ omni_range = 18.0
 
 [node name="MaintenanceLiftSwitch" parent="Interactables" unique_id=1487983635 instance=ExtResource("11_74jmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 22, -97)
+
+[node name="TransferMechanismSwitch" parent="Interactables" unique_id=563397404 instance=ExtResource("11_74jmd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 22, -180)
 
 [node name="Landmarks" type="Node3D" parent="." unique_id=245111509]
 
