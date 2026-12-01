@@ -85,6 +85,17 @@ extends CharacterBody3D
 @export var grapple_cable_radius: float = 0.025
 @export var grapple_obstruction_tolerance: float = 0.15
 
+@export_range(0.0, 10.0, 0.1)
+var grapple_steering_strength: float = 2.5
+
+@export_range(0.0, 0.8, 0.05)
+var grapple_initial_redirect: float = 0.3
+
+@export_subgroup("Targeting Assistance")
+@export var grapple_assist_enabled: bool = true
+@export_range(0.0, 15.0, 0.5)
+var grapple_assist_angle: float = 5.0
+
 @export_group("Pulse Weapon")
 @export var pulse_range: float = 100.0
 @export var pulse_cooldown: float = 0.3
@@ -93,6 +104,10 @@ extends CharacterBody3D
 @export var pulse_impact_duration: float = 0.12
 @export var pulse_impact_radius: float = 0.12
 @export var pulse_color: Color = Color("#FFDA20")
+
+@export_group("Air Diving")
+@export var air_dive_acceleration: float = 45.0
+@export var air_dive_max_speed: float = 25.0
 
 var is_sliding: bool = false
 var slide_time: float = 0.0
@@ -117,6 +132,8 @@ var pulse_visual_end: Vector3 = Vector3.ZERO
 var has_pulse_target: bool = false
 var grapple_attached_body: Node3D = null
 var grapple_local_anchor: Vector3 = Vector3.ZERO
+var is_diving: bool = false
+var grapple_target_body: Node3D = null
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
@@ -231,6 +248,7 @@ func _physics_process(delta: float) -> void:
 	handle_jump()
 	update_posture()
 	apply_grapple_acceleration(delta)
+	apply_air_dive(delta)
 	move_and_slide()
 	update_edge_detection()
 	update_grapple_target()
@@ -422,6 +440,7 @@ func respawn(use_checkpoint: bool = false) -> void:
 	pulse_beam.hide()
 	pulse_impact.hide()
 	has_pulse_target = false
+	is_diving = false
 
 func handle_air_movement(
 	horizontal_velocity: Vector3,
@@ -915,19 +934,26 @@ func apply_edge_acceleration(
 	return horizontal_velocity.normalized() * new_speed
 
 func update_grapple_target() -> void:
+	can_grapple = false
+	grapple_target = Vector3.ZERO
+	grapple_distance = 0.0
+	grapple_target_body = null
+
 	grapple_ray.force_raycast_update()
 
-	can_grapple = grapple_ray.is_colliding()
+	# Direct crosshair hits always take priority.
+	if grapple_ray.is_colliding():
+		var collider := grapple_ray.get_collider()
 
-	if can_grapple:
-		grapple_target = grapple_ray.get_collision_point()
+		if collider is Node3D:
+			set_grapple_target(
+				collider as Node3D,
+				grapple_ray.get_collision_point()
+			)
+			return
 
-		grapple_distance = camera.global_position.distance_to(
-			grapple_target
-		)
-	else:
-		grapple_target = Vector3.ZERO
-		grapple_distance = 0.0
+	if grapple_assist_enabled:
+		find_assisted_grapple_target()
 
 func start_grapple() -> void:
 	update_grapple_target()
@@ -935,12 +961,10 @@ func start_grapple() -> void:
 	if not can_grapple:
 		return
 
-	var collider := grapple_ray.get_collider()
-
-	if not collider is Node3D:
+	if not is_instance_valid(grapple_target_body):
 		return
 
-	grapple_attached_body = collider as Node3D
+	grapple_attached_body = grapple_target_body
 	grapple_anchor = grapple_target
 
 	grapple_local_anchor = grapple_attached_body.to_local(
@@ -950,6 +974,8 @@ func start_grapple() -> void:
 	is_grappling = true
 	is_sliding = false
 	is_grinding = false
+	
+	apply_initial_grapple_redirect()
 
 func stop_grapple() -> void:
 	is_grappling = false
@@ -995,12 +1021,17 @@ func apply_grapple_acceleration(delta: float) -> void:
 		* delta
 	)
 
-	var speed_limit := maxf(
+	var speed_limit := maxf( 
 		previous_speed,
 		grapple_speed_limit
 	)
 
 	velocity = velocity.limit_length(speed_limit)
+	
+	redirect_grapple_momentum(
+		grapple_anchor - camera.global_position,
+		delta
+	)
 
 func update_grapple_cable() -> void:
 	if not is_grappling:
@@ -1106,8 +1137,6 @@ func handle_pulse_input(delta: float) -> void:
 
 	if Input.is_action_just_pressed("fire"):
 		fire_pulse()
-	else:
-		print("PULSE MISSED")
 
 func setup_pulse_visuals() -> void:
 	var beam_mesh := CylinderMesh.new()
@@ -1228,3 +1257,150 @@ func update_grapple_anchor() -> void:
 	grapple_anchor = grapple_attached_body.to_global(
 		grapple_local_anchor
 	)
+
+func apply_air_dive(delta: float) -> void:
+	if is_on_floor() or is_grappling:
+		is_diving = false
+		return
+
+	if Input.is_action_just_pressed("slide"):
+		is_diving = true
+
+	if not Input.is_action_pressed("slide"):
+		is_diving = false
+
+	if not is_diving:
+		return
+
+	if velocity.y > -air_dive_max_speed:
+		velocity.y = move_toward(
+			velocity.y,
+			-air_dive_max_speed,
+			air_dive_acceleration * delta
+		)
+
+func redirect_grapple_momentum(
+	direction: Vector3,
+	delta: float
+) -> void:
+	var speed := velocity.length()
+
+	if speed < 0.1:
+		return
+
+	if direction.length_squared() < 0.0001:
+		return
+
+	var current_direction := velocity.normalized()
+
+	var steering_weight := 1.0 - exp(
+		-grapple_steering_strength * delta
+	)
+
+	var new_direction := current_direction.lerp(
+		direction.normalized(),
+		steering_weight
+	)
+
+	if new_direction.length_squared() < 0.0001:
+		return
+
+	velocity = new_direction.normalized() * speed
+
+func set_grapple_target(
+	body: Node3D,
+	point: Vector3
+) -> void:
+	grapple_target_body = body
+	grapple_target = point
+
+	grapple_distance = camera.global_position.distance_to(
+		point
+	)
+
+	can_grapple = true
+
+func find_assisted_grapple_target() -> void:
+	if grapple_assist_angle <= 0.0:
+		return
+
+	var origin := camera.global_position
+	var forward := -camera.global_basis.z.normalized()
+	var right := camera.global_basis.x.normalized()
+	var up := camera.global_basis.y.normalized()
+
+	var space_state := get_world_3d().direct_space_state
+
+	var best_score: float = INF
+
+	for ring in [0.5, 1.0]:
+		var spread := tan(
+			deg_to_rad(grapple_assist_angle * ring)
+		)
+
+		for i in range(8):
+			var angle := TAU * float(i) / 8.0
+
+			var direction := (
+				forward
+				+ right * cos(angle) * spread
+				+ up * sin(angle) * spread
+			).normalized()
+
+			var query := PhysicsRayQueryParameters3D.create(
+				origin,
+				origin + direction * grapple_range,
+				grapple_ray.collision_mask
+			)
+
+			query.exclude = [get_rid()]
+
+			var result := space_state.intersect_ray(query)
+
+			if result.is_empty():
+				continue
+
+			var collider = result["collider"]
+
+			if not collider is Node3D:
+				continue
+
+			var point: Vector3 = result["position"]
+			var distance := origin.distance_to(point)
+
+			var aim_angle := forward.angle_to(
+				(point - origin).normalized()
+			)
+
+			var score := (
+				aim_angle
+				+ distance / grapple_range * 0.01
+			)
+
+			if score < best_score:
+				best_score = score
+
+				set_grapple_target(
+					collider as Node3D,
+					point
+				)
+
+func apply_initial_grapple_redirect() -> void:
+	var speed := velocity.length()
+
+	if speed < 0.1:
+		return
+
+	var direction := (
+		grapple_anchor - camera.global_position
+	).normalized()
+
+	var new_direction := velocity.normalized().lerp(
+		direction,
+		grapple_initial_redirect
+	)
+
+	if new_direction.length_squared() < 0.0001:
+		return
+
+	velocity = new_direction.normalized() * speed

@@ -31,6 +31,13 @@ size = Vector3(8, 2, 28.4)
 material = ExtResource("1_y81u0")
 size = Vector3(8, 2, 28.4)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_4cejx"]
+size = Vector3(10, 2, 39.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bu4vg"]
+material = ExtResource("2_1l1p5")
+size = Vector3(10, 2, 39.2)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f18p8"]
 
 [sub_resource type="Sky" id="Sky_vi4pi"]
@@ -209,7 +216,113 @@ chevron_spacing = 6.0
 
 [node name="Sector04_Crossing" type="Node3D" parent="Geometry" unique_id=880103678]
 
+[node name="CrossingApproach" type="CSGBox3D" parent="Geometry/Sector04_Crossing" unique_id=1746778276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 15.238, -77.873)
+use_collision = true
+size = Vector3(16, 2, 30)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Crossing/CrossingApproach" unique_id=410802410 instance=ExtResource("3_3kepo")]
+chevron_spacing = 10.0
+reverse_direction = true
+
+[node name="CrossingBuilding01" type="Node3D" parent="Geometry/Sector04_Crossing" unique_id=1002272995]
+
+[node name="BuildingBody" type="CSGBox3D" parent="Geometry/Sector04_Crossing/CrossingBuilding01" unique_id=1599214351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 7.619, -5.873)
+use_collision = true
+size = Vector3(40, 15.238, 36)
+material = ExtResource("1_mcufo")
+
+[node name="Rooftop" type="CSGBox3D" parent="Geometry/Sector04_Crossing/CrossingBuilding01" unique_id=2131744452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 15.238, -5.873)
+use_collision = true
+size = Vector3(40, 2, 36)
+material = ExtResource("1_y81u0")
+
+[node name="CrossingTower" type="CSGBox3D" parent="Geometry/Sector04_Crossing/CrossingBuilding01" unique_id=356260584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 28.238, -17.873)
+use_collision = true
+size = Vector3(8, 24, 8)
+material = ExtResource("1_mcufo")
+
+[node name="CrossingTurn" type="CSGBox3D" parent="Geometry/Sector04_Crossing" unique_id=591058626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 15.238, -66.873)
+use_collision = true
+size = Vector3(24, 2, 8)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Crossing/CrossingTurn" unique_id=687679263 instance=ExtResource("3_3kepo")]
+route_direction = 1
+chevron_spacing = 8.0
+reverse_direction = true
+
+[node name="CrossingBridgeMain" type="CSGBox3D" parent="Geometry/Sector04_Crossing" unique_id=638982116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 15.238, -43.373)
+use_collision = true
+size = Vector3(8, 2, 43.2)
+material = ExtResource("1_y81u0")
+
 [node name="Sector05_Descent" type="Node3D" parent="Geometry" unique_id=235100746]
+
+[node name="DescentRamp" type="CSGBox3D" parent="Geometry/Sector05_Descent" unique_id=148462919]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, -0.104528464, 0, 0.104528464, 0.9945219, 44, 12.124, 42.036)
+use_collision = true
+size = Vector3(16, 2, 60)
+material = ExtResource("2_1l1p5")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Descent/DescentRamp" unique_id=2006861881 instance=ExtResource("3_3kepo")]
+reverse_direction = true
+
+[node name="DescentLanding" type="CSGBox3D" parent="Geometry/Sector05_Descent" unique_id=2053799631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 9, 83.767)
+use_collision = true
+size = Vector3(16, 2, 24)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Descent/DescentLanding" unique_id=401061196 instance=ExtResource("3_3kepo")]
+chevron_spacing = 8.0
+reverse_direction = true
+
+[node name="ReturnConnection" type="Node3D" parent="Geometry/Sector05_Descent" unique_id=1507215624]
+
+[node name="ReturnTurn01" type="CSGBox3D" parent="Geometry/Sector05_Descent/ReturnConnection" unique_id=329298783]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 32, 9, 96)
+use_collision = true
+size = Vector3(16, 2, 36)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Descent/ReturnConnection/ReturnTurn01" unique_id=1721545629 instance=ExtResource("3_3kepo")]
+chevron_spacing = 12.0
+reverse_direction = true
+
+[node name="ReturnStraight" type="CSGBox3D" parent="Geometry/Sector05_Descent/ReturnConnection" unique_id=86636885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 9, 108)
+use_collision = true
+size = Vector3(100, 2, 16)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Descent/ReturnConnection/ReturnStraight" unique_id=1254540248 instance=ExtResource("3_3kepo")]
+route_direction = 1
+reverse_direction = true
+
+[node name="ReturnTurn02" type="CSGBox3D" parent="Geometry/Sector05_Descent/ReturnConnection" unique_id=2143058655]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -88, 9, 96)
+use_collision = true
+size = Vector3(16, 2, 36)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Descent/ReturnConnection/ReturnTurn02" unique_id=1624044970 instance=ExtResource("3_3kepo")]
+chevron_spacing = 12.0
+
+[node name="LaunchConnection" type="CSGBox3D" parent="Geometry/Sector05_Descent/ReturnConnection" unique_id=1143682376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 9, 96)
+use_collision = true
+size = Vector3(16, 2, 16)
+material = ExtResource("1_y81u0")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Descent/ReturnConnection/LaunchConnection" unique_id=619739431 instance=ExtResource("3_3kepo")]
+chevron_spacing = 8.0
 
 [node name="RaceGates" type="Node3D" parent="." unique_id=1190779851]
 
@@ -228,6 +341,21 @@ shape = SubResource("BoxShape3D_t2rwf")
 
 [node name="PlatformMesh" parent="Interactables/AscentBridge" index="1" unique_id=1187366858]
 mesh = SubResource("BoxMesh_t2rwf")
+
+[node name="CrossingBridgeShortcut" parent="Interactables" unique_id=1764670332 node_paths=PackedStringArray("controlling_switch") instance=ExtResource("8_t2rwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 15.238, -43.373)
+controlling_switch = NodePath("../CrossingBridgeSwitch")
+movement_offset = Vector3(-20, 0, 0)
+movement_speed = 4.0
+
+[node name="CollisionShape3D" parent="Interactables/CrossingBridgeShortcut" index="0" unique_id=1940018133]
+shape = SubResource("BoxShape3D_4cejx")
+
+[node name="PlatformMesh" parent="Interactables/CrossingBridgeShortcut" index="1" unique_id=1187366858]
+mesh = SubResource("BoxMesh_bu4vg")
+
+[node name="CrossingBridgeSwitch" parent="Interactables" unique_id=68524942 instance=ExtResource("7_xw4vj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 53, 19, -88)
 
 [node name="Landmarks" type="Node3D" parent="." unique_id=245111509]
 
@@ -265,4 +393,5 @@ anchors_preset = 8
 player = NodePath("../../Player")
 
 [editable path="Interactables/AscentBridge"]
+[editable path="Interactables/CrossingBridgeShortcut"]
 [editable path="CrosshairHUD"]

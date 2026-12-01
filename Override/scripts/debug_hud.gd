@@ -36,6 +36,10 @@ func _process(_delta: float) -> void:
 	if player.get("is_grinding") == true:
 		state_label.text = "State: GRINDING"
 		state_label.modulate = Color("#39E887")
+	
+	elif player.get("is_diving") == true:
+		state_label.text = "State: DIVING"
+		state_label.modulate = Color("#B58CFF")
 
 	elif player.get("is_sliding") == true:
 		state_label.text = "State: SLIDING"
