@@ -5,6 +5,14 @@ extends CanvasLayer
 @onready var timer_label: Label = $Panel/Margin/Stats/Timer
 @onready var checkpoint_label: Label = $Panel/Margin/Stats/CheckpointProgress
 @onready var lap_label: Label = $Panel/Margin/Stats/LapProgress
+@onready var section_label: Label = $Panel/Margin/Stats/SectionTime
+@onready var section_best_label: Label = (
+	$Panel/Margin/Stats/SectionBest
+)
+
+@onready var section_delta_label: Label = (
+	$Panel/Margin/Stats/SectionDelta
+)
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(race_manager):
@@ -26,3 +34,50 @@ func _process(_delta: float) -> void:
 			race_manager.total_laps
 		]
 		lap_label.modulate = Color.WHITE
+	
+	if race_manager.last_section_time < 0.0:
+		section_label.text = "SECTION: --:--.---"
+		section_label.modulate = Color.WHITE
+	else:
+		section_label.text = "SECTION %02d: %s" % [
+			race_manager.last_section_index,
+			race_manager.format_time(
+				race_manager.last_section_time
+			)
+		]
+
+		section_label.modulate = Color("#58C4FF")
+		update_section_comparison()
+
+func update_section_comparison() -> void:
+	if race_manager.last_section_time < 0.0:
+		section_best_label.hide()
+		section_delta_label.hide()
+		return
+
+	section_best_label.show()
+	section_delta_label.show()
+
+	section_best_label.text = "BEST: %s" % (
+		race_manager.format_time(
+			race_manager.last_section_best
+		)
+	)
+
+	if not race_manager.has_section_comparison:
+		section_delta_label.text = "FIRST RECORD"
+		section_delta_label.modulate = Color("#39E887")
+		return
+
+	var delta: float = race_manager.last_section_delta
+
+	section_delta_label.text = "%+.3fs" % delta
+
+	if delta < 0.0:
+		section_delta_label.modulate = Color("#39E887")
+
+	elif delta > 0.0:
+		section_delta_label.modulate = Color("#E88759")
+
+	else:
+		section_delta_label.modulate = Color.WHITE

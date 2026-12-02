@@ -11,12 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://c4fj2gdqcixwn" path="res://scenes/components/tunnel_frame.tscn" id="6_gor7k"]
 [ext_resource type="PackedScene" uid="uid://pdh5dyrwx3aj" path="res://scenes/components/suspension_supports.tscn" id="9_0t8g0"]
 [ext_resource type="PackedScene" uid="uid://cep7nwh20bi7f" path="res://scenes/player/player.tscn" id="9_8kcul"]
-[ext_resource type="PackedScene" uid="uid://cpb3tljivqv6q" path="res://scenes/components/processing_beam.tscn" id="9_exl8e"]
 [ext_resource type="PackedScene" uid="uid://c1infbskkwqh" path="res://scenes/components/race_manager.tscn" id="10_ad4uu"]
-[ext_resource type="PackedScene" uid="uid://b60k2j2jfd2m6" path="res://scenes/components/moving_platform.tscn" id="10_xxrxi"]
-[ext_resource type="PackedScene" uid="uid://dnlrptyc6pbrs" path="res://scenes/components/pulse_switch.tscn" id="11_74jmd"]
+[ext_resource type="PackedScene" uid="uid://binc85lvwg7ab" path="res://scenes/components/checkpoint_gateway.tscn" id="11_74jmd"]
 [ext_resource type="PackedScene" uid="uid://cc42ab53jsb0" path="res://scenes/components/environment_manager.tscn" id="11_l0don"]
-[ext_resource type="PackedScene" uid="uid://ctokj3ve77wuu" path="res://scenes/components/rotating_platform.tscn" id="12_4rlhm"]
+[ext_resource type="PackedScene" uid="uid://c0f11g3i2vdon" path="res://scenes/components/race_gate.tscn" id="12_0t8g0"]
 [ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="12_dg55m"]
 [ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="13_uloql"]
 [ext_resource type="PackedScene" uid="uid://d4haarhviq2pv" path="res://scenes/ui/race_results.tscn" id="14_rho56"]
@@ -44,22 +42,31 @@ size = Vector3(8, 0.5, 0.04)
 
 [sub_resource type="BoxMesh" id="BoxMesh_82m6p"]
 material = ExtResource("6_fuso8")
-size = Vector3(15, 0.02, 0.6)
+size = Vector3(11, 0.02, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_74jmd"]
-size = Vector3(10, 4, 8)
+[sub_resource type="BoxMesh" id="BoxMesh_lcfd2"]
+material = ExtResource("6_fuso8")
+size = Vector3(6, 0.4, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xxrxi"]
+material = ExtResource("6_fuso8")
+size = Vector3(0.04, 0.4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_74jmd"]
+material = ExtResource("6_fuso8")
+size = Vector3(6, 0.04, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fuso8"]
+size = Vector3(8, 5, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0t8g0"]
-material = ExtResource("1_j5jbe")
-size = Vector3(10, 4, 8)
+size = Vector3(8, 5, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_afyma"]
-material = ExtResource("6_fuso8")
-size = Vector3(8, 0.5, 0.04)
+[sub_resource type="BoxShape3D" id="BoxShape3D_0t8g0"]
+size = Vector3(16, 8, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_1sqna"]
-material = ExtResource("6_fuso8")
-size = Vector3(8, 0.04, 2)
+[sub_resource type="BoxMesh" id="BoxMesh_fuso8"]
+size = Vector3(16, 8, 2)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f18p8"]
 
@@ -84,75 +91,75 @@ material = ExtResource("1_j5jbe")
 
 [node name="LeftWall" type="CSGBox3D" parent="Environment/VerticalChamber" unique_id=1035039706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 20, -110)
-use_collision = true
+visible = false
 size = Vector3(4, 120, 280)
 material = ExtResource("1_j5jbe")
 
 [node name="RightWall" type="CSGBox3D" parent="Environment/VerticalChamber" unique_id=854170294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 20, -110)
-use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 20, -110)
+visible = false
 size = Vector3(4, 120, 280)
 material = ExtResource("1_j5jbe")
 
 [node name="Ceiling" type="CSGBox3D" parent="Environment/VerticalChamber" unique_id=44630811]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 82, -110)
-use_collision = true
-size = Vector3(144, 4, 280)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 82, -110)
+visible = false
+size = Vector3(224, 4, 280)
 material = ExtResource("1_j5jbe")
 
 [node name="ChamberFloor" type="CSGBox3D" parent="Environment/VerticalChamber" unique_id=760569815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -42, -110)
-use_collision = true
-size = Vector3(144, 4, 280)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -42, -110)
+visible = false
+size = Vector3(224, 4, 280)
 material = ExtResource("1_j5jbe")
 
 [node name="StructuralColumns" type="Node3D" parent="Environment/VerticalChamber" unique_id=18196437]
 
 [node name="LeftColumn01" type="CSGBox3D" parent="Environment/VerticalChamber/StructuralColumns" unique_id=605004149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63, 20, -10)
-use_collision = true
+visible = false
 size = Vector3(10, 120, 12)
 material = ExtResource("2_exl8e")
 
 [node name="LeftColumn02" type="CSGBox3D" parent="Environment/VerticalChamber/StructuralColumns" unique_id=1282955259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63, 20, -70)
-use_collision = true
+visible = false
 size = Vector3(10, 120, 12)
 material = ExtResource("2_exl8e")
 
 [node name="LeftColumn03" type="CSGBox3D" parent="Environment/VerticalChamber/StructuralColumns" unique_id=2014685226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63, 20, -130)
-use_collision = true
+visible = false
 size = Vector3(10, 120, 12)
 material = ExtResource("2_exl8e")
 
 [node name="LeftColumn04" type="CSGBox3D" parent="Environment/VerticalChamber/StructuralColumns" unique_id=530930387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63, 20, -190)
-use_collision = true
+visible = false
 size = Vector3(10, 120, 12)
 material = ExtResource("2_exl8e")
 
 [node name="RightColumn01" type="CSGBox3D" parent="Environment/VerticalChamber/StructuralColumns" unique_id=1612455539]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 20, -10)
-use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 20, -10)
+visible = false
 size = Vector3(10, 120, 12)
 material = ExtResource("2_exl8e")
 
 [node name="RightColumn02" type="CSGBox3D" parent="Environment/VerticalChamber/StructuralColumns" unique_id=1780219031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 20, -70)
-use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 20, -70)
+visible = false
 size = Vector3(10, 120, 12)
 material = ExtResource("2_exl8e")
 
 [node name="RightColumn03" type="CSGBox3D" parent="Environment/VerticalChamber/StructuralColumns" unique_id=1474538289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 20, -130)
-use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 20, -130)
+visible = false
 size = Vector3(10, 120, 12)
 material = ExtResource("2_exl8e")
 
 [node name="RightColumn04" type="CSGBox3D" parent="Environment/VerticalChamber/StructuralColumns" unique_id=1859527158]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 20, -190)
-use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 20, -190)
+visible = false
 size = Vector3(10, 120, 12)
 material = ExtResource("2_exl8e")
 
@@ -168,13 +175,13 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -57.
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -57.8, 30, -130)
 
 [node name="RightLight01" parent="Environment/VerticalChamber/ChamberLighting" unique_id=2052701039 instance=ExtResource("3_fuso8")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 57.8, 30, -10)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 137.8, 30, -10)
 
 [node name="RightLight02" parent="Environment/VerticalChamber/ChamberLighting" unique_id=1590563603 instance=ExtResource("3_fuso8")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 57.8, 30, -70)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 137.8, 30, -70)
 
 [node name="RightLight03" parent="Environment/VerticalChamber/ChamberLighting" unique_id=1638265117 instance=ExtResource("3_fuso8")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 57.8, 30, -130)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 137.8, 30, -130)
 
 [node name="Geometry" type="Node3D" parent="." unique_id=592423099]
 
@@ -185,7 +192,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 57.8
 [node name="TunnelFloor" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1403503721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 60)
 use_collision = true
-size = Vector3(12, 2, 60)
+size = Vector3(8, 2, 60)
 material = ExtResource("2_exl8e")
 
 [node name="RouteMarkings" parent="Geometry/Sector01_Launch/LaunchTunnel/TunnelFloor" unique_id=849605830 instance=ExtResource("3_xxrxi")]
@@ -196,21 +203,21 @@ chevron_length = 2.0
 chevron_thickness = 0.35000000000000003
 
 [node name="LeftWall" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=69406692]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 34, 60)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 32.75, 60)
 use_collision = true
-size = Vector3(2, 10, 60)
+size = Vector3(2, 7.5, 60)
 material = ExtResource("1_j5jbe")
 
 [node name="RightWall" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1365945168]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 34, 60)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 32.75, 60)
 use_collision = true
-size = Vector3(2, 10, 60)
+size = Vector3(2, 7.5, 60)
 material = ExtResource("1_j5jbe")
 
-[node name="Ceiling" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=2133924091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 60)
+[node name="TunnelCeiling" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=2133924091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36.5, 60)
 use_collision = true
-size = Vector3(16, 2, 60)
+size = Vector3(12, 2, 60)
 material = ExtResource("3_lrkup")
 
 [node name="LeftLightStrip" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1614032056]
@@ -239,8 +246,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 37)
 [node name="LaunchRamp" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=1025701272]
 transform = Transform3D(1, 0, 0, 0, 0.95105654, 0.309017, 0, -0.309017, 0.95105654, 0, 22.823, 11.235)
 use_collision = true
-size = Vector3(12, 2, 40)
-material = ExtResource("4_74jmd")
+size = Vector3(8, 2, 40)
+material = ExtResource("2_exl8e")
 
 [node name="RouteMarkings" parent="Geometry/Sector01_Launch/LaunchRamp" unique_id=1316613945 instance=ExtResource("3_xxrxi")]
 edge_inset = 0.5
@@ -252,7 +259,7 @@ chevron_thickness = 0.35000000000000003
 [node name="LaunchPlatform" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=397335515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.639, -15.042)
 use_collision = true
-size = Vector3(12, 2, 14)
+size = Vector3(8, 2, 14)
 material = ExtResource("2_exl8e")
 
 [node name="RouteMarkings" parent="Geometry/Sector01_Launch/LaunchPlatform" unique_id=752381743 instance=ExtResource("3_xxrxi")]
@@ -289,9 +296,9 @@ light_energy = 2.5
 omni_range = 18.0
 
 [node name="LandingPlatform01" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=576131086]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -110)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -90)
 use_collision = true
-size = Vector3(24, 2, 90)
+size = Vector3(12, 2, 50)
 material = ExtResource("2_exl8e")
 
 [node name="LandingLight" type="OmniLight3D" parent="Geometry/Sector02_Ascent/GrappleChamber/LandingPlatform01" unique_id=1924145387]
@@ -319,9 +326,9 @@ light_energy = 2.5
 omni_range = 18.0
 
 [node name="LandingPlatform02" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=247091351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 31, -127)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 31, -112)
 use_collision = true
-size = Vector3(16, 2, 90)
+size = Vector3(12, 2, 60)
 material = ExtResource("2_exl8e")
 
 [node name="RouteMarkings" parent="Geometry/Sector02_Ascent/GrappleChamber/LandingPlatform02" unique_id=1289244435 instance=ExtResource("3_xxrxi")]
@@ -331,7 +338,7 @@ chevron_spacing = 10.0
 chevron_width = 3.0
 
 [node name="DepartureMarking" type="MeshInstance3D" parent="Geometry/Sector02_Ascent/GrappleChamber/LandingPlatform02" unique_id=1262893307]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, -44.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, -29.5)
 mesh = SubResource("BoxMesh_82m6p")
 
 [node name="LandingLight" type="OmniLight3D" parent="Geometry/Sector02_Ascent/GrappleChamber/LandingPlatform02" unique_id=626437890]
@@ -340,118 +347,277 @@ light_color = Color(0.8980392, 0.9137255, 0.9411765, 1)
 light_energy = 3.0
 omni_range = 35.0
 
-[node name="ProcessingLane" type="Node3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=902770815]
-
-[node name="ProcessingBeam01" parent="Geometry/Sector02_Ascent/GrappleChamber/ProcessingLane" unique_id=1964391906 instance=ExtResource("9_exl8e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 19, -108)
-
-[node name="ProcessingBeam02" parent="Geometry/Sector02_Ascent/GrappleChamber/ProcessingLane" unique_id=1574572817 instance=ExtResource("9_exl8e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 19, -128)
-
-[node name="ProcessingBeam03" parent="Geometry/Sector02_Ascent/GrappleChamber/ProcessingLane" unique_id=1902595178 instance=ExtResource("9_exl8e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 19, -148)
-
-[node name="MaintenanceNetwork" type="Node3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=1595484892]
-
-[node name="MaintenanceAnchor01" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber/MaintenanceNetwork" unique_id=952385304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 49, -193)
+[node name="RecoveryPlatform01" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=1726455913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -73)
 use_collision = true
-size = Vector3(10, 4, 8)
+size = Vector3(20, 2, 30)
 material = ExtResource("1_j5jbe")
-
-[node name="GrappleIndicator" type="MeshInstance3D" parent="Geometry/Sector02_Ascent/GrappleChamber/MaintenanceNetwork/MaintenanceAnchor01" unique_id=2137816037]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 4.03)
-mesh = SubResource("BoxMesh_j5jbe")
-
-[node name="SuspensionSupports" parent="Geometry/Sector02_Ascent/GrappleChamber/MaintenanceNetwork/MaintenanceAnchor01" unique_id=1660670475 instance=ExtResource("9_0t8g0")]
-
-[node name="AnchorLight" type="OmniLight3D" parent="Geometry/Sector02_Ascent/GrappleChamber/MaintenanceNetwork/MaintenanceAnchor01" unique_id=1806440236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
-light_color = Color(0.34509805, 0.76862746, 1, 1)
-light_energy = 2.5
-omni_range = 18.0
-
-[node name="MaintenanceLanding01" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber/MaintenanceNetwork" unique_id=1975717476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 37, -232)
-use_collision = true
-size = Vector3(20, 2, 40)
-material = ExtResource("2_exl8e")
-
-[node name="LandingLight" type="OmniLight3D" parent="Geometry/Sector02_Ascent/GrappleChamber/MaintenanceNetwork/MaintenanceLanding01" unique_id=716434915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
-light_color = Color(0.8980392, 0.9137255, 0.9411765, 1)
-light_energy = 3.0
-omni_range = 35.0
 
 [node name="Sector03_Transfer" type="Node3D" parent="Geometry" unique_id=2033484052]
 
-[node name="TransferChamber" type="Node3D" parent="Geometry/Sector03_Transfer" unique_id=2032062543]
+[node name="ProcessingCircuit" type="Node3D" parent="Geometry/Sector03_Transfer" unique_id=2032062543]
 
-[node name="LowerArrival" type="CSGBox3D" parent="Geometry/Sector03_Transfer/TransferChamber" unique_id=2109987449]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -175)
+[node name="CornerApproach" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=1487888548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -125)
 use_collision = true
-size = Vector3(30, 2, 40.2)
+size = Vector3(16, 2, 20.4)
 material = ExtResource("2_exl8e")
 
-[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/TransferChamber/LowerArrival" unique_id=1607945275 instance=ExtResource("3_xxrxi")]
-chevron_spacing = 12.0
+[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/ProcessingCircuit/CornerApproach" unique_id=1438627848 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 8.0
+chevron_width = 3.0
+chevron_length = 2.0
+chevron_thickness = 0.35000000000000003
+
+[node name="CornerDiagonal" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=716897022]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 9, 18, -150.588)
+use_collision = true
+size = Vector3(16, 2, 36.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/ProcessingCircuit/CornerDiagonal" unique_id=1585203458 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 8.0
+chevron_width = 3.0
+chevron_length = 2.0
+chevron_thickness = 0.35000000000000003
+
+[node name="CornerExit" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=512438791]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 33.588, 18, -175.177)
+use_collision = true
+size = Vector3(16, 2, 36.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/ProcessingCircuit/CornerExit" unique_id=906747991 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 8.0
+chevron_width = 3.0
+chevron_length = 2.0
+chevron_thickness = 0.35000000000000003
+
+[node name="CornerFinal" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=981920155]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 66.177, 18, -184.177)
+use_collision = true
+size = Vector3(12, 2, 30.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/ProcessingCircuit/CornerFinal" unique_id=987319823 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 8.0
+chevron_width = 3.0
+chevron_length = 2.0
+chevron_thickness = 0.35000000000000003
+
+[node name="ConvergencePlatform" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=1780347658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 18, -184.177)
+use_collision = true
+size = Vector3(26, 2, 16)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/ProcessingCircuit/ConvergencePlatform" unique_id=2116791523 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+route_direction = 1
+chevron_spacing = 8.0
+
+[node name="TechnicalShortcut" type="Node3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=914762191]
+
+[node name="ShortcutAnchor01" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut" unique_id=56487093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 40, -148)
+use_collision = true
+size = Vector3(8, 3, 6)
+material = ExtResource("1_j5jbe")
+
+[node name="FrontIndicator" type="MeshInstance3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut/ShortcutAnchor01" unique_id=326775547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 3.03)
+mesh = SubResource("BoxMesh_lcfd2")
+
+[node name="LeftIndicator" type="MeshInstance3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut/ShortcutAnchor01" unique_id=859808772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.03, -1, 0)
+mesh = SubResource("BoxMesh_xxrxi")
+
+[node name="BottomIndicator" type="MeshInstance3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut/ShortcutAnchor01" unique_id=1395994741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.53, 0)
+mesh = SubResource("BoxMesh_74jmd")
+
+[node name="ShortcutAnchor02" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut" unique_id=1107412945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 32, -170)
+use_collision = true
+size = Vector3(8, 3, 6)
+material = ExtResource("1_j5jbe")
+
+[node name="FrontIndicator" type="MeshInstance3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut/ShortcutAnchor02" unique_id=1571179568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 3.03)
+mesh = SubResource("BoxMesh_lcfd2")
+
+[node name="LeftIndicator" type="MeshInstance3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut/ShortcutAnchor02" unique_id=1169314851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.03, -1, 0)
+mesh = SubResource("BoxMesh_xxrxi")
+
+[node name="BottomIndicator" type="MeshInstance3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut/ShortcutAnchor02" unique_id=329267737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.53, 0)
+mesh = SubResource("BoxMesh_74jmd")
+
+[node name="CheckpointGateway01" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=259353283 instance=ExtResource("11_74jmd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 101, 19, -184.177)
+
+[node name="CheckpointExit" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=467637248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 18, -184.177)
+use_collision = true
+size = Vector3(24.4, 2, 12)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/ProcessingCircuit/CheckpointExit" unique_id=375128006 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+route_direction = 1
+chevron_spacing = 8.0
+
+[node name="Sector04_Descent" type="Node3D" parent="Geometry" unique_id=880103678]
+
+[node name="DescendingSwitchback" type="Node3D" parent="Geometry/Sector04_Descent" unique_id=1992726645]
+
+[node name="DescentEntry" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=194627387]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 141, 18, -184.177)
+use_collision = true
+size = Vector3(12, 2, 20.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/DescentEntry" unique_id=778060991 instance=ExtResource("3_xxrxi")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 184.177, -18, 140.99998)
+edge_inset = 0.5
+chevron_spacing = 8.0
 chevron_width = 3.0
 
-[node name="UpperArrival" type="CSGBox3D" parent="Geometry/Sector03_Transfer/TransferChamber" unique_id=2109370925]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 37, -274)
+[node name="DescentTurn01" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1565487579]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 161.392, 18, -178.177)
 use_collision = true
-size = Vector3(24, 2, 44.2)
+size = Vector3(14, 2, 24.4)
 material = ExtResource("2_exl8e")
 
-[node name="RouteMarkings" parent="Geometry/Sector03_Transfer/TransferChamber/UpperArrival" unique_id=77214296 instance=ExtResource("3_xxrxi")]
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/DescentTurn01" unique_id=829896592 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 8.0
+chevron_width = 3.0
+
+[node name="DescentTurn02" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1307670201]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 177.784, 18, -161.785)
+use_collision = true
+size = Vector3(14, 2, 24.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/DescentTurn02" unique_id=229940492 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 8.0
+chevron_width = 3.0
+
+[node name="DescentRamp" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=302740298]
+transform = Transform3D(1, 0, 0, 0, 0.92718387, -0.37460658, 0, 0.37460658, 0.92718387, 183.784, 11.255, -134.096)
+use_collision = true
+size = Vector3(12, 2, 36.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/DescentRamp" unique_id=752267717 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 6.0
+chevron_width = 3.0
+reverse_direction = true
+
+[node name="DescentLanding" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1181058895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183.784, 4.364, -99.874)
+use_collision = true
+size = Vector3(16, 2, 35.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/DescentLanding" unique_id=560427102 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 6.0
+chevron_width = 3.0
+reverse_direction = true
+
+[node name="ReturnTurn01" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1531018937]
+transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 177.784, 4.364, -71.782)
+use_collision = true
+size = Vector3(16, 2, 24.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/ReturnTurn01" unique_id=1151943906 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 6.0
+chevron_width = 3.0
+reverse_direction = true
+
+[node name="ReturnTurn02" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1119416643]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 161.392, 4.364, -55.39)
+use_collision = true
+size = Vector3(16, 2, 24.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/ReturnTurn02" unique_id=1531533172 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 6.0
+chevron_width = 3.0
+reverse_direction = true
+
+[node name="ReturnStraight" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=457289908]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 120, 4.364, -49.39)
+use_collision = true
+size = Vector3(12, 2, 62.8)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/ReturnStraight" unique_id=1138264495 instance=ExtResource("3_xxrxi")]
+edge_inset = 0.5
+chevron_spacing = 6.0
+chevron_width = 3.0
+reverse_direction = true
+
+[node name="CompetitiveShortcut" type="Node3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1796811388]
+
+[node name="ShortcutDescentRamp" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback/CompetitiveShortcut" unique_id=832329776]
+transform = Transform3D(1, 0, 0, 0, 0.985996, -0.16676874, 0, 0.16676874, 0.985996, 140, 9.69, -126)
+use_collision = true
+size = Vector3(8, 2, 46)
+material = ExtResource("4_74jmd")
+
+[node name="RouteMarkings" parent="Geometry/Sector04_Descent/DescendingSwitchback/CompetitiveShortcut/ShortcutDescentRamp" unique_id=1565001115 instance=ExtResource("3_xxrxi")]
 marking_material = ExtResource("6_fuso8")
+edge_inset = 0.4
 chevron_material = ExtResource("6_fuso8")
-chevron_spacing = 12.0
-chevron_width = 3.0
-
-[node name="TransferMechanism" parent="Geometry/Sector03_Transfer/TransferChamber" unique_id=1716933794 node_paths=PackedStringArray("controlling_switch") instance=ExtResource("12_4rlhm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -219)
-controlling_switch = NodePath("../../../../Interactables/TransferMechanismSwitch")
-
-[node name="Sector04_Crossing" type="Node3D" parent="Geometry" unique_id=880103678]
+chevron_spacing = 8.0
+chevron_width = 2.5
+chevron_length = 2.0
+reverse_direction = true
 
 [node name="Sector05_Descent" type="Node3D" parent="Geometry" unique_id=235100746]
 
 [node name="RaceGates" type="Node3D" parent="." unique_id=1190779851]
 
-[node name="Interactables" type="Node3D" parent="." unique_id=651008292]
+[node name="StartFinishGate" parent="RaceGates" unique_id=2085275853 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("12_0t8g0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.5, 75)
+gate_type = 3
+race_manager = NodePath("../../RaceManager")
+player = NodePath("../../Player")
 
-[node name="MaintenanceLift" parent="Interactables" unique_id=570524204 node_paths=PackedStringArray("controlling_switch") instance=ExtResource("10_xxrxi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 24, -151)
-controlling_switch = NodePath("../MaintenanceLiftSwitch")
-movement_offset = Vector3(0, 16, 0)
-movement_speed = 3.0
+[node name="CollisionShape3D" parent="RaceGates/StartFinishGate" index="0" unique_id=1995889125]
+shape = SubResource("BoxShape3D_fuso8")
 
-[node name="CollisionShape3D" parent="Interactables/MaintenanceLift" index="0" unique_id=1940018133]
-shape = SubResource("BoxShape3D_74jmd")
-
-[node name="PlatformMesh" parent="Interactables/MaintenanceLift" index="1" unique_id=1187366858]
+[node name="GateVisual" parent="RaceGates/StartFinishGate" index="1" unique_id=564999807]
+visible = false
 mesh = SubResource("BoxMesh_0t8g0")
 
-[node name="FrontIndicator" type="MeshInstance3D" parent="Interactables/MaintenanceLift" unique_id=1850054418]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 4.03)
-mesh = SubResource("BoxMesh_afyma")
+[node name="Checkpoint01" parent="RaceGates" unique_id=878456426 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("12_0t8g0")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 101, 23, -184.177)
+gate_type = 2
+race_manager = NodePath("../../RaceManager")
+player = NodePath("../../Player")
 
-[node name="BottomIndicator" type="MeshInstance3D" parent="Interactables/MaintenanceLift" unique_id=756695330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.03, 0)
-mesh = SubResource("BoxMesh_1sqna")
+[node name="CollisionShape3D" parent="RaceGates/Checkpoint01" index="0" unique_id=1995889125]
+shape = SubResource("BoxShape3D_0t8g0")
 
-[node name="AnchorLight" type="OmniLight3D" parent="Interactables/MaintenanceLift" unique_id=1231801072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
-light_color = Color(0.34509805, 0.76862746, 1, 1)
-light_energy = 2.5
-omni_range = 18.0
+[node name="GateVisual" parent="RaceGates/Checkpoint01" index="1" unique_id=564999807]
+visible = false
+mesh = SubResource("BoxMesh_fuso8")
 
-[node name="MaintenanceLiftSwitch" parent="Interactables" unique_id=1487983635 instance=ExtResource("11_74jmd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 22, -97)
-
-[node name="TransferMechanismSwitch" parent="Interactables" unique_id=563397404 instance=ExtResource("11_74jmd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 22, -180)
+[node name="Interactables" type="Node3D" parent="." unique_id=651008292]
 
 [node name="Landmarks" type="Node3D" parent="." unique_id=245111509]
 
@@ -466,6 +632,11 @@ environment = SubResource("Environment_veusf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.1, 82)
 race_manager = NodePath("../RaceManager")
 environment_manager = NodePath("../EnvironmentManager")
+slide_speed_limit = 24.0
+running_slope_speed_limit = 20.0
+sliding_slope_speed_limit = 28.0
+edge_speed_limit = 30.0
+grapple_speed_limit = 30.0
 grapple_steering_strength = 4.0
 
 [node name="RaceManager" parent="." unique_id=2099500948 instance=ExtResource("10_ad4uu")]
@@ -489,5 +660,6 @@ race_manager = NodePath("../RaceManager")
 anchors_preset = 8
 player = NodePath("../../Player")
 
-[editable path="Interactables/MaintenanceLift"]
+[editable path="RaceGates/StartFinishGate"]
+[editable path="RaceGates/Checkpoint01"]
 [editable path="CrosshairHUD"]

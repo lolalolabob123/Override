@@ -55,11 +55,11 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	var platform := get_parent() as CSGBox3D
+	var platform_size := get_platform_size()
 
-	if not is_instance_valid(platform):
+	if platform_size == Vector3.ZERO:
 		return
-
+		
 	var settings: Array = [
 		marking_material,
 		marking_width,
@@ -77,22 +77,20 @@ func _process(_delta: float) -> void:
 	]
 
 	if (
-		platform.size != previous_size
+		platform_size != previous_size
 		or settings != previous_settings
 	):
 		update_markings()
 
-		previous_size = platform.size
-		previous_settings = settings
+	previous_size = platform_size
+	previous_settings = settings
 
 
 func update_markings() -> void:
-	var platform := get_parent() as CSGBox3D
+	var platform_size := get_platform_size()
 
-	if not is_instance_valid(platform):
+	if platform_size == Vector3.ZERO:
 		return
-
-	var platform_size := platform.size
 
 	var left_mesh := left_edge.mesh as BoxMesh
 	var right_mesh := right_edge.mesh as BoxMesh
@@ -269,3 +267,24 @@ func update_chevrons(platform_size: Vector3) -> void:
 	mesh.surface_end()
 
 	chevrons.material_override = chevron_material
+
+func get_platform_size() -> Vector3:
+	var platform := get_parent()
+
+	if platform is CSGBox3D:
+		return platform.size
+
+	if platform is AnimatableBody3D:
+		var platform_mesh := (
+			platform.get_node_or_null("PlatformMesh")
+			as MeshInstance3D
+		)
+
+		if not is_instance_valid(platform_mesh):
+			return Vector3.ZERO
+
+		if platform_mesh.mesh is BoxMesh:
+			var box_mesh := platform_mesh.mesh as BoxMesh
+			return box_mesh.size
+
+	return Vector3.ZERO

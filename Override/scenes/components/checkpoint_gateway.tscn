@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://binc85lvwg7ab"]
+
+[ext_resource type="Material" uid="uid://c28dqpmribbxp" path="res://assets/materials/mat_structure_dark.tres" id="1_6ucwg"]
+[ext_resource type="Material" uid="uid://cjh851rgva453" path="res://assets/materials/mat_checkpoint.tres" id="2_bu516"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_janx0"]
+material = ExtResource("1_6ucwg")
+size = Vector3(1, 8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6ucwg"]
+material = ExtResource("1_6ucwg")
+size = Vector3(1, 8, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bu516"]
+material = ExtResource("1_6ucwg")
+size = Vector3(16, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ewu5a"]
+material = ExtResource("2_bu516")
+size = Vector3(0.04, 6.5, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2exe5"]
+size = Vector3(0.04, 6.5, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_quia3"]
+size = Vector3(14, 0.04, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
+material = ExtResource("2_bu516")
+size = Vector3(0.3, 7, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vpnm2"]
+material = ExtResource("2_bu516")
+size = Vector3(0.3, 7, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_82m6p"]
+material = ExtResource("2_bu516")
+size = Vector3(14, 0.3, 0.04)
+
+[node name="CheckpointGateway" type="Node3D" unique_id=259353283]
+
+[node name="LeftPillar" type="MeshInstance3D" parent="." unique_id=885013144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 4, 0)
+mesh = SubResource("BoxMesh_janx0")
+
+[node name="RightPillar" type="MeshInstance3D" parent="." unique_id=1073590691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 4, 0)
+mesh = SubResource("BoxMesh_6ucwg")
+
+[node name="UpperBeam" type="MeshInstance3D" parent="." unique_id=1871116537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
+mesh = SubResource("BoxMesh_bu516")
+
+[node name="LeftLight" type="MeshInstance3D" parent="." unique_id=1928358279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.98, 3.75, 0)
+mesh = SubResource("BoxMesh_ewu5a")
+
+[node name="RightLight" type="MeshInstance3D" parent="." unique_id=305709887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.98, 3.75, 0)
+mesh = SubResource("BoxMesh_2exe5")
+
+[node name="UpperLight" type="MeshInstance3D" parent="." unique_id=514411115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.98, 0)
+mesh = SubResource("BoxMesh_quia3")
+
+[node name="LeftFrontLight" type="MeshInstance3D" parent="." unique_id=1831461146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 4, 1.03)
+mesh = SubResource("BoxMesh_0gddg")
+
+[node name="RightFrontLight" type="MeshInstance3D" parent="." unique_id=1553852784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 4, 1.03)
+mesh = SubResource("BoxMesh_vpnm2")
+
+[node name="UpperFrontLight" type="MeshInstance3D" parent="." unique_id=1917016292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 1.03)
+mesh = SubResource("BoxMesh_82m6p")
+
+[node name="CheckpointLabel" type="Label3D" parent="." unique_id=29021247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.8, 1.05)
+pixel_size = 0.012
+modulate = Color(0.22352941, 0.9098039, 0.5294118, 1)
+text = "01"
+font_size = 128
+outline_size = 8

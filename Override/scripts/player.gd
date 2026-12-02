@@ -6,12 +6,16 @@ extends CharacterBody3D
 
 @export_group("Movement")
 @export var move_speed: float = 16.0
+@export var max_horizontal_speed: float = 30.0
 @export var ground_acceleration: float = 24.0
 @export var ground_deceleration: float = 32.0
 @export var gravity: float = 9.8
 
 @export var ground_turn_speed: float = 5.0
 @export var sharp_turn_braking: float = 30.0
+@export var backward_braking: float = 35.0
+@export var slide_braking: float = 25.0
+@export var air_braking: float = 6.0
 
 @export var precision_speed: float = 6.0
 @export var precision_acceleration: float = 45.0
@@ -249,6 +253,7 @@ func _physics_process(delta: float) -> void:
 	update_posture()
 	apply_grapple_acceleration(delta)
 	apply_air_dive(delta)
+	apply_horizontal_speed_limit()
 	move_and_slide()
 	update_edge_detection()
 	update_grapple_target()
@@ -284,6 +289,37 @@ func handle_movement(delta: float) -> void:
 		0,
 		velocity.z
 	)
+	
+	var braking_backwards := (
+	input_dir.y > 0.0
+	and is_zero_approx(input_dir.x)
+	and horizontal_velocity.dot(direction) < 0.0
+	and not is_grappling
+)
+
+	if braking_backwards:
+		var braking_strength := backward_braking
+
+		if is_sliding:
+			braking_strength = slide_braking
+
+			# Prevent the slide boost from fighting the brake.
+			slide_time = maxf(
+				slide_time,
+				slide_boost_duration + slide_preserve_duration
+			)
+
+		elif not is_on_floor():
+			braking_strength = air_braking
+
+		horizontal_velocity = horizontal_velocity.move_toward(
+			Vector3.ZERO,
+			braking_strength * delta
+		)
+
+		velocity.x = horizontal_velocity.x
+		velocity.z = horizontal_velocity.z
+		return
 
 	if is_sliding:
 		horizontal_velocity = handle_slide_movement(
@@ -1404,3 +1440,17 @@ func apply_initial_grapple_redirect() -> void:
 		return
 
 	velocity = new_direction.normalized() * speed
+
+func apply_horizontal_speed_limit() -> void:
+	var horizontal_velocity := Vector3(
+		velocity.x,
+		0.0,
+		velocity.z
+	)
+
+	horizontal_velocity = horizontal_velocity.limit_length(
+		max_horizontal_speed
+	)
+
+	velocity.x = horizontal_velocity.x
+	velocity.z = horizontal_velocity.z

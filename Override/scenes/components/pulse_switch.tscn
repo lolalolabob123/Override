@@ -1,19 +1,35 @@
 [gd_scene format=3 uid="uid://dnlrptyc6pbrs"]
 
 [ext_resource type="Script" uid="uid://cpu8u0acjmeog" path="res://scripts/pulse_switch.gd" id="1_4u7l0"]
+[ext_resource type="Material" uid="uid://c28dqpmribbxp" path="res://assets/materials/mat_structure_dark.tres" id="2_7qvlj"]
+[ext_resource type="Material" uid="uid://c6ultw3y62qf" path="res://assets/materials/mat_obstacle_warning.tres" id="3_1kxht"]
+[ext_resource type="Material" uid="uid://dhi0gltd4g7vo" path="res://assets/materials/mat_switch_symbol.tres" id="4_1kxht"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0dqfo"]
-size = Vector3(1.2, 1.2, 0.3)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0dqfo"]
-albedo_color = Color(0.14509805, 0.16862746, 0.19607843, 1)
+size = Vector3(3, 2.4, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0dqfo"]
-material = SubResource("StandardMaterial3D_0dqfo")
-size = Vector3(1.2, 1.2, 0.3)
+material = ExtResource("2_7qvlj")
+size = Vector3(3, 2.4, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4u7l0"]
-size = Vector3(0.9, 0.9, 0.1)
+material = ExtResource("3_1kxht")
+size = Vector3(2.6, 1.8, 0.04)
+
+[sub_resource type="TorusMesh" id="TorusMesh_0gddg"]
+material = ExtResource("4_1kxht")
+inner_radius = 0.53
+outer_radius = 0.65
+
+[sub_resource type="TorusMesh" id="TorusMesh_vpnm2"]
+material = ExtResource("4_1kxht")
+inner_radius = 0.28
+outer_radius = 0.36
+
+[sub_resource type="SphereMesh" id="SphereMesh_7qvlj"]
+material = ExtResource("4_1kxht")
+radius = 0.12
+height = 0.24
 
 [node name="PulseSwitch" type="StaticBody3D" unique_id=1487983635]
 collision_layer = 2
@@ -27,12 +43,30 @@ shape = SubResource("BoxShape3D_0dqfo")
 mesh = SubResource("BoxMesh_0dqfo")
 
 [node name="Indicator" type="MeshInstance3D" parent="." unique_id=1361953906]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.22)
 mesh = SubResource("BoxMesh_4u7l0")
 
 [node name="StateLabel" type="Label3D" parent="." unique_id=1990990192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.23)
-pixel_size = 0.01
-text = "	OFF"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.92, 0.25)
 font_size = 64
-outline_size = 6
+outline_size = 4
+
+[node name="TargetSymbol" type="Node3D" parent="." unique_id=1532123638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.26)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TargetSymbol" unique_id=876988765]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_0gddg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="TargetSymbol" unique_id=1710273563]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_vpnm2")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="TargetSymbol" unique_id=788701105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("SphereMesh_7qvlj")
+
+[node name="PurposeLabel" type="Label3D" parent="." unique_id=1570171459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0.25)
+text = "	TRACK CONTROL"
+font_size = 64

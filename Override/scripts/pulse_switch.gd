@@ -3,6 +3,7 @@ extends StaticBody3D
 signal state_changed(active: bool)
 
 @export var starts_active: bool = false
+@export var purpose: String = "TRACK CONTROL"
 
 @export_group("Appearance")
 @export var inactive_color: Color = Color("#E88759")
@@ -13,6 +14,7 @@ var indicator_material: StandardMaterial3D
 
 @onready var indicator: MeshInstance3D = $Indicator
 @onready var state_label: Label3D = $StateLabel
+@onready var purpose_label: Label3D = $PurposeLabel
 
 
 func _ready() -> void:
@@ -29,6 +31,7 @@ func _ready() -> void:
 	is_active = starts_active
 
 	update_visuals()
+	purpose_label.text = purpose
 
 
 func receive_pulse() -> void:

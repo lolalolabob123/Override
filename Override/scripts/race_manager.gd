@@ -11,6 +11,11 @@ signal race_finished(final_time: float)
 signal race_reset
 signal checkpoint_reached(checkpoint_index: int)
 signal lap_completed(lap_number: int, lap_time: float)
+signal section_completed(
+	lap_number: int,
+	section_index: int,
+	section_time: float
+)
 
 @export var track_id: String = "movement_test"
 @export var total_checkpoints: int = 3
@@ -22,11 +27,22 @@ var next_checkpoint: int = 1
 var current_lap: int = 1
 var lap_start_time: float = 0.0
 var lap_times: Array[float] = []
+var section_start_time: float = 0.0
+var section_times: Array[float] = []
+var last_section_time: float = -1.0
+var last_section_index: int = 0
 var has_checkpoint_spawn: bool = false
 var checkpoint_spawn: Transform3D = Transform3D.IDENTITY
 var personal_best: float = -1.0
 var previous_personal_best: float = -1.0
 var is_new_personal_best: bool = false
+var section_bests: Dictionary = {}
+
+var last_section_best: float = -1.0
+var last_section_delta: float = 0.0
+
+var has_section_comparison: bool = false
+var is_new_section_best: bool = false
 
 func _physics_process(delta: float) -> void:
 	if race_state == RaceState.RACING:
@@ -42,6 +58,7 @@ func start_race() -> void:
 	current_lap = 1
 	lap_start_time = 0.0
 	lap_times.clear()
+	reset_section_timing()
 	
 	has_checkpoint_spawn = false
 	checkpoint_spawn = Transform3D.IDENTITY
@@ -69,6 +86,7 @@ func reset_race() -> void:
 	current_lap = 1
 	lap_start_time = 0.0
 	lap_times.clear()
+	reset_section_timing()
 	
 	has_checkpoint_spawn = false
 	checkpoint_spawn = Transform3D.IDENTITY
@@ -117,6 +135,8 @@ func reach_checkpoint(
 
 	next_checkpoint += 1
 
+	complete_section(checkpoint_index)
+
 	checkpoint_reached.emit(checkpoint_index)
 
 func all_checkpoints_completed() -> bool:
@@ -128,6 +148,8 @@ func complete_lap() -> void:
 
 	if not all_checkpoints_completed():
 		return
+	
+	complete_section(total_checkpoints + 1)
 
 	var completed_lap := current_lap
 	var lap_time := elapsed_time - lap_start_time
@@ -183,3 +205,73 @@ func update_personal_best() -> void:
 			record_key,
 			personal_best
 		)
+
+func reset_section_timing() -> void:
+	section_start_time = 0.0
+	section_times.clear()
+
+	last_section_time = -1.0
+	last_section_index = 0
+	
+	last_section_best = -1.0
+	last_section_delta = 0.0
+
+	has_section_comparison = false
+	is_new_section_best = false
+
+func complete_section(section_index: int) -> void:
+	var section_time := elapsed_time - section_start_time
+
+	section_times.append(section_time)
+
+	last_section_time = section_time
+	last_section_index = section_index
+	
+	update_section_best(
+	section_index,
+	section_time
+	)
+	
+	section_start_time = elapsed_time
+
+	section_completed.emit(
+		current_lap,
+		section_index,
+		section_time
+	)
+
+	print(
+		"LAP %d | SECTION %d | %s" % [
+			current_lap,
+			section_index,
+			format_time(section_time)
+		]
+	)
+
+func update_section_best(
+	section_index: int,
+	section_time: float
+) -> void:
+	var previous_best: float = section_bests.get(
+		section_index,
+		-1.0
+	)
+
+	has_section_comparison = previous_best >= 0.0
+
+	is_new_section_best = (
+		not has_section_comparison
+		or section_time < previous_best
+	)
+
+	last_section_delta = 0.0
+
+	if has_section_comparison:
+		last_section_delta = (
+			section_time - previous_best
+		)
+
+	if is_new_section_best:
+		section_bests[section_index] = section_time
+
+	last_section_best = section_bests[section_index]
