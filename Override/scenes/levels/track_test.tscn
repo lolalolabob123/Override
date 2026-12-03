@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://xo5hq0gedojl"]
+
+[ext_resource type="PackedScene" uid="uid://do0vi2kgvvdw1" path="res://scenes/components/track_segment.tscn" id="1_c5x3u"]
+[ext_resource type="PackedScene" uid="uid://cep7nwh20bi7f" path="res://scenes/player/player.tscn" id="2_fk0su"]
+[ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="3_v02xm"]
+[ext_resource type="PackedScene" uid="uid://c3lq6y4agay1w" path="res://scenes/ui/crosshair_hud.tscn" id="4_7waxq"]
+
+[sub_resource type="Curve3D" id="Curve3D_c5x3u"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, -13.333, 0, 0, 40, 0, 0, 13.333, 0, 0, -16.569, 0, 0, 0, -16.569, 0, 0, 13.333, 0, 0, 30, 0, -30, -13.333, 0, 0, 0, 0, 0, 70, 0, -30),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c5x3u"]
+
+[sub_resource type="Sky" id="Sky_vi4pi"]
+sky_material = SubResource("ProceduralSkyMaterial_c5x3u")
+
+[sub_resource type="Environment" id="Environment_fk0su"]
+background_mode = 2
+sky = SubResource("Sky_vi4pi")
+
+[node name="TrackTest" type="Node3D" unique_id=2001546714]
+
+[node name="TrackSegment" parent="." unique_id=536198486 instance=ExtResource("1_c5x3u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+curve = SubResource("Curve3D_c5x3u")
+track_width = 12.0
+track_thickness = 2.0
+sample_spacing = 0.5
+
+[node name="Player" parent="." unique_id=1643768163 instance=ExtResource("2_fk0su")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.1, 35)
+
+[node name="DebugHud" parent="." unique_id=288896886 instance=ExtResource("3_v02xm")]
+
+[node name="CrosshairHUD" parent="." unique_id=1778288817 instance=ExtResource("4_7waxq")]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=792666505]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1779977552]
+environment = SubResource("Environment_fk0su")

@@ -14,7 +14,9 @@
 [ext_resource type="Script" uid="uid://hlib0gqdix5b" path="res://scripts/moving_platform.gd" id="11_0t8g0"]
 [ext_resource type="PackedScene" uid="uid://binc85lvwg7ab" path="res://scenes/components/checkpoint_gateway.tscn" id="11_74jmd"]
 [ext_resource type="PackedScene" uid="uid://cc42ab53jsb0" path="res://scenes/components/environment_manager.tscn" id="11_l0don"]
+[ext_resource type="PackedScene" uid="uid://do0vi2kgvvdw1" path="res://scenes/components/track_segment.tscn" id="11_lie5j"]
 [ext_resource type="PackedScene" uid="uid://c0f11g3i2vdon" path="res://scenes/components/race_gate.tscn" id="12_0t8g0"]
+[ext_resource type="Material" uid="uid://5gowe6208kql" path="res://assets/materials/mat_route_chevron.tres" id="12_8kcul"]
 [ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="12_dg55m"]
 [ext_resource type="PackedScene" uid="uid://dnlrptyc6pbrs" path="res://scenes/components/pulse_switch.tscn" id="12_fuso8"]
 [ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="13_uloql"]
@@ -57,6 +59,22 @@ size = Vector3(0.04, 0.4, 4)
 material = ExtResource("6_fuso8")
 size = Vector3(6, 0.04, 1.5)
 
+[sub_resource type="Curve3D" id="Curve3D_lie5j"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 8, 0, 0, 0, 0, 0, -7.595, 0, 0, 16.569, 0, 0, 22.784, 0, 0, 0, 0, -16.569, 0, 0, 1.3, 52.784, 0, 30, 0, 0, -1.167, 0, 0, 0, 52.784, 0, 33.5),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_8kcul"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 18.21656, 0, 0, 0, 18.21656, 0, 0, -0.1, 0, 0, -32.984, 0, 32.984, 0.067, 0, 0, 0, 0, 0, -33.184, 0, 32.984),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_4rlhm"]
 size = Vector3(12, 2, 103)
 
@@ -93,12 +111,12 @@ size = Vector3(12, 8, 2)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f18p8"]
 
-[sub_resource type="Sky" id="Sky_vi4pi"]
+[sub_resource type="Sky" id="Sky_fuso8"]
 sky_material = SubResource("ProceduralSkyMaterial_f18p8")
 
 [sub_resource type="Environment" id="Environment_veusf"]
 background_mode = 2
-sky = SubResource("Sky_vi4pi")
+sky = SubResource("Sky_fuso8")
 
 [node name="TheComplexV2" type="Node3D" unique_id=326911552]
 
@@ -501,7 +519,7 @@ chevron_spacing = 8.0
 
 [node name="DescentEntry" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=194627387]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 141, 18, -184.177)
-use_collision = true
+visible = false
 size = Vector3(12, 2, 20.4)
 material = ExtResource("2_exl8e")
 
@@ -513,7 +531,7 @@ chevron_width = 3.0
 
 [node name="DescentTurn01" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1565487579]
 transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 161.392, 18, -178.177)
-use_collision = true
+visible = false
 size = Vector3(14, 2, 24.4)
 material = ExtResource("2_exl8e")
 
@@ -524,7 +542,7 @@ chevron_width = 3.0
 
 [node name="DescentTurn02" type="CSGBox3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1307670201]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 177.784, 18, -161.785)
-use_collision = true
+visible = false
 size = Vector3(14, 2, 24.4)
 material = ExtResource("2_exl8e")
 
@@ -659,6 +677,22 @@ transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e
 
 [node name="CheckpointLabel" parent="Geometry/Sector04_Descent/DescendingSwitchback/CheckpointGateway02" index="9" unique_id=29021247]
 text = "02"
+
+[node name="DescentApproachTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=536198486 instance=ExtResource("11_lie5j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 19, -184.177)
+curve = SubResource("Curve3D_lie5j")
+track_width = 12.0
+track_thickness = 2.0
+sample_spacing = 0.5
+chevron_material = ExtResource("12_8kcul")
+
+[node name="DescentReturnTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=170072106 instance=ExtResource("11_lie5j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183.784, 5.364, -82.374)
+curve = SubResource("Curve3D_8kcul")
+track_width = 12.0
+track_thickness = 2.0
+sample_spacing = 0.5
+chevron_material = ExtResource("12_8kcul")
 
 [node name="Sector05_Transformation" type="Node3D" parent="Geometry" unique_id=235100746]
 
