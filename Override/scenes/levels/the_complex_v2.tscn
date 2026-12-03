@@ -11,10 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://pdh5dyrwx3aj" path="res://scenes/components/suspension_supports.tscn" id="9_0t8g0"]
 [ext_resource type="PackedScene" uid="uid://cep7nwh20bi7f" path="res://scenes/player/player.tscn" id="9_8kcul"]
 [ext_resource type="PackedScene" uid="uid://c1infbskkwqh" path="res://scenes/components/race_manager.tscn" id="10_ad4uu"]
+[ext_resource type="Script" uid="uid://hlib0gqdix5b" path="res://scripts/moving_platform.gd" id="11_0t8g0"]
 [ext_resource type="PackedScene" uid="uid://binc85lvwg7ab" path="res://scenes/components/checkpoint_gateway.tscn" id="11_74jmd"]
 [ext_resource type="PackedScene" uid="uid://cc42ab53jsb0" path="res://scenes/components/environment_manager.tscn" id="11_l0don"]
 [ext_resource type="PackedScene" uid="uid://c0f11g3i2vdon" path="res://scenes/components/race_gate.tscn" id="12_0t8g0"]
 [ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="12_dg55m"]
+[ext_resource type="PackedScene" uid="uid://dnlrptyc6pbrs" path="res://scenes/components/pulse_switch.tscn" id="12_fuso8"]
 [ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="13_uloql"]
 [ext_resource type="PackedScene" uid="uid://d4haarhviq2pv" path="res://scenes/ui/race_results.tscn" id="14_rho56"]
 [ext_resource type="PackedScene" uid="uid://c3lq6y4agay1w" path="res://scenes/ui/crosshair_hud.tscn" id="15_hdg7w"]
@@ -54,6 +56,25 @@ size = Vector3(0.04, 0.4, 4)
 [sub_resource type="BoxMesh" id="BoxMesh_74jmd"]
 material = ExtResource("6_fuso8")
 size = Vector3(6, 0.04, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4rlhm"]
+size = Vector3(12, 2, 103)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lie5j"]
+material = ExtResource("2_exl8e")
+size = Vector3(12, 2, 103)
+
+[sub_resource type="BoxMesh" id="BoxMesh_afyma"]
+material = ExtResource("6_fuso8")
+size = Vector3(0.25, 0.02, 102)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1sqna"]
+material = ExtResource("6_fuso8")
+size = Vector3(0.25, 0.02, 102)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8fh2o"]
+material = ExtResource("6_fuso8")
+size = Vector3(11, 0.02, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fuso8"]
 size = Vector3(8, 5, 2)
@@ -699,6 +720,7 @@ material = ExtResource("2_exl8e")
 edge_inset = 0.5
 chevron_spacing = 8.0
 chevron_width = 3.0
+reverse_direction = true
 
 [node name="BypassTurn01" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=685633565]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 18.951, 4.364, 34.271)
@@ -786,6 +808,131 @@ material = ExtResource("2_exl8e")
 edge_inset = 0.5
 chevron_spacing = 8.0
 chevron_width = 3.0
+
+[node name="DeployableBridge" type="AnimatableBody3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=570524204 node_paths=PackedStringArray("controlling_switch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, -30.636, 78.484)
+script = ExtResource("11_0t8g0")
+controlling_switch = NodePath("../ActivationRoute/BridgeControlSwitch")
+movement_offset = Vector3(0, 35, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/DeployableBridge" unique_id=1940018133]
+shape = SubResource("BoxShape3D_4rlhm")
+
+[node name="PlatformMesh" type="MeshInstance3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/DeployableBridge" unique_id=1187366858]
+mesh = SubResource("BoxMesh_lie5j")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/DeployableBridge" unique_id=667761575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.03, 0)
+mesh = SubResource("BoxMesh_afyma")
+
+[node name="RightEdge" type="MeshInstance3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/DeployableBridge" unique_id=349898207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.03, 0)
+mesh = SubResource("BoxMesh_1sqna")
+
+[node name="EntranceMarking" type="MeshInstance3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/DeployableBridge" unique_id=537625804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, -50.5)
+mesh = SubResource("BoxMesh_8fh2o")
+
+[node name="ActivationRoute" type="Node3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=140092029]
+visible = false
+
+[node name="MaintenanceEntry" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=2119607286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.364, 15)
+size = Vector3(14, 2, 12)
+material = ExtResource("2_exl8e")
+
+[node name="MaintenanceControlPlatform" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1106535810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 15, 43)
+size = Vector3(12, 2, 24)
+material = ExtResource("2_exl8e")
+
+[node name="MaintenanceControlAnchor" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1357616846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 25, 26)
+size = Vector3(6, 3, 6)
+material = ExtResource("1_j5jbe")
+
+[node name="FrontIndicator" type="MeshInstance3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute/MaintenanceControlAnchor" unique_id=2062475406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 3.03)
+mesh = SubResource("BoxMesh_lcfd2")
+
+[node name="LeftIndicator" type="MeshInstance3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute/MaintenanceControlAnchor" unique_id=1526496746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.03, -1, 0)
+mesh = SubResource("BoxMesh_xxrxi")
+
+[node name="BottomIndicator" type="MeshInstance3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute/MaintenanceControlAnchor" unique_id=861825525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.53, 0)
+mesh = SubResource("BoxMesh_74jmd")
+
+[node name="BridgeControlSwitch" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1487983635 instance=ExtResource("12_fuso8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24, 17.8, 53)
+collision_layer = 0
+starts_active = true
+purpose = "DEPLOY CROSSING"
+
+[node name="ControlShield" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=917540051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 17.5, 49.5)
+size = Vector3(4, 3, 1)
+material = ExtResource("1_j5jbe")
+
+[node name="MaintenanceDeparture" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=122041577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 15, 60)
+size = Vector3(12, 2, 10.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute/MaintenanceDeparture" unique_id=1598111973 instance=ExtResource("3_xxrxi")]
+marking_material = ExtResource("6_fuso8")
+edge_inset = 0.5
+chevron_material = ExtResource("6_fuso8")
+chevron_spacing = 6.0
+chevron_width = 2.5
+reverse_direction = true
+
+[node name="MaintenanceDescent" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1701581449]
+transform = Transform3D(1, 0, 0, 0, 0.96547264, -0.2605045, 0, 0.2605045, 0.96547264, -24, 9.716, 84.489)
+size = Vector3(10, 2, 40.907)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute/MaintenanceDescent" unique_id=1368308612 instance=ExtResource("3_xxrxi")]
+marking_material = ExtResource("6_fuso8")
+edge_inset = 0.5
+chevron_material = ExtResource("6_fuso8")
+chevron_spacing = 6.0
+chevron_width = 2.5
+reverse_direction = true
+
+[node name="MaintenanceTurn01" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1865482644]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, -18.822, 4.364, 112.71)
+size = Vector3(12, 2, 20.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute/MaintenanceTurn01" unique_id=1031394319 instance=ExtResource("3_xxrxi")]
+marking_material = ExtResource("6_fuso8")
+edge_inset = 0.5
+chevron_material = ExtResource("6_fuso8")
+chevron_spacing = 6.0
+chevron_width = 2.5
+
+[node name="MaintenanceTurn02" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1532460915]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, -5.162, 4.364, 126.37)
+size = Vector3(12, 2, 20.4)
+material = ExtResource("2_exl8e")
+
+[node name="RouteMarkings" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute/MaintenanceTurn02" unique_id=2021508626 instance=ExtResource("3_xxrxi")]
+marking_material = ExtResource("6_fuso8")
+edge_inset = 0.5
+chevron_material = ExtResource("6_fuso8")
+chevron_spacing = 6.0
+chevron_width = 2.5
+
+[node name="MaintenanceMerge" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=2093378589]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 8.498, 4.364, 140.04)
+size = Vector3(12, 2, 20.4)
+material = ExtResource("2_exl8e")
+
+[node name="BridgeDestinationLabel" type="Label3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=999161897]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 10, 27.2)
+modulate = Color(0.34509805, 0.76862746, 1, 1)
+text = "DIRECT CROSSING"
 
 [node name="RaceGates" type="Node3D" parent="." unique_id=1190779851]
 
