@@ -34,7 +34,7 @@ extends CharacterBody3D
 @export var slide_boost_multiplier: float = 1.3
 @export var slide_boost_duration: float = 0.3
 @export var slide_preserve_duration: float = 0.3
-@export var slide_speed_limit: float = 25.0
+@export var slide_speed_limit: float = 24.0
 @export var slide_boost_cooldown: float = 0.0
 
 @export_group("Camera Effects")
@@ -71,20 +71,20 @@ extends CharacterBody3D
 @export var slope_min_angle: float = 3.0
 
 @export var running_slope_acceleration: float = 12.0
-@export var running_slope_speed_limit: float = 22.0
+@export var running_slope_speed_limit: float = 20.0
 
 @export var sliding_slope_acceleration: float = 32.0
-@export var sliding_slope_speed_limit: float = 35.0
+@export var sliding_slope_speed_limit: float = 28.0
 
 @export_group("Edge Grinding")
 @export var edge_min_speed: float = 12.0
 @export var edge_acceleration: float = 14.0
-@export var edge_speed_limit: float = 40.0
+@export var edge_speed_limit: float = 30.0
 
 @export_group("Grappling")
 @export var grapple_range: float = 40.0
 @export var grapple_acceleration: float = 30.0
-@export var grapple_speed_limit: float = 45.0
+@export var grapple_speed_limit: float = 30.0
 @export var grapple_release_distance: float = 1.5
 @export var grapple_cable_radius: float = 0.025
 @export var grapple_obstruction_tolerance: float = 0.15
@@ -112,6 +112,14 @@ var grapple_assist_angle: float = 5.0
 @export_group("Air Diving")
 @export var air_dive_acceleration: float = 45.0
 @export var air_dive_max_speed: float = 25.0
+
+@export_subgroup("Landing Conversion")
+@export var dive_landing_boost_enabled: bool = true
+@export var dive_landing_min_angle: float = 8.0
+@export var dive_landing_min_speed: float = 8.0
+@export var dive_landing_min_alignment: float = 0.7
+@export var dive_landing_conversion: float = 0.35
+@export var dive_landing_max_boost: float = 8.0
 
 var is_sliding: bool = false
 var slide_time: float = 0.0
@@ -252,10 +260,24 @@ func _physics_process(delta: float) -> void:
 	handle_jump()
 	update_posture()
 	apply_grapple_acceleration(delta)
+	
 	apply_air_dive(delta)
 	apply_horizontal_speed_limit()
+
+	var was_on_floor := is_on_floor()
+	var was_diving := is_diving
+	var impact_velocity := velocity
+
 	move_and_slide()
+
+	if not was_on_floor and is_on_floor():
+		apply_dive_landing_boost(
+			impact_velocity,
+			was_diving
+		)
+
 	update_edge_detection()
+	
 	update_grapple_target()
 	update_pulse_target()
 	handle_pulse_input(delta)
@@ -1454,3 +1476,110 @@ func apply_horizontal_speed_limit() -> void:
 
 	velocity.x = horizontal_velocity.x
 	velocity.z = horizontal_velocity.z
+
+func apply_dive_landing_boost(
+	impact_velocity: Vector3,
+	was_diving: bool
+) -> void:
+	is_diving = false
+
+	if not dive_landing_boost_enabled:
+		return
+
+	if not was_diving or is_grappling:
+		return
+
+	if not Input.is_action_pressed("slide"):
+		return
+
+	var downward_speed := maxf(
+		-impact_velocity.y,
+		0.0
+	)
+
+	if downward_speed < dive_landing_min_speed:
+		return
+
+	var floor_normal := get_floor_normal()
+
+	var slope_angle := rad_to_deg(
+		floor_normal.angle_to(Vector3.UP)
+	)
+
+	if slope_angle < dive_landing_min_angle:
+		return
+
+	var downhill := Vector3.DOWN.slide(floor_normal)
+	downhill.y = 0.0
+
+	if downhill.length_squared() < 0.0001:
+		return
+
+	var downhill_direction := downhill.normalized()
+
+	var horizontal_velocity := Vector3(
+		impact_velocity.x,
+		0.0,
+		impact_velocity.z
+	)
+
+	var entry_speed := horizontal_velocity.length()
+
+	if entry_speed < slide_min_speed:
+		return
+
+	var movement_direction := horizontal_velocity.normalized()
+
+	var alignment := movement_direction.dot(
+		downhill_direction
+	)
+
+	if alignment < dive_landing_min_alignment:
+		return
+
+	var boost := minf(
+		downward_speed
+		* dive_landing_conversion
+		* sin(deg_to_rad(slope_angle))
+		* alignment,
+		dive_landing_max_boost
+	)
+
+	var current_horizontal := Vector3(
+		velocity.x,
+		0.0,
+		velocity.z
+	)
+
+	var speed_before_boost := current_horizontal.length()
+
+	if speed_before_boost < 0.01:
+		return
+
+	var exit_speed := minf(
+		speed_before_boost + boost,
+		max_horizontal_speed
+	)
+
+	var new_horizontal := (
+		current_horizontal.normalized() * exit_speed
+	)
+
+	velocity.x = new_horizontal.x
+	velocity.z = new_horizontal.z
+
+	start_slide(exit_speed)
+
+	# Prevent the normal slide boost from stacking.
+	slide_target_speed = exit_speed
+
+	apply_horizontal_speed_limit()
+
+	print(
+		"DIVE LANDING | Boost: +%.2f km/h | Slope: %.1f | Alignment: %.2f"
+		% [
+			(exit_speed - speed_before_boost) * 3.6,
+			slope_angle,
+			alignment
+		]
+	)
