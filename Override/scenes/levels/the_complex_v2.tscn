@@ -94,6 +94,14 @@ size = Vector3(0.25, 0.02, 102)
 material = ExtResource("6_fuso8")
 size = Vector3(11, 0.02, 0.5)
 
+[sub_resource type="Curve3D" id="Curve3D_ad4uu"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, -3.333, 0, 0, 0, 0, 0, 3.333, 0, 0, -20.611267, 0, 0, -10, 0, 0, 0, 0, -20.611267, 0, 0, 5.0833, -47.32, 0, 37.32, 0, 0, -5.0233, 0, 0, 0, -47.32, 0, 52.39),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_fuso8"]
 size = Vector3(8, 5, 2)
 
@@ -700,7 +708,7 @@ chevron_material = ExtResource("12_8kcul")
 
 [node name="TransformEntry" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=1447693664]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 49.2, 4.364, -49.39)
-use_collision = true
+visible = false
 size = Vector3(12, 2, 20.4)
 material = ExtResource("2_exl8e")
 
@@ -711,7 +719,7 @@ chevron_width = 3.0
 
 [node name="TransformTurn01" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=1324863672]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 30.54, 4.364, -44.39)
-use_collision = true
+visible = false
 size = Vector3(14, 2, 20.4)
 material = ExtResource("2_exl8e")
 
@@ -722,7 +730,7 @@ chevron_width = 3.0
 
 [node name="TransformTurn02" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=1263752203]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 16.88, 4.364, -30.73)
-use_collision = true
+visible = false
 size = Vector3(14, 2, 20.4)
 material = ExtResource("2_exl8e")
 
@@ -733,7 +741,7 @@ chevron_width = 3.0
 
 [node name="TransformApproach" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=1605415963]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 4.364, -9.57)
-use_collision = true
+visible = false
 size = Vector3(12, 2, 25.4)
 material = ExtResource("2_exl8e")
 
@@ -967,6 +975,14 @@ material = ExtResource("2_exl8e")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 10, 27.2)
 modulate = Color(0.34509805, 0.76862746, 1, 1)
 text = "DIRECT CROSSING"
+
+[node name="TransformationApproachTrack" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=677679352 instance=ExtResource("11_lie5j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.2, 5.364, -49.39)
+curve = SubResource("Curve3D_ad4uu")
+track_width = 12.0
+track_thickness = 2.0
+sample_spacing = 0.5
+chevron_material = ExtResource("12_8kcul")
 
 [node name="RaceGates" type="Node3D" parent="." unique_id=1190779851]
 

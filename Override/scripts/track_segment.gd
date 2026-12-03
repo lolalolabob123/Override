@@ -107,10 +107,10 @@ var rebuild_track_button = generate_track
 
 var rebuild_pending: bool = false
 
-@export_tool_button("Create Descent Return")
-var descent_return_button: Callable:
+@export_tool_button("Create Transformation Approach")
+var transformation_approach_button: Callable:
 	get:
-		return create_descent_return_curve
+		return create_transformation_approach_curve
 
 @onready var track_mesh: MeshInstance3D = $TrackMesh
 @onready var track_collision: CollisionShape3D = (
@@ -628,6 +628,41 @@ func create_descent_return_curve() -> void:
 	new_curve.add_point(
 		Vector3(-radius - 0.2, 0, radius),
 		Vector3(0.067, 0, 0),
+		Vector3.ZERO
+	)
+
+	curve = new_curve
+
+	request_rebuild()
+
+func create_transformation_approach_curve() -> void:
+	var new_curve := Curve3D.new()
+	new_curve.resource_local_to_scene = true
+
+	var radius := 37.32
+	var handle := radius * 0.55228475
+
+	new_curve.add_point(
+		Vector3.ZERO,
+		Vector3.ZERO,
+		Vector3(-3.333, 0, 0)
+	)
+
+	new_curve.add_point(
+		Vector3(-10, 0, 0),
+		Vector3(3.333, 0, 0),
+		Vector3(-handle, 0, 0)
+	)
+
+	new_curve.add_point(
+		Vector3(-10 - radius, 0, radius),
+		Vector3(0, 0, -handle),
+		Vector3(0, 0, 5.0833)
+	)
+
+	new_curve.add_point(
+		Vector3(-47.32, 0, 52.39),
+		Vector3(0, 0, -5.0233),
 		Vector3.ZERO
 	)
 
