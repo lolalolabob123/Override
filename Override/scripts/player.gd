@@ -183,6 +183,11 @@ func _ready() -> void:
 	rear_right_ray.add_exception(self)
 	
 	grapple_ray.add_exception(self)
+	
+	grapple_ray.set_collision_mask_value(1, true)
+	grapple_ray.set_collision_mask_value(2, true)
+	grapple_ray.set_collision_mask_value(3, true)
+	
 	grapple_ray.target_position = Vector3(
 		0.0,
 		0.0,
@@ -1003,13 +1008,14 @@ func update_grapple_target() -> void:
 	if grapple_ray.is_colliding():
 		var collider := grapple_ray.get_collider()
 
-		if collider is Node3D:
+		if is_valid_grapple_target(collider):
 			set_grapple_target(
 				collider as Node3D,
 				grapple_ray.get_collision_point()
 			)
 			return
 
+	# Search nearby visible targets.
 	if grapple_assist_enabled:
 		find_assisted_grapple_target()
 
@@ -1420,7 +1426,7 @@ func find_assisted_grapple_target() -> void:
 
 			var collider = result["collider"]
 
-			if not collider is Node3D:
+			if not is_valid_grapple_target(collider):
 				continue
 
 			var point: Vector3 = result["position"]
@@ -1583,3 +1589,15 @@ func apply_dive_landing_boost(
 			alignment
 		]
 	)
+
+func is_valid_grapple_target(collider: Object) -> bool:
+	if not is_instance_valid(collider):
+		return false
+
+	if collider is CollisionObject3D:
+		return collider.get_collision_layer_value(3)
+
+	if collider is CSGShape3D:
+		return collider.get_collision_layer_value(3)
+
+	return false

@@ -9,6 +9,25 @@ var track_width: float = 12.0:
 		track_width = value
 		request_rebuild()
 
+@export var use_variable_width: bool = false:
+	set(value):
+		use_variable_width = value
+		request_rebuild()
+
+@export var width_profile: Curve:
+	set(value):
+		if width_profile != null:
+			if width_profile.changed.is_connected(request_rebuild):
+				width_profile.changed.disconnect(request_rebuild)
+
+		width_profile = value
+
+		if width_profile != null:
+			if not width_profile.changed.is_connected(request_rebuild):
+				width_profile.changed.connect(request_rebuild)
+
+		request_rebuild()
+
 @export_range(0.1, 10.0, 0.1)
 var track_thickness: float = 2.0:
 	set(value):
@@ -54,6 +73,18 @@ var marking_offset: float = 0.03:
 @export var marking_material: Material:
 	set(value):
 		marking_material = value
+		request_rebuild()
+
+@export_range(0.0, 50.0, 0.5)
+var marking_start_clearance: float = 0.0:
+	set(value):
+		marking_start_clearance = value
+		request_rebuild()
+
+@export_range(0.0, 50.0, 0.5)
+var marking_end_clearance: float = 0.0:
+	set(value):
+		marking_end_clearance = value
 		request_rebuild()
 
 @export_group("Chevrons")
@@ -111,6 +142,36 @@ var rebuild_pending: bool = false
 var transformation_approach_button: Callable:
 	get:
 		return create_transformation_approach_curve
+
+@export_tool_button("Create Crossing Bypass")
+var crossing_bypass_button: Callable:
+	get:
+		return create_crossing_bypass_curve
+
+@export_tool_button("Create Processing Corner")
+var processing_corner_button: Callable:
+	get:
+		return create_processing_corner_curve
+
+@export_tool_button("Create Full Descent")
+var full_descent_button: Callable:
+	get:
+		return create_full_descent_curve
+
+@export_tool_button("Create Descent Technical")
+var descent_technical_button: Callable:
+	get:
+		return create_descent_technical_curve
+
+@export_tool_button("Create Processing Main")
+var processing_main_button: Callable:
+	get:
+		return create_processing_main_curve
+
+@export_tool_button("Create Final Ascent")
+var final_ascent_button: Callable:
+	get:
+		return create_final_ascent_curve
 
 @onready var track_mesh: MeshInstance3D = $TrackMesh
 @onready var track_collision: CollisionShape3D = (
@@ -185,12 +246,16 @@ func generate_track() -> void:
 		var forward := (after - before).normalized()
 		var right := forward.cross(Vector3.UP).normalized()
 
+		var progress := float(i) / float(segment_count)
+
+		var current_width := get_track_width_at(progress)
+
 		left_points.append(
-			centre - right * track_width * 0.5
+			centre - right * current_width * 0.5
 		)
 
 		right_points.append(
-			centre + right * track_width * 0.5
+			centre + right * current_width * 0.5
 		)
 
 	# Construct the mesh.
@@ -378,19 +443,25 @@ func generate_edge_markings(
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	var offset := Vector3.UP * marking_offset
+	
+	var length := curve.get_baked_length()
 
-	var safe_inset := clampf(
-		marking_inset,
-		0.0,
-		track_width * 0.5 - 0.01
-	)
-
-	var safe_width := minf(
-		marking_width,
-		track_width * 0.5 - safe_inset
-	)
+	var total_segments := left_points.size() - 1
+	
+	var generated_strips: bool = false
 
 	for i in range(left_points.size() - 1):
+		
+		var distance_a := length * float(i) / float(total_segments)
+
+		var distance_b := length * float(i + 1) / float(total_segments)
+
+		if distance_a < marking_start_clearance:
+			continue
+
+		if distance_b > length - marking_end_clearance:
+			continue
+		
 		var left_a := left_points[i]
 		var right_a := right_points[i]
 
@@ -399,24 +470,32 @@ func generate_edge_markings(
 
 		var across_a := (right_a - left_a).normalized()
 		var across_b := (right_b - left_b).normalized()
+		
+		var half_width_a := left_a.distance_to(right_a) * 0.5
+		var half_width_b := left_b.distance_to(right_b) * 0.5
+
+		var inset_a := clampf(
+			marking_inset, 0.0, half_width_a - 0.01
+		)
+
+		var inset_b := clampf(
+			marking_inset, 0.0, half_width_b - 0.01
+		)
+
+		var width_a := minf(
+			marking_width, half_width_a - inset_a
+		)
+
+		var width_b := minf(
+			marking_width, half_width_b - inset_b
+		)
 
 		# Left marking.
-		var left_outer_a := (
-			left_a + across_a * safe_inset + offset
-		)
+		var left_outer_a := left_a + across_a * inset_a + offset
+		var left_outer_b := left_b + across_b * inset_b + offset
 
-		var left_outer_b := (
-			left_b + across_b * safe_inset + offset
-		)
-
-		var left_inner_a := (
-			left_outer_a + across_a * safe_width
-		)
-
-		var left_inner_b := (
-			left_outer_b + across_b * safe_width
-		)
-
+		var left_inner_a := left_outer_a + across_a * width_a
+		var left_inner_b := left_outer_b + across_b * width_b
 		add_quad(
 			surface,
 			left_outer_a,
@@ -426,21 +505,11 @@ func generate_edge_markings(
 		)
 
 		# Right marking.
-		var right_outer_a := (
-			right_a - across_a * safe_inset + offset
-		)
+		var right_outer_a := right_a - across_a * inset_a + offset
+		var right_outer_b := right_b - across_b * inset_b + offset
 
-		var right_outer_b := (
-			right_b - across_b * safe_inset + offset
-		)
-
-		var right_inner_a := (
-			right_outer_a - across_a * safe_width
-		)
-
-		var right_inner_b := (
-			right_outer_b - across_b * safe_width
-		)
+		var right_inner_a := right_outer_a - across_a * width_a
+		var right_inner_b := right_outer_b - across_b * width_b
 
 		add_quad(
 			surface,
@@ -449,6 +518,14 @@ func generate_edge_markings(
 			right_outer_b,
 			right_outer_a
 		)
+	
+	if marking_start_clearance + marking_end_clearance >= length - sample_spacing:
+		edge_markings.mesh = null
+		return
+	
+	if not generated_strips:
+		edge_markings.mesh = null
+		return
 
 	surface.generate_normals()
 
@@ -505,11 +582,6 @@ func generate_chevrons() -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 
-	var safe_width := minf(
-		chevron_width,
-		track_width * 0.6
-	)
-
 	var half_length := chevron_length * 0.5
 
 	var offset := Vector3.UP * (
@@ -518,10 +590,10 @@ func generate_chevrons() -> void:
 
 	var distance := maxf(
 		chevron_spacing * 0.5,
-		half_length + 0.5
+		marking_start_clearance + half_length + 0.5
 	)
 
-	while distance + half_length < length:
+	while distance + half_length < length - marking_end_clearance:
 		var rear_distance := distance - half_length
 		var front_distance := distance + half_length
 
@@ -538,6 +610,15 @@ func generate_chevrons() -> void:
 		var right := forward.cross(
 			Vector3.UP
 		).normalized()
+		
+		var local_width := get_track_width_at(
+			rear_distance / length
+		)
+
+		var safe_width := minf(
+			chevron_width,
+			local_width * 0.6
+		)
 
 		if right.length_squared() > 0.0001:
 			var left_tail := (
@@ -668,4 +749,301 @@ func create_transformation_approach_curve() -> void:
 
 	curve = new_curve
 
+	request_rebuild()
+
+func create_crossing_bypass_curve() -> void:
+	var new_curve := Curve3D.new()
+	new_curve.resource_local_to_scene = true
+
+	new_curve.add_point(
+		Vector3.ZERO,
+		Vector3.ZERO,
+		Vector3(0, 0, 16)
+	)
+
+	new_curve.add_point(
+		Vector3(48.284, 0, 35),
+		Vector3(0, 0, -18),
+		Vector3(0, 0, 10)
+	)
+
+	new_curve.add_point(
+		Vector3(48.284, 0, 67.568),
+		Vector3(0, 0, -10),
+		Vector3(0, 0, 18)
+	)
+
+	new_curve.add_point(
+		Vector3(0, 0, 102.568),
+		Vector3(0, 0, -16),
+		Vector3.ZERO
+	)
+
+	curve = new_curve
+
+	request_rebuild()
+
+func create_processing_corner_curve() -> void:
+	var new_curve := Curve3D.new()
+	new_curve.resource_local_to_scene = true
+
+	var radius := 49.377
+	var handle := radius * 0.55228475
+
+	# Entrance.
+	new_curve.add_point(
+		Vector3.ZERO,
+		Vector3.ZERO,
+		Vector3(0, 0, -6.667)
+	)
+
+	# Beginning of the corner.
+	new_curve.add_point(
+		Vector3(0, 0, -20),
+		Vector3(0, 0, 6.667),
+		Vector3(0, 0, -handle)
+	)
+
+	# End of the corner.
+	new_curve.add_point(
+		Vector3(radius, 0, -20 - radius),
+		Vector3(-handle, 0, 0),
+		Vector3(10.608, 0, 0)
+	)
+
+	# Connection to ConvergencePlatform.
+	new_curve.add_point(
+		Vector3(81.2, 0, -69.377),
+		Vector3(-10.608, 0, 0),
+		Vector3.ZERO
+	)
+
+	curve = new_curve
+
+	request_rebuild()
+
+func create_full_descent_curve() -> void:
+	var new_curve := Curve3D.new()
+	new_curve.resource_local_to_scene = true
+
+	# Entrance from Checkpoint01.
+	new_curve.add_point(
+		Vector3.ZERO,
+		Vector3.ZERO,
+		Vector3(7.595, 0, 0)
+	)
+
+	# Beginning of upper corner.
+	new_curve.add_point(
+		Vector3(22.784, 0, 0),
+		Vector3(-7.595, 0, 0),
+		Vector3(16.569, 0, 0)
+	)
+
+	# End of upper corner.
+	new_curve.add_point(
+		Vector3(52.784, 0, 30),
+		Vector3(0, 0, -16.569),
+		Vector3(0, 0, 8)
+	)
+
+	# Middle of descending slope.
+	new_curve.add_point(
+		Vector3(52.784, -6.818, 50),
+		Vector3(0, 2.727, -7),
+		Vector3(0, -2.727, 7)
+	)
+
+	# Bottom of descending slope.
+	new_curve.add_point(
+		Vector3(52.784, -13.636, 70),
+		Vector3(0, 0, -8),
+		Vector3(0, 0, 10.601)
+	)
+
+	# Beginning of lower return corner.
+	new_curve.add_point(
+		Vector3(52.784, -13.636, 101.803),
+		Vector3(0, 0, -10.601),
+		Vector3(0, 0, 18.216)
+	)
+
+	# End of lower return corner.
+	new_curve.add_point(
+		Vector3(19.8, -13.636, 134.787),
+		Vector3(18.216, 0, 0),
+		Vector3(-30.533, 0, 0)
+	)
+
+	# Exit towards transformation sector.
+	new_curve.add_point(
+		Vector3(-71.8, -13.636, 134.787),
+		Vector3(30.533, 0, 0),
+		Vector3.ZERO
+	)
+
+	curve = new_curve
+	request_rebuild()
+
+func create_descent_technical_curve() -> void:
+	var new_curve := Curve3D.new()
+	new_curve.resource_local_to_scene = true
+
+	# Landing on the descending shortcut.
+	new_curve.add_point(
+		Vector3.ZERO,
+		Vector3.ZERO,
+		Vector3(0, -2.54, 15.1)
+	)
+
+	# Bottom of the initial descent.
+	new_curve.add_point(
+		Vector3(0, -7.63, 45.3),
+		Vector3(0, 2.54, -15.1),
+		Vector3(0, -1.3, 8)
+	)
+
+	# Curved transition.
+	new_curve.add_point(
+		Vector3(-14, -9.126, 73.5),
+		Vector3(6, 0, -10),
+		Vector3(-6, 0, 10)
+	)
+
+	# Merge onto the primary route.
+	new_curve.add_point(
+		Vector3(-36, -9.126, 99.11),
+		Vector3(12, 0, 0),
+		Vector3.ZERO
+	)
+
+	curve = new_curve
+	request_rebuild()
+
+func get_track_width_at(progress: float) -> float:
+	if not use_variable_width:
+		return track_width
+
+	if width_profile == null:
+		return track_width
+
+	if width_profile.point_count == 0:
+		return track_width
+
+	var multiplier := width_profile.sample(
+		clampf(progress, 0.0, 1.0)
+	)
+
+	return maxf(
+		2.0,
+		track_width * multiplier
+	)
+
+func create_processing_main_curve() -> void:
+	var new_curve := Curve3D.new()
+	new_curve.resource_local_to_scene = true
+
+	var radius := 49.377
+	var handle := radius * 0.55228475
+
+	# Beginning of the lower landing area.
+	new_curve.add_point(
+		Vector3.ZERO,
+		Vector3.ZERO,
+		Vector3(0, 0, -13.333)
+	)
+
+	# End of the wide landing area.
+	new_curve.add_point(
+		Vector3(0, 0, -40),
+		Vector3(0, 0, 13.333),
+		Vector3(0, 0, -9.933)
+	)
+
+	# Beginning of the processing corner.
+	new_curve.add_point(
+		Vector3(0, 0, -69.8),
+		Vector3(0, 0, 9.933),
+		Vector3(0, 0, -handle)
+	)
+
+	# End of the processing corner.
+	new_curve.add_point(
+		Vector3(radius, 0, -119.177),
+		Vector3(-handle, 0, 0),
+		Vector3(10.608, 0, 0)
+	)
+
+	# Connection to ConvergencePlatform.
+	new_curve.add_point(
+		Vector3(81.2, 0, -119.177),
+		Vector3(-10.608, 0, 0),
+		Vector3.ZERO
+	)
+
+	curve = new_curve
+
+	# Configure the width transition.
+	var profile := Curve.new()
+	profile.resource_local_to_scene = true
+	profile.min_value = 0.25
+	profile.max_value = 3.0
+
+	profile.add_point(Vector2(0.0, 2.0))
+	profile.add_point(Vector2(0.223, 2.0))
+	profile.add_point(Vector2(0.389, 1.0))
+	profile.add_point(Vector2(1.0, 1.0))
+
+	width_profile = profile
+	use_variable_width = true
+
+	request_rebuild()
+
+func create_final_ascent_curve() -> void:
+	var new_curve := Curve3D.new()
+	new_curve.resource_local_to_scene = true
+
+	# Entrance from the transformation sector.
+	new_curve.add_point(
+		Vector3.ZERO,
+		Vector3.ZERO,
+		Vector3(0, 0, 10)
+	)
+
+	# Begin sweeping left and upwards.
+	new_curve.add_point(
+		Vector3(-30, 5, 30),
+		Vector3(16.569, 0, 0),
+		Vector3(-16.569, 0, 0)
+	)
+
+	# Complete the reversal of direction.
+	new_curve.add_point(
+		Vector3(-60, 12, 0),
+		Vector3(0, -4, 16.569),
+		Vector3(0, 4, -16.569)
+	)
+
+	# Continue climbing towards the launch tunnel.
+	new_curve.add_point(
+		Vector3(-60, 20, -45),
+		Vector3(0, -3, 15),
+		Vector3(0, 3, -15)
+	)
+
+	# Curve back towards the tunnel centre.
+	new_curve.add_point(
+		Vector3(-11.88, 24.636, -78.368),
+		Vector3(0, 0, 16),
+		Vector3(0, 0, -3.333)
+	)
+
+	# Connect to the rear of the launch tunnel.
+	new_curve.add_point(
+		Vector3(-11.88, 24.636, -88.368),
+		Vector3(0, 0, 3.333),
+		Vector3.ZERO
+	)
+
+	curve = new_curve
 	request_rebuild()

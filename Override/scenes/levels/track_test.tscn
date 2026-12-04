@@ -12,6 +12,9 @@ _data = {
 }
 point_count = 4
 
+[sub_resource type="Curve" id="Curve_lie5j"]
+_limits = [0.25, 3.0, 0.0, 1.0]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c5x3u"]
 
 [sub_resource type="Sky" id="Sky_vi4pi"]
@@ -27,6 +30,8 @@ sky = SubResource("Sky_vi4pi")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 curve = SubResource("Curve3D_c5x3u")
 track_width = 12.0
+use_variable_width = true
+width_profile = SubResource("Curve_lie5j")
 track_thickness = 2.0
 sample_spacing = 0.5
 
