@@ -131,10 +131,14 @@ var chevron_thickness: float = 0.35:
 @export_group("Generation")
 
 @export_tool_button("Create Test Curve")
-var create_test_curve_button = create_test_curve
+var create_test_curve_button: Callable:
+	get:
+		return create_test_curve
 
 @export_tool_button("Rebuild Track")
-var rebuild_track_button = generate_track
+var rebuild_track_button: Callable:
+	get:
+		return generate_track
 
 var rebuild_pending: bool = false
 
@@ -194,31 +198,47 @@ func _ready() -> void:
 func generate_track() -> void:
 	if not is_node_ready():
 		return
-	
-	if not is_instance_valid(edge_markings):
-		edge_markings = (
-			get_node_or_null("EdgeMarkings") as MeshInstance3D
+
+	if not is_instance_valid(track_mesh):
+		track_mesh = (
+			get_node_or_null("TrackMesh")
+			as MeshInstance3D
+		)
+
+	if not is_instance_valid(track_collision):
+		track_collision = (
+			get_node_or_null("TrackBody/CollisionShape3D")
+			as CollisionShape3D
 		)
 
 	if not is_instance_valid(edge_markings):
-		push_warning("TrackSegment: EdgeMarkings node is missing.")
+		edge_markings = (
+			get_node_or_null("EdgeMarkings")
+			as MeshInstance3D
+		)
+
+	if not is_instance_valid(chevrons):
+		chevrons = (
+			get_node_or_null("Chevrons")
+			as MeshInstance3D
+		)
+
+	if not is_instance_valid(track_mesh):
+		push_warning("TrackSegment: TrackMesh is missing.")
+		return
+
+	if not is_instance_valid(track_collision):
+		push_warning("TrackSegment: CollisionShape3D is missing.")
 		return
 
 	if curve == null or curve.point_count < 2:
-		track_mesh.mesh = null
-		track_collision.shape = null
-		edge_markings.mesh = null
+		clear_generated_geometry()
 		return
-	
-	if is_instance_valid(chevrons):
-		chevrons.mesh = null
 
 	var length := curve.get_baked_length()
 
 	if length < 0.01:
-		track_mesh.mesh = null
-		track_collision.shape = null
-		edge_markings.mesh = null
+		clear_generated_geometry()
 		return
 
 	var segment_count := maxi(
@@ -228,7 +248,9 @@ func generate_track() -> void:
 
 	var left_points := PackedVector3Array()
 	var right_points := PackedVector3Array()
-
+	
+	var previous_right := Vector3.RIGHT
+	
 	# Sample the entire curve.
 	for i in range(segment_count + 1):
 		var distance := length * float(i) / float(segment_count)
@@ -244,7 +266,13 @@ func generate_track() -> void:
 		)
 
 		var forward := (after - before).normalized()
-		var right := forward.cross(Vector3.UP).normalized()
+		var right := forward.cross(Vector3.UP)
+
+		if right.length_squared() < 0.0001:
+			right = previous_right
+		else:
+			right = right.normalized()
+			previous_right = right
 
 		var progress := float(i) / float(segment_count)
 
@@ -363,6 +391,7 @@ func generate_track() -> void:
 
 func create_test_curve() -> void:
 	var test_curve := Curve3D.new()
+	test_curve.resource_local_to_scene = true
 
 	test_curve.add_point(
 		Vector3(0, 0, 40),
@@ -431,6 +460,9 @@ func generate_edge_markings(
 	left_points: PackedVector3Array,
 	right_points: PackedVector3Array
 ) -> void:
+	if not is_instance_valid(edge_markings):
+		return
+	
 	if not show_edge_markings:
 		edge_markings.mesh = null
 		return
@@ -518,10 +550,8 @@ func generate_edge_markings(
 			right_outer_b,
 			right_outer_a
 		)
-	
-	if marking_start_clearance + marking_end_clearance >= length - sample_spacing:
-		edge_markings.mesh = null
-		return
+		
+		generated_strips = true
 	
 	if not generated_strips:
 		edge_markings.mesh = null
@@ -592,6 +622,8 @@ func generate_chevrons() -> void:
 		chevron_spacing * 0.5,
 		marking_start_clearance + half_length + 0.5
 	)
+	
+	var generated_chevrons: bool = false
 
 	while distance + half_length < length - marking_end_clearance:
 		var rear_distance := distance - half_length
@@ -646,8 +678,14 @@ func generate_chevrons() -> void:
 				tip,
 				chevron_thickness
 			)
+			
+			generated_chevrons = true
 
 		distance += chevron_spacing
+
+	if not generated_chevrons:
+		chevrons.mesh = null
+		return
 
 	surface.generate_normals()
 
@@ -1047,3 +1085,16 @@ func create_final_ascent_curve() -> void:
 
 	curve = new_curve
 	request_rebuild()
+
+func clear_generated_geometry() -> void:
+	if is_instance_valid(track_mesh):
+		track_mesh.mesh = null
+
+	if is_instance_valid(track_collision):
+		track_collision.shape = null
+
+	if is_instance_valid(edge_markings):
+		edge_markings.mesh = null
+
+	if is_instance_valid(chevrons):
+		chevrons.mesh = null
