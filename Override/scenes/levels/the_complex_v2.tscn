@@ -202,7 +202,10 @@ size = Vector3(16, 8, 2)
 size = Vector3(16, 8, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_74jmd"]
-size = Vector3(12, 8, 2)
+size = Vector3(16, 8, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_21yo5"]
+size = Vector3(16, 8, 2)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f18p8"]
 
@@ -1211,6 +1214,7 @@ race_manager = NodePath("../../RaceManager")
 player = NodePath("../../Player")
 
 [node name="CollisionShape3D" parent="RaceGates/Checkpoint01" index="0" unique_id=1995889125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_0t8g0")
 
 [node name="GateVisual" parent="RaceGates/Checkpoint01" index="1" unique_id=564999807]
@@ -1218,14 +1222,29 @@ visible = false
 mesh = SubResource("BoxMesh_fuso8")
 
 [node name="Checkpoint02" parent="RaceGates" unique_id=1413566336 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("12_0t8g0")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 94, 9.364, -49.39)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 75, 9.364, -49.39)
 gate_type = 2
 checkpoint_index = 2
 race_manager = NodePath("../../RaceManager")
 player = NodePath("../../Player")
 
 [node name="CollisionShape3D" parent="RaceGates/Checkpoint02" index="0" unique_id=1995889125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_74jmd")
+
+[node name="Checkpoint03" parent="RaceGates" unique_id=771688181 node_paths=PackedStringArray("race_manager", "player") instance=ExtResource("12_0t8g0")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 9.364, 163)
+gate_type = 2
+checkpoint_index = 3
+race_manager = NodePath("../../RaceManager")
+player = NodePath("../../Player")
+
+[node name="CollisionShape3D" parent="RaceGates/Checkpoint03" index="0" unique_id=1995889125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_21yo5")
+
+[node name="RespawnPoint" parent="RaceGates/Checkpoint03" index="3" unique_id=427724430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.9, -3)
 
 [node name="Interactables" type="Node3D" parent="." unique_id=651008292]
 
@@ -1270,4 +1289,5 @@ player = NodePath("../../Player")
 [editable path="RaceGates/StartFinishGate"]
 [editable path="RaceGates/Checkpoint01"]
 [editable path="RaceGates/Checkpoint02"]
+[editable path="RaceGates/Checkpoint03"]
 [editable path="CrosshairHUD"]
