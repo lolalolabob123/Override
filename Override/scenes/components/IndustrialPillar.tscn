@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://oqkxs01pu3av"]
+
+[ext_resource type="PackedScene" uid="uid://bomtqggfjndcm" path="res://assets/models/industrial_pillar_01.blend" id="1_r6vky"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0gddg"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vpnm2"]
+size = Vector3(2.2, 7, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_afyma"]
+size = Vector3(2.5, 0.5, 2.5)
+
+[node name="IndustrialPillar" type="StaticBody3D" unique_id=718199416]
+
+[node name="Model" parent="." unique_id=1566263889 instance=ExtResource("1_r6vky")]
+
+[node name="BaseCollision" type="CollisionShape3D" parent="." unique_id=1024374773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_0gddg")
+
+[node name="ColumnCollision" type="CollisionShape3D" parent="." unique_id=1928427481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+shape = SubResource("BoxShape3D_vpnm2")
+
+[node name="CapCollision" type="CollisionShape3D" parent="." unique_id=906938616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.75, 0)
+shape = SubResource("BoxShape3D_afyma")

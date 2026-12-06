@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://5n1tbvhh8a51"]
+
+[ext_resource type="PackedScene" uid="uid://bomtqggfjndcm" path="res://assets/models/industrial_pillar_01.blend" id="1_dub2k"]
+
+[node name="EnvironmentTest" type="Node3D" unique_id=1718612392]
+
+[node name="industrial_pillar_01" parent="." unique_id=1566263889 instance=ExtResource("1_dub2k")]
