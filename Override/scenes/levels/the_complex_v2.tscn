@@ -190,7 +190,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fuso8"]
-size = Vector3(8, 5, 2)
+size = Vector3(12, 5, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0t8g0"]
 size = Vector3(8, 5, 2)
@@ -1164,6 +1164,30 @@ mesh = SubResource("ArrayMesh_bmx7r")
 [node name="BridgeControlSwitch" parent="Geometry/Sector06_Ascent/FinalAscent/Interactables" unique_id=1487983635 instance=ExtResource("12_fuso8")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 8.864, 174)
 purpose = "DEPLOY CROSSING"
+
+[node name="BridgeControlGateway" type="Node3D" parent="Geometry/Sector06_Ascent/FinalAscent/Interactables" unique_id=1994828534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 5.364, 174)
+
+[node name="LeftPillar" type="CSGBox3D" parent="Geometry/Sector06_Ascent/FinalAscent/Interactables/BridgeControlGateway" unique_id=1052658875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3, 0)
+size = Vector3(1, 6, 1)
+material = ExtResource("1_j5jbe")
+
+[node name="RightPillar" type="CSGBox3D" parent="Geometry/Sector06_Ascent/FinalAscent/Interactables/BridgeControlGateway" unique_id=207055279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3, 0)
+size = Vector3(1, 6, 1)
+material = ExtResource("1_j5jbe")
+
+[node name="TopBeam" type="CSGBox3D" parent="Geometry/Sector06_Ascent/FinalAscent/Interactables/BridgeControlGateway" unique_id=1338592251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+size = Vector3(15, 1, 1)
+material = ExtResource("1_j5jbe")
+
+[node name="BridgeControlLabel" type="Label3D" parent="Geometry/Sector06_Ascent/FinalAscent/Interactables/BridgeControlGateway" unique_id=685895458]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5.1, -0.65)
+pixel_size = 0.01
+text = "	BRIDGE CONTROL	"
+font_size = 96
 
 [node name="RaceGates" type="Node3D" parent="." unique_id=1190779851]
 

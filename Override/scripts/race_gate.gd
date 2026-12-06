@@ -107,11 +107,42 @@ func update_visuals() -> void:
 	gate_label.modulate = color
 
 func _on_body_entered(body: Node3D) -> void:
+	if not body is CharacterBody3D:
+		return
+
+	print(
+		"GATE ENTERED | ", name,
+		" | Body: ", body.name
+	)
+
+	if not is_instance_valid(player):
+		push_warning(
+			"GATE REJECTED | %s | Player reference missing"
+			% name
+		)
+		return
+
 	if body != player:
+		print(
+			"GATE REJECTED | Wrong player",
+			" | Expected: ", player.get_path(),
+			" | Received: ", body.get_path()
+		)
 		return
 
 	if not is_instance_valid(race_manager):
+		push_warning(
+			"GATE REJECTED | %s | RaceManager missing"
+			% name
+		)
 		return
+
+	print(
+		"GATE ACCEPTED | ", name,
+		" | Type: ", gate_type,
+		" | Index: ", checkpoint_index,
+		" | Manager: ", race_manager.get_path()
+	)
 
 	match gate_type:
 		GateType.START:
@@ -122,10 +153,10 @@ func _on_body_entered(body: Node3D) -> void:
 
 		GateType.CHECKPOINT:
 			race_manager.reach_checkpoint(
-			checkpoint_index,
-			respawn_point.global_transform
+				checkpoint_index,
+				respawn_point.global_transform
 			)
-		
+
 		GateType.START_FINISH:
 			var was_waiting: bool = race_manager.race_state == 0
 			var previous_lap: int = race_manager.current_lap
@@ -137,8 +168,8 @@ func _on_body_entered(body: Node3D) -> void:
 				or race_manager.current_lap > previous_lap
 			):
 				race_manager.save_checkpoint_spawn(
-				respawn_point.global_transform
-			)
+					respawn_point.global_transform
+				)
 
 func _on_checkpoint_reached(_index: int) -> void:
 	update_visuals()

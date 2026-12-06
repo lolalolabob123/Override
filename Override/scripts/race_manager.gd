@@ -122,18 +122,35 @@ func reach_checkpoint(
 	checkpoint_index: int,
 	spawn: Transform3D
 ) -> void:
+	print(
+		"CHECKPOINT ATTEMPT",
+		" | Received: ", checkpoint_index,
+		" | Expected: ", next_checkpoint,
+		" | Lap: ", current_lap,
+		" | Race state: ", race_state
+	)
+
 	if race_state != RaceState.RACING:
+		print("CHECKPOINT REJECTED | Race not running")
 		return
 
 	if checkpoint_index != next_checkpoint:
+		print("CHECKPOINT REJECTED | Incorrect sequence")
 		return
 
 	if checkpoint_index > total_checkpoints:
+		print("CHECKPOINT REJECTED | Invalid index")
 		return
 
 	save_checkpoint_spawn(spawn)
 
 	next_checkpoint += 1
+
+	print(
+		"CHECKPOINT ACCEPTED | ", checkpoint_index,
+		" | Progress: ", next_checkpoint - 1,
+		"/", total_checkpoints
+	)
 
 	complete_section(checkpoint_index)
 
@@ -143,11 +160,25 @@ func all_checkpoints_completed() -> bool:
 	return next_checkpoint > total_checkpoints
 
 func complete_lap() -> void:
+	print(
+		"LAP COMPLETION ATTEMPT",
+		" | Lap: ", current_lap,
+		" | Checkpoints: ", next_checkpoint - 1,
+		"/", total_checkpoints
+	)
+
 	if race_state != RaceState.RACING:
+		print("LAP REJECTED | Race not running")
 		return
 
 	if not all_checkpoints_completed():
+		print(
+			"LAP REJECTED | Missing checkpoint ",
+			next_checkpoint
+		)
 		return
+
+	print("LAP ACCEPTED | ", current_lap)
 	
 	complete_section(total_checkpoints + 1)
 
