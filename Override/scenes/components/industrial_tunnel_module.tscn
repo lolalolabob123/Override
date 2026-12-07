@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bk8utcxjo71rd"]
+
+[ext_resource type="PackedScene" uid="uid://oqkxs01pu3av" path="res://scenes/components/industrial_pillar.tscn" id="1_adn5q"]
+[ext_resource type="PackedScene" uid="uid://ccpdeworfuk4m" path="res://scenes/components/industrial_wall.tscn" id="2_yc73n"]
+[ext_resource type="PackedScene" uid="uid://jhgqiq2vh2bf" path="res://scenes/components/industrial_beam.tscn" id="3_h1vuf"]
+[ext_resource type="PackedScene" uid="uid://tikoy2dnkkq1" path="res://scenes/components/industrial_ceiling.tscn" id="4_1iay7"]
+[ext_resource type="Material" uid="uid://c28dqpmribbxp" path="res://assets/materials/mat_structure_dark.tres" id="5_yc73n"]
+[ext_resource type="PackedScene" uid="uid://b4byolgppomw6" path="res://assets/models/industrial_floor_01.blend" id="6_8jrff"]
+
+[node name="IndustrialTunnelModule" type="Node3D" unique_id=1021276584]
+
+[node name="PillarLeft" parent="." unique_id=718199416 instance=ExtResource("1_adn5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 3)
+
+[node name="PillarRight" parent="." unique_id=1826262506 instance=ExtResource("1_adn5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 3)
+
+[node name="WallLeft" parent="." unique_id=501902554 instance=ExtResource("2_yc73n")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, 0)
+
+[node name="WallRight" parent="." unique_id=1840190316 instance=ExtResource("2_yc73n")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 0, 0)
+
+[node name="OverheadBeam" parent="." unique_id=1061215138 instance=ExtResource("3_h1vuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.75, 3)
+
+[node name="Ceiling" parent="." unique_id=2100768018 instance=ExtResource("4_1iay7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.65, 0)
+
+[node name="UpperWallLeft" type="CSGBox3D" parent="." unique_id=1328800110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 8.675, 0)
+use_collision = true
+size = Vector3(0.6, 1.35, 6)
+material = ExtResource("5_yc73n")
+
+[node name="UpperWallRight" type="CSGBox3D" parent="." unique_id=120686106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 8.675, 0)
+use_collision = true
+size = Vector3(0.6, 1.35, 6)
+material = ExtResource("5_yc73n")
+
+[node name="Floor" parent="." unique_id=1753440522 instance=ExtResource("6_8jrff")]
+
+[node name="OverheadLight" type="SpotLight3D" parent="." unique_id=590972503]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.9, 0)
+light_color = Color(0.81960785, 0.8745098, 0.9137255, 1)
+light_energy = 2.0
+spot_range = 16.0
+spot_angle = 55.0
+
+[node name="AmberLightLeft" type="OmniLight3D" parent="." unique_id=590773456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 4, 3)
+light_color = Color(1, 0.7137255, 0.36078432, 1)
+light_energy = 0.35
+light_specular = 0.4
+omni_attenuation = 1.5
+
+[node name="AmberLightRight" type="OmniLight3D" parent="." unique_id=376853719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 4, 3)
+light_color = Color(1, 0.7137255, 0.36078432, 1)
+light_energy = 0.35
+light_specular = 0.4
+omni_attenuation = 1.5

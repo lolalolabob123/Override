@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://jhgqiq2vh2bf"]
+
+[ext_resource type="PackedScene" uid="uid://bxdxh8xrpge3b" path="res://assets/models/industrial_beam_01.blend" id="1_7fr0a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0gddg"]
+size = Vector3(16, 1.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vpnm2"]
+size = Vector3(2, 1.5, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_82m6p"]
+size = Vector3(2, 1.5, 1.8)
+
+[node name="IndustrialBeam" type="StaticBody3D" unique_id=1061215138]
+
+[node name="Model" parent="." unique_id=976013646 instance=ExtResource("1_7fr0a")]
+
+[node name="MainCollision" type="CollisionShape3D" parent="." unique_id=1981644]
+shape = SubResource("BoxShape3D_0gddg")
+
+[node name="LeftCollision" type="CollisionShape3D" parent="." unique_id=1754474661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
+shape = SubResource("BoxShape3D_vpnm2")
+
+[node name="RightCollision" type="CollisionShape3D" parent="." unique_id=197275510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+shape = SubResource("BoxShape3D_82m6p")

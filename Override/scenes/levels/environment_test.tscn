@@ -1,7 +1,66 @@
 [gd_scene format=3 uid="uid://5n1tbvhh8a51"]
 
-[ext_resource type="PackedScene" uid="uid://bomtqggfjndcm" path="res://assets/models/industrial_pillar_01.blend" id="1_dub2k"]
+[ext_resource type="PackedScene" uid="uid://oqkxs01pu3av" path="res://scenes/components/industrial_pillar.tscn" id="1_30lpq"]
+[ext_resource type="PackedScene" uid="uid://ccpdeworfuk4m" path="res://scenes/components/industrial_wall.tscn" id="2_c7xe2"]
+[ext_resource type="Material" uid="uid://eh72vv2raogr" path="res://assets/materials/mat_route_main.tres" id="2_hfgli"]
+[ext_resource type="PackedScene" uid="uid://bomtqggfjndcm" path="res://assets/models/industrial_pillar_01.blend" id="4_n38mw"]
+[ext_resource type="PackedScene" uid="uid://bxdxh8xrpge3b" path="res://assets/models/industrial_beam_01.blend" id="5_66r1e"]
+[ext_resource type="PackedScene" uid="uid://ci88r0tkfbhsg" path="res://assets/models/industrial_ceiling_01.blend" id="6_66r1e"]
+[ext_resource type="PackedScene" uid="uid://bk8utcxjo71rd" path="res://scenes/components/industrial_tunnel_module.tscn" id="7_p1047"]
 
 [node name="EnvironmentTest" type="Node3D" unique_id=1718612392]
 
-[node name="industrial_pillar_01" parent="." unique_id=1566263889 instance=ExtResource("1_dub2k")]
+[node name="IndustrialPillar" parent="." unique_id=718199416 instance=ExtResource("1_30lpq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="IndustrialWall" parent="." unique_id=501902554 instance=ExtResource("2_c7xe2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="IndustrialPillar2" parent="." unique_id=65368700 instance=ExtResource("1_30lpq")]
+
+[node name="IndustrialWall2" parent="." unique_id=1266340779 instance=ExtResource("2_c7xe2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="IndustrialPillar3" parent="." unique_id=502600867 instance=ExtResource("1_30lpq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2021437000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(30, 1, 30)
+material = ExtResource("2_hfgli")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1004819406]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="GatewayPillarLeft" parent="." unique_id=1566263889 instance=ExtResource("4_n38mw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 10)
+
+[node name="GatewayPillarRight" parent="." unique_id=1169793411 instance=ExtResource("4_n38mw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 10)
+
+[node name="GatewayBeam" parent="." unique_id=976013646 instance=ExtResource("5_66r1e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.75, 10)
+
+[node name="IndustrialCeiling1" parent="." unique_id=1272529858 instance=ExtResource("6_66r1e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.65, 7)
+
+[node name="IndustrialCeiling2" parent="." unique_id=1730932799 instance=ExtResource("6_66r1e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.65, 1)
+
+[node name="IndustrialTunnelModule01" parent="." unique_id=1021276584 instance=ExtResource("7_p1047")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 6)
+
+[node name="IndustrialTunnelModule02" parent="." unique_id=473514159 instance=ExtResource("7_p1047")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="IndustrialTunnelModule03" parent="." unique_id=1459928917 instance=ExtResource("7_p1047")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -6)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2133868762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -0.5, 0)
+use_collision = true
+size = Vector3(16, 1, 18)
+material = ExtResource("2_hfgli")

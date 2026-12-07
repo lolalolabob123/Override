@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ccpdeworfuk4m"]
+
+[ext_resource type="PackedScene" uid="uid://bkoknqgrwcorc" path="res://assets/models/industrial_wall_01.blend" id="1_k7hrw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0gddg"]
+size = Vector3(4, 8, 0.85)
+
+[node name="IndustrialWall" type="StaticBody3D" unique_id=501902554]
+
+[node name="Model" parent="." unique_id=192460520 instance=ExtResource("1_k7hrw")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=102992522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+shape = SubResource("BoxShape3D_0gddg")

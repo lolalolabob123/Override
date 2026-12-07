@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b6w7641frjdci"]
+
+[ext_resource type="PackedScene" uid="uid://b4byolgppomw6" path="res://assets/models/industrial_floor_01.blend" id="1_lpc6j"]
+
+[node name="IndustrialFloor" type="Node3D" unique_id=136874476]
+
+[node name="industrial_floor_01" parent="." unique_id=1753440522 instance=ExtResource("1_lpc6j")]

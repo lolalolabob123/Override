@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://tikoy2dnkkq1"]
+
+[ext_resource type="PackedScene" uid="uid://ci88r0tkfbhsg" path="res://assets/models/industrial_ceiling_01.blend" id="1_40w8e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0gddg"]
+size = Vector3(16, 0.92, 6)
+
+[node name="IndustrialCeiling" type="StaticBody3D" unique_id=2100768018]
+
+[node name="Model" parent="." unique_id=1272529858 instance=ExtResource("1_40w8e")]
+
+[node name="CeilingCollision" type="CollisionShape3D" parent="." unique_id=1782660263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+shape = SubResource("BoxShape3D_0gddg")
