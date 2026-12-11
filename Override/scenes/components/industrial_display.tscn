@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://chcfpdxpmc5wi"]
+
+[ext_resource type="PackedScene" uid="uid://clnxumlwyu5c1" path="res://assets/models/industrial_display_01.blend" id="1_yy63a"]
+
+[node name="IndustrialDisplay" type="Node3D" unique_id=178450258]
+
+[node name="Model" parent="." unique_id=1604640757 instance=ExtResource("1_yy63a")]
+
+[node name="DisplayText" type="Label3D" parent="." unique_id=1010594867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.17)
+pixel_size = 0.008
+double_sided = false
+modulate = Color(0.22352941, 0.9098039, 0.5294118, 1)
+text = "START / FINISH"
+font_size = 112
