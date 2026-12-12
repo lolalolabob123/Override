@@ -11,6 +11,7 @@ enum GateType {
 @export var checkpoint_index: int = 1
 @export var race_manager: Node
 @export var player: CharacterBody3D
+@export var industrial_display: Node3D
 
 @export_group("Gate Colours")
 @export var completed_color: Color = Color("#39E887")
