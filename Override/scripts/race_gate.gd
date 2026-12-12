@@ -51,6 +51,8 @@ func update_visuals() -> void:
 
 	if not is_instance_valid(race_manager):
 		return
+	
+	update_industrial_display.call_deferred()
 
 	match gate_type:
 		GateType.START:
@@ -184,3 +186,43 @@ func _on_lap_completed(
 	_lap_time: float
 ) -> void:
 	update_visuals()
+
+func update_industrial_display() -> void:
+	if not is_instance_valid(industrial_display):
+		return
+
+	if not is_instance_valid(race_manager):
+		return
+
+	if gate_type != GateType.START_FINISH:
+		return
+
+	var message: String = ""
+	var color: Color = Color("#D1DFE9")
+
+	match race_manager.race_state:
+		0: # WAITING
+			message = "READY TO START"
+			color = completed_color
+
+		1: # RACING
+			if race_manager.all_checkpoints_completed():
+				if race_manager.current_lap < race_manager.total_laps:
+					message = "NEXT LAP"
+				else:
+					message = "FINISH"
+
+				color = finish_color
+			else:
+				message = "LAP %02d / %02d" % [
+					race_manager.current_lap,
+					race_manager.total_laps
+				]
+
+				color = Color("#D1DFE9")
+
+		2: # FINISHED
+			message = "RACE COMPLETE"
+			color = completed_color
+
+	industrial_display.call("set_display", message, color)

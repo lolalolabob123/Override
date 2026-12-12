@@ -24,7 +24,9 @@
 [ext_resource type="PackedScene" uid="uid://dr02qkfhem2s5" path="res://scenes/ui/debug_hud.tscn" id="12_dg55m"]
 [ext_resource type="PackedScene" uid="uid://dnlrptyc6pbrs" path="res://scenes/components/pulse_switch.tscn" id="12_fuso8"]
 [ext_resource type="PackedScene" uid="uid://chcfpdxpmc5wi" path="res://scenes/components/industrial_display.tscn" id="12_uloql"]
+[ext_resource type="Material" uid="uid://b4qlow4sg4c77" path="res://assets/materials/mat_timing_line.tres" id="13_rho56"]
 [ext_resource type="PackedScene" uid="uid://dqtiwrreaufjo" path="res://scenes/ui/race_hud.tscn" id="13_uloql"]
+[ext_resource type="Material" uid="uid://bju64uktu464u" path="res://assets/materials/mat_racing_surface.tres" id="14_hdg7w"]
 [ext_resource type="PackedScene" uid="uid://d4haarhviq2pv" path="res://scenes/ui/race_results.tscn" id="14_rho56"]
 [ext_resource type="PackedScene" uid="uid://c3lq6y4agay1w" path="res://scenes/ui/crosshair_hud.tscn" id="15_hdg7w"]
 
@@ -38,6 +40,18 @@ size = Vector3(0.04, 0.15, 60)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vpnm2"]
 size = Vector3(12, 2, 60)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0gddg"]
+size = Vector2(10.5, 0.35)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vpnm2"]
+size = Vector2(0.6, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fl5lc"]
+size = Vector3(3, 5, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t4nfc"]
+size = Vector3(15, 1.2, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_vpnm2"]
 material = ExtResource("6_fuso8")
@@ -458,18 +472,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 60)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Sector01_Launch/LaunchTunnel/TunnelFloorCollision" unique_id=1349713340]
 shape = SubResource("BoxShape3D_vpnm2")
 
+[node name="StartFinishLine" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=467218185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.025, 75)
+material_override = ExtResource("13_rho56")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_0gddg")
+
+[node name="TimingMarkerLeft" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel/StartFinishLine" unique_id=1866392850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 0, 0.45)
+material_override = ExtResource("13_rho56")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_vpnm2")
+
+[node name="TimingMarkerRight" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel/StartFinishLine" unique_id=1525616157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, 0.45)
+material_override = ExtResource("13_rho56")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_vpnm2")
+
+[node name="ExitArchitecture" type="Node3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=911104622]
+
+[node name="ExitSupportLeft" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel/ExitArchitecture" unique_id=2066951950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 26.9, 31.5)
+material_override = ExtResource("1_j5jbe")
+mesh = SubResource("BoxMesh_fl5lc")
+
+[node name="ExitSupportRight" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel/ExitArchitecture" unique_id=2128031694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 26.9, 31.5)
+material_override = ExtResource("1_j5jbe")
+mesh = SubResource("BoxMesh_fl5lc")
+
+[node name="ExitFoundationBeam" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel/ExitArchitecture" unique_id=379791134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.8, 31.5)
+material_override = ExtResource("1_j5jbe")
+mesh = SubResource("BoxMesh_t4nfc")
+
 [node name="LaunchRamp" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=1025701272]
 transform = Transform3D(1, 0, 0, 0, 0.95105654, 0.309017, 0, -0.309017, 0.95105654, 0, 22.823, 11.235)
 use_collision = true
 size = Vector3(8, 2, 40)
-material = ExtResource("2_exl8e")
+material = ExtResource("14_hdg7w")
 
 [node name="RouteMarkings" parent="Geometry/Sector01_Launch/LaunchRamp" unique_id=1316613945 instance=ExtResource("3_xxrxi")]
+marking_width = 0.15
 edge_inset = 0.5
-chevron_spacing = 10.0
-chevron_width = 3.0
-chevron_length = 2.0
-chevron_thickness = 0.35000000000000003
+surface_offset = 0.015
+chevron_spacing = 12.0
+chevron_width = 2.5
+chevron_thickness = 0.2
 
 [node name="LaunchPlatform" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=397335515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.639, -15.042)
