@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://6v0wfa2gt5db"]
+
+[ext_resource type="PackedScene" uid="uid://0uwnlvtoul1k" path="res://assets/models/industrial_support_01.blend" id="1_mop58"]
+
+[node name="IndustrialSupport" type="Node3D" unique_id=65240149]
+
+[node name="Model" parent="." unique_id=1242204873 instance=ExtResource("1_mop58")]
