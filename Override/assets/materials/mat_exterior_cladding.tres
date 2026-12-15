@@ -2,5 +2,5 @@
 
 [resource]
 albedo_color = Color(0.28235295, 0.3254902, 0.36862746, 1)
-metallic = 0.35
-roughness = 0.65
+metallic = 0.25
+roughness = 0.75

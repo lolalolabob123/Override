@@ -7,6 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://bxdxh8xrpge3b" path="res://assets/models/industrial_beam_01.blend" id="5_66r1e"]
 [ext_resource type="PackedScene" uid="uid://ci88r0tkfbhsg" path="res://assets/models/industrial_ceiling_01.blend" id="6_66r1e"]
 [ext_resource type="PackedScene" uid="uid://bk8utcxjo71rd" path="res://scenes/components/industrial_tunnel_module.tscn" id="7_p1047"]
+[ext_resource type="PackedScene" uid="uid://cph12b7xuaqs1" path="res://scenes/components/industrial_facade.tscn" id="8_iyete"]
+[ext_resource type="Material" uid="uid://cx73ljmlbhg42" path="res://assets/materials/mat_exterior_cladding.tres" id="9_4q1u5"]
+[ext_resource type="PackedScene" uid="uid://1f1lktt0xi4e" path="res://scenes/components/facade_generator.tscn" id="10_2it4n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
+material = ExtResource("9_4q1u5")
+size = Vector3(16, 20, 12)
 
 [node name="EnvironmentTest" type="Node3D" unique_id=1718612392]
 
@@ -64,3 +71,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -0.5, 0)
 use_collision = true
 size = Vector3(16, 1, 18)
 material = ExtResource("2_hfgli")
+
+[node name="IndustrialFacade" parent="." unique_id=1373074471 instance=ExtResource("8_iyete")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 0)
+
+[node name="IndustrialFacade2" parent="." unique_id=1693161017 instance=ExtResource("8_iyete")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 0, 0)
+
+[node name="IndustrialFacade3" parent="." unique_id=2118638392 instance=ExtResource("8_iyete")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 10, 0)
+
+[node name="IndustrialFacade4" parent="." unique_id=1426191205 instance=ExtResource("8_iyete")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 10, 0)
+
+[node name="FacadeTestBuilding" type="MeshInstance3D" parent="." unique_id=1704549917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 10, 0)
+mesh = SubResource("BoxMesh_0gddg")
+
+[node name="FacadeGenerator" parent="." unique_id=1071003360 node_paths=PackedStringArray("building") instance=ExtResource("10_2it4n")]
+building = NodePath("../FacadeTestBuilding")
+use_multimesh = null

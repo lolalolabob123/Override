@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://1f1lktt0xi4e"]
+
+[ext_resource type="Script" uid="uid://dd3pmciq773c5" path="res://scripts/facade_generator.gd" id="1_xmx6d"]
+
+[node name="FacadeGenerator" type="Node3D" unique_id=1071003360]
+script = ExtResource("1_xmx6d")
+
+[node name="GeneratedFacades" type="Node3D" parent="." unique_id=1965245744]

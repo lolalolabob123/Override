@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cph12b7xuaqs1"]
+
+[ext_resource type="PackedScene" uid="uid://bcdnaktem6lbs" path="res://assets/models/industrial_facade_01.blend" id="1_8ii0m"]
+
+[node name="IndustrialFacade" type="Node3D" unique_id=1373074471]
+
+[node name="Model" parent="." unique_id=1301443700 instance=ExtResource("1_8ii0m")]
