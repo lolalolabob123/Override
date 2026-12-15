@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cffp7up0ktkdp"]
+
+[ext_resource type="PackedScene" uid="uid://y6j657pkukwd" path="res://scenes/components/industrial_framework.tscn" id="1_fwae0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2m4wb"]
+albedo_color = Color(0.16078432, 0.18431373, 0.21176471, 1)
+roughness = 0.9
+
+[node name="FrameworkTest" type="Node3D" unique_id=1066647871]
+
+[node name="FrameworkStandard" parent="." unique_id=109560105 instance=ExtResource("1_fwae0")]
+framework_height = 37.72
+
+[node name="FrameworkLightweight" parent="." unique_id=477938115 instance=ExtResource("1_fwae0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+framework_height = 16.0
+section_count = 2
+framework_width = 5.0
+structural_material = SubResource("StandardMaterial3D_2m4wb")
+column_thickness = 1.2
+crossbeam_height = 0.5
+brace_width = 0.35
+show_cross_bracing = false
+show_mounting_plates = false
+
+[node name="FrameworkHeavyDuty" parent="." unique_id=1962553376 instance=ExtResource("1_fwae0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 0)
+framework_height = 60.0
+section_count = 5
+framework_width = 12.0
+column_thickness = 3.0
+crossbeam_height = 1.2000000000000002
+brace_width = 0.8999999999999999
