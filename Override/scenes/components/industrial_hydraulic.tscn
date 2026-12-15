@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d365vfuqdl5ab"]
+
+[ext_resource type="Script" uid="uid://3al3baiqqeme" path="res://scripts/bridge_hydraulic.gd" id="1_sjp8k"]
+[ext_resource type="Material" uid="uid://c28dqpmribbxp" path="res://assets/materials/mat_structure_dark.tres" id="2_ykjd2"]
+[ext_resource type="Material" uid="uid://df2775gray7v3" path="res://assets/materials/mat_hydraulic_metal.tres" id="3_gx0s2"]
+[ext_resource type="Material" uid="uid://c20sv6g3qexnp" path="res://assets/materials/mat_hydraulic_outer.tres" id="4_ftvxq"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_afyma"]
+top_radius = 1.5
+bottom_radius = 1.5
+height = 8.0
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jk0rl"]
+top_radius = 1.05
+bottom_radius = 1.05
+height = 0.8
+radial_segments = 24
+rings = 1
+
+[node name="IndustrialHydraulic" type="Node3D" unique_id=423878617]
+script = ExtResource("1_sjp8k")
+
+[node name="BridgeHydraulicHousing01" type="MeshInstance3D" parent="." unique_id=1350280605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+material_override = ExtResource("2_ykjd2")
+mesh = SubResource("CylinderMesh_afyma")
+
+[node name="BridgeHydraulicPiston01" type="MeshInstance3D" parent="." unique_id=982196226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.25, 0)
+material_override = ExtResource("3_gx0s2")
+mesh = SubResource("CylinderMesh_jk0rl")
+
+[node name="BridgeHydraulicOuterPiston01" type="MeshInstance3D" parent="." unique_id=283869633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.25, 0)
+material_override = ExtResource("4_ftvxq")
+mesh = SubResource("CylinderMesh_jk0rl")
