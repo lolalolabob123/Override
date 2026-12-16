@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cph12b7xuaqs1" path="res://scenes/components/industrial_facade.tscn" id="8_iyete"]
 [ext_resource type="Material" uid="uid://cx73ljmlbhg42" path="res://assets/materials/mat_exterior_cladding.tres" id="9_4q1u5"]
 [ext_resource type="PackedScene" uid="uid://1f1lktt0xi4e" path="res://scenes/components/facade_generator.tscn" id="10_2it4n"]
+[ext_resource type="PackedScene" uid="uid://c40022w5yuqcr" path="res://scenes/components/industrial_ventilation.tscn" id="11_2it4n"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
 material = ExtResource("9_4q1u5")
@@ -91,3 +92,9 @@ mesh = SubResource("BoxMesh_0gddg")
 [node name="FacadeGenerator" parent="." unique_id=1071003360 node_paths=PackedStringArray("building") instance=ExtResource("10_2it4n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 10, 0)
 building = NodePath("../FacadeTestBuilding")
+
+[node name="VentilationTest01" parent="." unique_id=589400856 instance=ExtResource("11_2it4n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 20)
+
+[node name="VentilationTest02" parent="." unique_id=1515673751 instance=ExtResource("11_2it4n")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 115, 0, 20)
