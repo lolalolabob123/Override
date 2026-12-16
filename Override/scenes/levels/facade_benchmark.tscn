@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bdswvxeqtf7qo"]
+
+[ext_resource type="Material" uid="uid://cx73ljmlbhg42" path="res://assets/materials/mat_exterior_cladding.tres" id="1_dm2jr"]
+[ext_resource type="PackedScene" uid="uid://1f1lktt0xi4e" path="res://scenes/components/facade_generator.tscn" id="2_i4jmw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
+material = ExtResource("1_dm2jr")
+size = Vector3(48, 80, 80)
+
+[node name="FacadeBenchmark" type="Node3D" unique_id=655124196]
+
+[node name="BenchmarkBuilding" type="MeshInstance3D" parent="." unique_id=1086635067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
+mesh = SubResource("BoxMesh_0gddg")
+
+[node name="FacadeGenerator" parent="BenchmarkBuilding" unique_id=1071003360 node_paths=PackedStringArray("building") instance=ExtResource("2_i4jmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
+building = NodePath("..")
+
+[node name="BenchmarkCamera" type="Camera3D" parent="." unique_id=938790753]
+transform = Transform3D(0.7965299, -0.18883742, 0.57435226, 0, 0.94997203, 0.31233492, -0.6045991, -0.24878411, 0.75668114, 110, 100, 145)
+current = true
+far = 1000.0
+
+[node name="BenchmarkSun" type="DirectionalLight3D" parent="." unique_id=2115518548]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+shadow_enabled = true

@@ -89,5 +89,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 10, 0)
 mesh = SubResource("BoxMesh_0gddg")
 
 [node name="FacadeGenerator" parent="." unique_id=1071003360 node_paths=PackedStringArray("building") instance=ExtResource("10_2it4n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 10, 0)
 building = NodePath("../FacadeTestBuilding")
-use_multimesh = null
