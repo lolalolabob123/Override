@@ -1703,7 +1703,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10,
 [node name="MaintenanceEntrances" type="Node3D" parent="Geometry/FacilityArchitecture/ProcessingArchitecture/ProcessingBuilding01" unique_id=1933350915]
 
 [node name="ProcessingEntrance01" parent="Geometry/FacilityArchitecture/ProcessingArchitecture/ProcessingBuilding01/MaintenanceEntrances" unique_id=993681019 instance=ExtResource("29_i2fmv")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.98, 0, -4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.98, 0, 4)
 
 [node name="ProcessingVentilationHousing" type="MeshInstance3D" parent="Geometry/FacilityArchitecture/ProcessingArchitecture" unique_id=55024637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 31.9, -140)
