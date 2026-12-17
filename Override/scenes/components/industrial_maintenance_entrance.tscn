@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bv2yg7bucvr0s"]
+
+[ext_resource type="PackedScene" uid="uid://b82v56iqk4mwr" path="res://assets/models/industrial_maintenance_entrance_01.blend" id="1_2q4lv"]
+
+[node name="IndustrialMaintenanceEntrance" type="Node3D" unique_id=698756247]
+
+[node name="Model" parent="." unique_id=1154667820 instance=ExtResource("1_2q4lv")]

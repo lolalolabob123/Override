@@ -50,6 +50,28 @@ var module_height: float = 10.0:
 		right_enabled = value
 		request_rebuild()
 
+@export_group("Module Exclusions")
+
+@export var front_exclusions: Array[Vector2i] = []:
+	set(value):
+		front_exclusions = value
+		request_rebuild()
+
+@export var back_exclusions: Array[Vector2i] = []:
+	set(value):
+		back_exclusions = value
+		request_rebuild()
+
+@export var left_exclusions: Array[Vector2i] = []:
+	set(value):
+		left_exclusions = value
+		request_rebuild()
+
+@export var right_exclusions: Array[Vector2i] = []:
+	set(value):
+		right_exclusions = value
+		request_rebuild()
+
 @export_group("Placement")
 
 @export_range(0.0, 20.0, 0.1)
@@ -177,7 +199,8 @@ func measure_building() -> void:
 
 func calculate_wall_positions(
 	wall_width: float,
-	wall_height: float
+	wall_height: float,
+	exclusions: Variant = null
 ) -> Array[Vector2]:
 
 	var positions: Array[Vector2] = []
@@ -185,42 +208,34 @@ func calculate_wall_positions(
 	if module_width <= 0.0 or module_height <= 0.0:
 		return positions
 
-	var available_width: float = maxf(
-		0.0,
-		wall_width - horizontal_margin * 2.0
-	)
+	var usable_width := wall_width - horizontal_margin * 2.0
+	var usable_height := wall_height - vertical_margin * 2.0
 
-	var available_height: float = maxf(
-		0.0,
-		wall_height - vertical_margin * 2.0
-	)
-
-	var columns: int = floori(
-		available_width / module_width
-	)
-
-	var rows: int = floori(
-		available_height / module_height
-	)
-	
-	if columns < 1 or rows < 1:
+	if usable_width <= 0.0 or usable_height <= 0.0:
 		return positions
 
-	var covered_width: float = columns * module_width
-	var covered_height: float = rows * module_height
+	var columns := floori(usable_width / module_width)
+	var rows := floori(usable_height / module_height)
 
-	var start_x: float = (
-		-covered_width / 2.0 + module_width / 2.0
-	)
+	var covered_width := columns * module_width
+	var covered_height := rows * module_height
 
-	var start_y: float = -covered_height / 2.0
+	var start_x := -covered_width / 2.0 + module_width / 2.0
+	var start_y := -covered_height / 2.0
 
 	for row in range(rows):
 		for column in range(columns):
-			var x: float = start_x + column * module_width
-			var y: float = start_y + row * module_height
 
-			positions.append(Vector2(x, y))
+			var module_coordinate := Vector2i(column, row)
+
+			if exclusions is Array:
+				if exclusions.has(module_coordinate):
+					continue
+
+			var module_x := start_x + column * module_width
+			var module_y := start_y + row * module_height
+
+			positions.append(Vector2(module_x, module_y))
 
 	return positions
 
@@ -239,7 +254,8 @@ func preview_front_layout() -> void:
 
 	var positions := calculate_wall_positions(
 		size.x,
-		size.y
+		size.y,
+		front_exclusions
 	)
 
 	print("--- Front Facade Layout ---")
@@ -252,7 +268,7 @@ func preview_front_layout() -> void:
 		var local_position := Vector3(
 			wall_position.x,
 			wall_position.y,
-			size.z / 2.0
+			size.z / 2.0 + surface_offset
 		)
 
 		var world_position := building.to_global(
@@ -310,14 +326,15 @@ func generate_facades(all_sides: bool) -> void:
 
 	var local_transforms: Array[Transform3D] = []
 
-	# Front wall
+		# Front wall
 	if front_enabled or not all_sides:
 		local_transforms.append_array(
 			calculate_wall_transforms(
 				size.x,
 				size.y,
 				Vector3(0, 0, size.z / 2.0),
-				0.0
+				0.0,
+				front_exclusions
 			)
 		)
 
@@ -329,7 +346,8 @@ func generate_facades(all_sides: bool) -> void:
 					size.x,
 					size.y,
 					Vector3(0, 0, -size.z / 2.0),
-					180.0
+					180.0,
+					back_exclusions
 				)
 			)
 
@@ -340,7 +358,8 @@ func generate_facades(all_sides: bool) -> void:
 					size.z,
 					size.y,
 					Vector3(-size.x / 2.0, 0, 0),
-					-90.0
+					-90.0,
+					left_exclusions
 				)
 			)
 
@@ -351,7 +370,8 @@ func generate_facades(all_sides: bool) -> void:
 					size.z,
 					size.y,
 					Vector3(size.x / 2.0, 0, 0),
-					90.0
+					90.0,
+					right_exclusions
 				)
 			)
 
@@ -398,18 +418,21 @@ func generate_facades(all_sides: bool) -> void:
 	)
 	print("Generated nodes: ", container.get_child_count())
 	print("-------------------------")
+
 func calculate_wall_transforms(
 	wall_width: float,
 	wall_height: float,
 	wall_centre: Vector3,
-	rotation_degrees_y: float
+	rotation_degrees_y: float,
+	exclusions: Variant = null
 ) -> Array[Transform3D]:
 
 	var transforms: Array[Transform3D] = []
 
-	var positions := calculate_wall_positions(
+	var wall_positions := calculate_wall_positions(
 		wall_width,
-		wall_height
+		wall_height,
+		exclusions
 	)
 
 	var wall_basis := Basis(
@@ -417,26 +440,23 @@ func calculate_wall_transforms(
 		deg_to_rad(rotation_degrees_y)
 	)
 
-	for wall_position in positions:
-		var module_offset := Vector3(
+	for wall_position in wall_positions:
+
+		var local_offset := Vector3(
 			wall_position.x,
 			wall_position.y,
 			surface_offset
 		)
 
-		var local_position := (
-			wall_centre + wall_basis * module_offset
+		var module_position := (
+			wall_centre + wall_basis * local_offset
 		)
 
 		transforms.append(
-			Transform3D(
-				wall_basis,
-				local_position
-			)
+			Transform3D(wall_basis, module_position)
 		)
 
 	return transforms
-
 func _ready() -> void:
 	set_process(Engine.is_editor_hint())
 	request_rebuild()
@@ -479,6 +499,12 @@ func rebuild_deferred() -> void:
 
 	generate_all_facades()
 
+func snapshot_exclusions(exclusions: Variant) -> Array:
+	if exclusions is Array:
+		return exclusions.duplicate()
+
+	return []
+
 func get_building_state() -> Array:
 	if not is_instance_valid(building):
 		return []
@@ -492,7 +518,11 @@ func get_building_state() -> Array:
 		building.get_instance_id(),
 		box_mesh.size,
 		building.global_transform,
-		global_transform
+		global_transform,
+		snapshot_exclusions(front_exclusions),
+		snapshot_exclusions(back_exclusions),
+		snapshot_exclusions(left_exclusions),
+		snapshot_exclusions(right_exclusions)
 	]
 	
 func _process(delta: float) -> void:
@@ -700,7 +730,8 @@ func generate_multimesh_front() -> void:
 
 	var positions := calculate_wall_positions(
 		size.x,
-		size.y
+		size.y,
+		front_exclusions
 	)
 
 	var module_transforms: Array[Transform3D] = []
