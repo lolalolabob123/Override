@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://yta4on5o5tae"]
+
+[ext_resource type="PackedScene" uid="uid://bx8ieee42gvug" path="res://assets/models/pipes/industrial_pipe_straight_01.blend" id="1_sku3x"]
+[ext_resource type="Script" uid="uid://cdpixuhmny3k6" path="res://scripts/industrial_pipe_straight.gd" id="1_v2aqa"]
+
+[node name="IndustrialPipeStraight" type="Node3D" unique_id=431992138]
+script = ExtResource("1_v2aqa")
+
+[node name="Model" parent="." unique_id=1114189489 instance=ExtResource("1_sku3x")]
+
+[node name="ConnectionStart" type="Marker3D" parent="." unique_id=163986319]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+gizmo_extents = 0.5
+
+[node name="ConnectionEnd" type="Marker3D" parent="." unique_id=1598716138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+gizmo_extents = 0.5

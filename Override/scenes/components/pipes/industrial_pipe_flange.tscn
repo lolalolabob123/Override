@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bodo768u74tah"]
+
+[ext_resource type="PackedScene" uid="uid://chgsbtigsfw26" path="res://assets/models/pipes/industrial_pipe_flange_01.blend" id="1_8g5n2"]
+
+[node name="IndustrialPipeFlange" type="Node3D" unique_id=960771766]
+
+[node name="Model" parent="." unique_id=306039105 instance=ExtResource("1_8g5n2")]
+
+[node name="ConnectionCentre" type="Marker3D" parent="." unique_id=109583826]
+gizmo_extents = 0.5

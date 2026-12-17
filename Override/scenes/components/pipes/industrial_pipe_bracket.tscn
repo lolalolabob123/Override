@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bieevblpubq8s"]
+
+[ext_resource type="PackedScene" uid="uid://ccf26bag8hsck" path="res://assets/models/pipes/industrial_pipe_bracket_01.blend" id="1_mnwi2"]
+
+[node name="IndustrialPipeBracket" type="Node3D" unique_id=1033029706]
+
+[node name="Model" parent="." unique_id=1967808550 instance=ExtResource("1_mnwi2")]
+
+[node name="PipeCentre" type="Marker3D" parent="." unique_id=1792386418]
+
+[node name="MountingSurface" type="Marker3D" parent="." unique_id=2014191356]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, -1.6, 0)

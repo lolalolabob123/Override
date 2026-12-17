@@ -12,10 +12,20 @@
 [ext_resource type="PackedScene" uid="uid://1f1lktt0xi4e" path="res://scenes/components/facade_generator.tscn" id="10_2it4n"]
 [ext_resource type="PackedScene" uid="uid://c40022w5yuqcr" path="res://scenes/components/industrial_ventilation.tscn" id="11_2it4n"]
 [ext_resource type="PackedScene" uid="uid://bv2yg7bucvr0s" path="res://scenes/components/industrial_maintenance_entrance.tscn" id="12_oufrc"]
+[ext_resource type="PackedScene" uid="uid://yta4on5o5tae" path="res://scenes/components/pipes/industrial_pipe_straight.tscn" id="13_v11ag"]
+[ext_resource type="PackedScene" uid="uid://c5xdm6emamvj1" path="res://scenes/components/pipes/industrial_pipe_junction.tscn" id="14_4trm8"]
+[ext_resource type="PackedScene" uid="uid://c4gpmnau68ldv" path="res://scenes/components/pipes/industrial_pipe_elbow.tscn" id="15_jhhu7"]
+[ext_resource type="PackedScene" uid="uid://chgsbtigsfw26" path="res://assets/models/pipes/industrial_pipe_flange_01.blend" id="16_4trm8"]
+[ext_resource type="PackedScene" uid="uid://ccf26bag8hsck" path="res://assets/models/pipes/industrial_pipe_bracket_01.blend" id="17_aojvm"]
+[ext_resource type="Material" uid="uid://dkvlincu1ylsy" path="res://assets/materials/mat_foundation_concrete.tres" id="18_i10u1"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
 material = ExtResource("9_4q1u5")
 size = Vector3(16, 20, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vpnm2"]
+material = ExtResource("18_i10u1")
+size = Vector3(18, 0.5, 6)
 
 [node name="EnvironmentTest" type="Node3D" unique_id=1718612392]
 
@@ -103,3 +113,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 20)
 
 [node name="VentilationTest02" parent="." unique_id=1515673751 instance=ExtResource("11_2it4n")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 115, 0, 20)
+
+[node name="PipeAssemblyTest" type="Node3D" parent="." unique_id=488314358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 2.1, 20)
+
+[node name="Straight01" parent="PipeAssemblyTest" unique_id=431992138 instance=ExtResource("13_v11ag")]
+
+[node name="Junction01" parent="PipeAssemblyTest" unique_id=171263350 instance=ExtResource("14_4trm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Straight02" parent="PipeAssemblyTest" unique_id=1890380502 instance=ExtResource("13_v11ag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Elbow01" parent="PipeAssemblyTest" unique_id=140301280 instance=ExtResource("15_jhhu7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="Straight03" parent="PipeAssemblyTest" unique_id=1713640196 instance=ExtResource("13_v11ag")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 14, 2, 0)
+pipe_length = 6.0
+
+[node name="Straight04" parent="PipeAssemblyTest" unique_id=1698673861 instance=ExtResource("13_v11ag")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 6, 2, 0)
+pipe_length = 2.0
+
+[node name="Flange01" parent="PipeAssemblyTest" unique_id=306039105 instance=ExtResource("16_4trm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Flange02" parent="PipeAssemblyTest" unique_id=904619740 instance=ExtResource("16_4trm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Flange03" parent="PipeAssemblyTest" unique_id=1464492280 instance=ExtResource("16_4trm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="Flange04" parent="PipeAssemblyTest" unique_id=1820694366 instance=ExtResource("16_4trm8")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 14, 2, 0)
+
+[node name="Flange05" parent="PipeAssemblyTest" unique_id=1653664968 instance=ExtResource("16_4trm8")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 6, 2, 0)
+
+[node name="Bracket01" parent="PipeAssemblyTest" unique_id=1967808550 instance=ExtResource("17_aojvm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Bracket02" parent="PipeAssemblyTest" unique_id=560332500 instance=ExtResource("17_aojvm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="TestFoundation" type="MeshInstance3D" parent="PipeAssemblyTest" unique_id=1535737549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1.85, 0)
+mesh = SubResource("BoxMesh_vpnm2")

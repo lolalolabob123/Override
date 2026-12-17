@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c5xdm6emamvj1"]
+
+[ext_resource type="PackedScene" uid="uid://ctq5jiv46thxm" path="res://assets/models/pipes/industrial_pipe_junction_01.blend" id="1_3r2i4"]
+
+[node name="IndustrialPipeJunction" type="Node3D" unique_id=171263350]
+
+[node name="Model" parent="." unique_id=1286375912 instance=ExtResource("1_3r2i4")]
+
+[node name="ConnectionStart" type="Marker3D" parent="." unique_id=1410795119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="ConnectionBranch" type="Marker3D" parent="." unique_id=647544652]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2, 2, 0)

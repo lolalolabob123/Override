@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c4gpmnau68ldv"]
+
+[ext_resource type="PackedScene" uid="uid://da3mdoiayh6ww" path="res://assets/models/pipes/industrial_pipe_elbow_01.blend" id="1_jmquk"]
+
+[node name="IndustrialPipeElbow" type="Node3D" unique_id=140301280]
+
+[node name="Model" parent="." unique_id=499251106 instance=ExtResource("1_jmquk")]
+
+[node name="ConnectionStart" type="Marker3D" parent="." unique_id=1883741272]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="ConnectionEnd" type="Marker3D" parent="." unique_id=109842487]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2, 2, 0)
