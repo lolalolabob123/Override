@@ -1701,7 +1701,6 @@ foundation_overhang = 2.0
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 34, 12)
 
 [node name="MaintenanceEntrances" type="Node3D" parent="Geometry/FacilityArchitecture/ProcessingArchitecture/ProcessingBuilding01" unique_id=1933350915]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.98, 0, 4)
 
 [node name="ProcessingEntrance01" parent="Geometry/FacilityArchitecture/ProcessingArchitecture/ProcessingBuilding01/MaintenanceEntrances" unique_id=993681019 instance=ExtResource("29_i2fmv")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -19.98, 0, -4)
@@ -1801,7 +1800,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10,
 [node name="MaintenanceEntrances" type="Node3D" parent="Geometry/FacilityArchitecture/TransformationArchitecture/TransformationMaintenanceHall" unique_id=1847920231]
 
 [node name="TransformationEntrance01" parent="Geometry/FacilityArchitecture/TransformationArchitecture/TransformationMaintenanceHall/MaintenanceEntrances" unique_id=1403650918 instance=ExtResource("29_i2fmv")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.98, 5, -4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.98, 5, -28)
 
 [node name="TransformationHydraulicHousing" type="MeshInstance3D" parent="Geometry/FacilityArchitecture/TransformationArchitecture" unique_id=733108801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74, -16, 145)
@@ -1975,7 +1974,7 @@ foundation_overhang = 1.6
 [node name="RooftopMachinery" type="Node3D" parent="Geometry/FacilityArchitecture/AscentArchitecture/AscentInfrastructure/AscentBuildings/AscentProcessingBuilding" unique_id=1832880548]
 
 [node name="AscentVentilation01" parent="Geometry/FacilityArchitecture/AscentArchitecture/AscentInfrastructure/AscentBuildings/AscentProcessingBuilding/RooftopMachinery" unique_id=2061695187 instance=ExtResource("28_2tyik")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 28.55, 7.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.55, 7.5)
 
 [node name="AscentRoofSupport01" parent="Geometry/FacilityArchitecture/AscentArchitecture/AscentInfrastructure/AscentBuildings" unique_id=1184400123 instance=ExtResource("23_cjkk2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.12, 24.24, 133.368)
