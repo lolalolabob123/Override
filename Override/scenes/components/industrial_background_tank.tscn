@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cqdiwyfcb36sv"]
+
+[ext_resource type="Material" uid="uid://den42bw6c7rkl" path="res://assets/materials/mat_exterior_trim.tres" id="1_fndjd"]
+[ext_resource type="Material" uid="uid://dnq81pxivuejp" path="res://assets/materials/mat_background_structure.tres" id="2_6k5lc"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0gddg"]
+material = ExtResource("1_fndjd")
+top_radius = 13.0
+bottom_radius = 13.0
+height = 1.2
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vpnm2"]
+material = ExtResource("2_6k5lc")
+top_radius = 12.0
+bottom_radius = 12.0
+height = 18.0
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_82m6p"]
+material = ExtResource("2_6k5lc")
+top_radius = 3.2
+bottom_radius = 12.0
+height = 3.0
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_afyma"]
+material = ExtResource("1_fndjd")
+top_radius = 12.4
+bottom_radius = 12.4
+height = 0.6
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jk0rl"]
+material = ExtResource("1_fndjd")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 2.4
+radial_segments = 24
+rings = 1
+
+[node name="IndustrialBackgroundTank" type="Node3D" unique_id=112822318]
+
+[node name="TankFoundation" type="MeshInstance3D" parent="." unique_id=938472306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("CylinderMesh_0gddg")
+
+[node name="TankBody" type="MeshInstance3D" parent="." unique_id=78358506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.2, 0)
+mesh = SubResource("CylinderMesh_vpnm2")
+
+[node name="TankRoof" type="MeshInstance3D" parent="." unique_id=2124438800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.7, 0)
+mesh = SubResource("CylinderMesh_82m6p")
+
+[node name="TopRim" type="MeshInstance3D" parent="." unique_id=363364345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.2, 0)
+mesh = SubResource("CylinderMesh_afyma")
+
+[node name="RoofVent" type="MeshInstance3D" parent="." unique_id=2068843521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.4, 0)
+mesh = SubResource("CylinderMesh_jk0rl")

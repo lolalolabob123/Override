@@ -8,8 +8,10 @@
 [ext_resource type="Material" uid="uid://c3w6avk74wfjc" path="res://assets/materials/mat_industrial_light.tres" id="4_04nvq"]
 [ext_resource type="Material" uid="uid://bkjwlpxvvfjdu" path="res://assets/materials/mat_invisible_collision.tres" id="4_dg55m"]
 [ext_resource type="PackedScene" uid="uid://ctdoe41t7r3x1" path="res://scenes/components/industrial_background_building.tscn" id="5_5vwo1"]
+[ext_resource type="PackedScene" uid="uid://bbj60m71faoim" path="res://scenes/components/industrial_background_stack.tscn" id="6_1up05"]
 [ext_resource type="Material" uid="uid://bxdwbikbkgrar" path="res://assets/materials/mat_route_advanced.tres" id="6_fuso8"]
 [ext_resource type="PackedScene" uid="uid://c4fj2gdqcixwn" path="res://scenes/components/tunnel_frame.tscn" id="6_gor7k"]
+[ext_resource type="PackedScene" uid="uid://cqdiwyfcb36sv" path="res://scenes/components/industrial_background_tank.tscn" id="7_y3dhe"]
 [ext_resource type="PackedScene" uid="uid://bk8utcxjo71rd" path="res://scenes/components/industrial_tunnel_module.tscn" id="8_8kcul"]
 [ext_resource type="PackedScene" uid="uid://pdh5dyrwx3aj" path="res://scenes/components/suspension_supports.tscn" id="9_0t8g0"]
 [ext_resource type="PackedScene" uid="uid://cep7nwh20bi7f" path="res://scenes/player/player.tscn" id="9_8kcul"]
@@ -49,6 +51,7 @@
 [ext_resource type="PackedScene" uid="uid://vet2u3dmv8fx" path="res://scenes/components/industrial_sector_sign.tscn" id="34_mk14g"]
 [ext_resource type="PackedScene" uid="uid://c5xdm6emamvj1" path="res://scenes/components/pipes/industrial_pipe_junction.tscn" id="35_unjqu"]
 [ext_resource type="PackedScene" uid="uid://c4gpmnau68ldv" path="res://scenes/components/pipes/industrial_pipe_elbow.tscn" id="36_mk14g"]
+[ext_resource type="PackedScene" uid="uid://fav70yxcgqtt" path="res://scenes/components/industrial_exterior_light.tscn" id="38_djojy"]
 [ext_resource type="Material" uid="uid://dna7aujpr0hx8" path="res://assets/materials/mat_background_ground.tres" id="42_hpls4"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_82m6p"]
@@ -421,7 +424,8 @@ fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.6117647, 0.6666667, 0.70980394, 1)
 fog_density = 0.7
-fog_sky_affect = 0.0
+fog_aerial_perspective = 0.35
+fog_depth_curve = 1.3
 fog_depth_begin = 80.0
 fog_depth_end = 550.0
 
@@ -611,6 +615,58 @@ transform = Transform3D(-4.8082526e-08, 0, 1.3, 0, 1.85, 0, -1.1, 0, -5.6824803e
 
 [node name="SouthBuilding05" parent="Environment/BackgroundEnvironment/SouthernIndustrialDistrict" unique_id=1046157044 instance=ExtResource("5_5vwo1")]
 transform = Transform3D(1.5, 0, 0, 0, 1.4, 0, 0, 0, 1.2, 215, -44.2, 310)
+
+[node name="BackgroundExhaustStacks" type="Node3D" parent="Environment/BackgroundEnvironment" unique_id=1382039295]
+
+[node name="NorthStack01" parent="Environment/BackgroundEnvironment/BackgroundExhaustStacks" unique_id=1771244318 instance=ExtResource("6_1up05")]
+transform = Transform3D(1.2, 0, 0, 0, 1.7, 0, 0, 0, 1.2, 45, -44.2, -375)
+
+[node name="NorthStack02" parent="Environment/BackgroundEnvironment/BackgroundExhaustStacks" unique_id=2051801424 instance=ExtResource("6_1up05")]
+transform = Transform3D(1.2, 0, 0, 0, 1.7, 0, 0, 0, 1.2, 60, -44.2, -352)
+
+[node name="EastStack01" parent="Environment/BackgroundEnvironment/BackgroundExhaustStacks" unique_id=1287854945 instance=ExtResource("6_1up05")]
+transform = Transform3D(1.4, 0, 0, 0, 1.5, 0, 0, 0, 1.4, 330, -44.2, -25)
+
+[node name="EastStack02" parent="Environment/BackgroundEnvironment/BackgroundExhaustStacks" unique_id=911721074 instance=ExtResource("6_1up05")]
+transform = Transform3D(1.4, 0, 0, 0, 1.8, 0, 0, 0, 1.4, 346, -44.2, -25)
+
+[node name="WestStack01" parent="Environment/BackgroundEnvironment/BackgroundExhaustStacks" unique_id=2073375150 instance=ExtResource("6_1up05")]
+transform = Transform3D(1, 0, 0, 0, 1.9, 0, 0, 0, 1, -310, -44.2, 95)
+
+[node name="WestStack02" parent="Environment/BackgroundEnvironment/BackgroundExhaustStacks" unique_id=1794801382 instance=ExtResource("6_1up05")]
+transform = Transform3D(1, 0, 0, 0, 1.9, 0, 0, 0, 1, -325, -44.2, 95)
+
+[node name="SouthStack01" parent="Environment/BackgroundEnvironment/BackgroundExhaustStacks" unique_id=172071743 instance=ExtResource("6_1up05")]
+transform = Transform3D(1.3, 0, 0, 0, 1.4, 0, 0, 0, 1.3, 45, -44.2, 380)
+
+[node name="SouthStack02" parent="Environment/BackgroundEnvironment/BackgroundExhaustStacks" unique_id=1691018364 instance=ExtResource("6_1up05")]
+transform = Transform3D(1.3, 0, 0, 0, 1.6, 0, 0, 0, 1.3, 61, -44.2, 380)
+
+[node name="BackgroundStorageTanks" type="Node3D" parent="Environment/BackgroundEnvironment" unique_id=269736734]
+
+[node name="NorthTank01" parent="Environment/BackgroundEnvironment/BackgroundStorageTanks" unique_id=112822318 instance=ExtResource("7_y3dhe")]
+transform = Transform3D(1.35, 0, 0, 0, 1.5, 0, 0, 0, 1.35, -125, -44.2, -265)
+
+[node name="NorthTank02" parent="Environment/BackgroundEnvironment/BackgroundStorageTanks" unique_id=327607451 instance=ExtResource("7_y3dhe")]
+transform = Transform3D(1.35, 0, 0, 0, 1.5, 0, 0, 0, 1.35, -84, -44.2, -265)
+
+[node name="EastTank01" parent="Environment/BackgroundEnvironment/BackgroundStorageTanks" unique_id=832958570 instance=ExtResource("7_y3dhe")]
+transform = Transform3D(1.1, 0, 0, 0, 1.8, 0, 0, 0, 1.1, 255, -44.2, -162)
+
+[node name="EastTank02" parent="Environment/BackgroundEnvironment/BackgroundStorageTanks" unique_id=1497737558 instance=ExtResource("7_y3dhe")]
+transform = Transform3D(1.1, 0, 0, 0, 1.8, 0, 0, 0, 1.1, 255, -44.2, -125)
+
+[node name="WestTank01" parent="Environment/BackgroundEnvironment/BackgroundStorageTanks" unique_id=2136151458 instance=ExtResource("7_y3dhe")]
+transform = Transform3D(1.35, 0, 0, 0, 1.3, 0, 0, 0, 1.35, -215, -44.2, -140)
+
+[node name="WestTank02" parent="Environment/BackgroundEnvironment/BackgroundStorageTanks" unique_id=1168458897 instance=ExtResource("7_y3dhe")]
+transform = Transform3D(1.35, 0, 0, 0, 1.3, 0, 0, 0, 1.35, -215, -44.2, -100)
+
+[node name="SouthTank01" parent="Environment/BackgroundEnvironment/BackgroundStorageTanks" unique_id=1640671835 instance=ExtResource("7_y3dhe")]
+transform = Transform3D(1.4, 0, 0, 0, 1.5, 0, 0, 0, 1.4, -90, -44.2, 267)
+
+[node name="SouthTank02" parent="Environment/BackgroundEnvironment/BackgroundStorageTanks" unique_id=19114313 instance=ExtResource("7_y3dhe")]
+transform = Transform3D(1.4, 0, 0, 0, 1.5, 0, 0, 0, 1.4, -46, -44.2, 267)
 
 [node name="Geometry" type="Node3D" parent="." unique_id=592423099]
 
@@ -1784,6 +1840,12 @@ foundation_overhang = 2.5
 [node name="GrappleSectorSign01" parent="Geometry/FacilityArchitecture/GrappleChamberArchitecture/GrappleTowerWest" unique_id=238130741 instance=ExtResource("34_mk14g")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.9, 0, 0)
 sign_text = "02 / ASCENT"
+
+[node name="GrappleExteriorLight01" parent="Geometry/FacilityArchitecture/GrappleChamberArchitecture/GrappleTowerWest" unique_id=1879012796 instance=ExtResource("38_djojy")]
+transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, 8.9, 0, -12)
+
+[node name="GrappleExteriorLight02" parent="Geometry/FacilityArchitecture/GrappleChamberArchitecture/GrappleTowerWest" unique_id=330819424 instance=ExtResource("38_djojy")]
+transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, 8.9, 0, 12)
 
 [node name="GrappleOverheadBeam01" type="MeshInstance3D" parent="Geometry/FacilityArchitecture/GrappleChamberArchitecture" unique_id=2116660981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 82, -42)
