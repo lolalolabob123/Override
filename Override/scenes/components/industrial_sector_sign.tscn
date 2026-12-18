@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://vet2u3dmv8fx"]
+
+[ext_resource type="Script" uid="uid://bfxuh84qee23f" path="res://scripts/industrial_sector_sign.gd" id="1_70mls"]
+[ext_resource type="Material" uid="uid://den42bw6c7rkl" path="res://assets/materials/mat_exterior_trim.tres" id="2_4nc35"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
+material = ExtResource("2_4nc35")
+size = Vector3(14, 3.5, 0.24)
+
+[node name="IndustrialSectorSign" type="Node3D" unique_id=526207408 node_paths=PackedStringArray("sector_label")]
+script = ExtResource("1_70mls")
+sector_label = NodePath("SignBacking/SectorLabel")
+sign_text = " 03 / PROCESSING"
+
+[node name="SignBacking" type="MeshInstance3D" parent="." unique_id=1025170535]
+mesh = SubResource("BoxMesh_0gddg")
+
+[node name="SectorLabel" type="Label3D" parent="SignBacking" unique_id=1396469099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.14)
+pixel_size = 0.012
+double_sided = false
+modulate = Color(0.81960785, 0.8745098, 0.9137255, 1)
+text = "03 / PROCESSING"
+font_size = 128
+outline_size = 0

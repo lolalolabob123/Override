@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ctdoe41t7r3x1"]
+
+[ext_resource type="Material" uid="uid://dnq81pxivuejp" path="res://assets/materials/mat_background_structure.tres" id="1_6o2qf"]
+[ext_resource type="Material" uid="uid://den42bw6c7rkl" path="res://assets/materials/mat_exterior_trim.tres" id="2_0bjqf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
+material = ExtResource("1_6o2qf")
+size = Vector3(36, 60, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vpnm2"]
+material = ExtResource("2_0bjqf")
+size = Vector3(38, 1.5, 42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_82m6p"]
+material = ExtResource("1_6o2qf")
+size = Vector3(12, 4.5, 14)
+
+[node name="IndustrialBackgroundBuilding" type="Node3D" unique_id=348793397]
+
+[node name="BuildingBody" type="MeshInstance3D" parent="." unique_id=1594466742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
+mesh = SubResource("BoxMesh_0gddg")
+
+[node name="RoofBorder" type="MeshInstance3D" parent="." unique_id=940471609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60.75, 0)
+mesh = SubResource("BoxMesh_vpnm2")
+
+[node name="RooftopHousing" type="MeshInstance3D" parent="." unique_id=1836506783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 63.75, -5)
+mesh = SubResource("BoxMesh_82m6p")
