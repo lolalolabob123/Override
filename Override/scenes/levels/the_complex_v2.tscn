@@ -3,14 +3,11 @@
 [ext_resource type="Material" uid="uid://c28dqpmribbxp" path="res://assets/materials/mat_structure_dark.tres" id="1_j5jbe"]
 [ext_resource type="Material" uid="uid://eh72vv2raogr" path="res://assets/materials/mat_route_main.tres" id="2_exl8e"]
 [ext_resource type="PackedScene" uid="uid://jummjy5alrsb" path="res://scenes/components/industrial_wall_light.tscn" id="3_fuso8"]
-[ext_resource type="Material" uid="uid://cntprsh0slo0l" path="res://assets/materials/mat_interior.tres" id="3_lrkup"]
 [ext_resource type="PackedScene" uid="uid://cs5qfoh4lb8y7" path="res://scenes/components/route_markings.tscn" id="3_xxrxi"]
-[ext_resource type="Material" uid="uid://c3w6avk74wfjc" path="res://assets/materials/mat_industrial_light.tres" id="4_04nvq"]
 [ext_resource type="Material" uid="uid://bkjwlpxvvfjdu" path="res://assets/materials/mat_invisible_collision.tres" id="4_dg55m"]
 [ext_resource type="PackedScene" uid="uid://ctdoe41t7r3x1" path="res://scenes/components/industrial_background_building.tscn" id="5_5vwo1"]
 [ext_resource type="PackedScene" uid="uid://bbj60m71faoim" path="res://scenes/components/industrial_background_stack.tscn" id="6_1up05"]
 [ext_resource type="Material" uid="uid://bxdwbikbkgrar" path="res://assets/materials/mat_route_advanced.tres" id="6_fuso8"]
-[ext_resource type="PackedScene" uid="uid://c4fj2gdqcixwn" path="res://scenes/components/tunnel_frame.tscn" id="6_gor7k"]
 [ext_resource type="PackedScene" uid="uid://cqdiwyfcb36sv" path="res://scenes/components/industrial_background_tank.tscn" id="7_y3dhe"]
 [ext_resource type="PackedScene" uid="uid://bk8utcxjo71rd" path="res://scenes/components/industrial_tunnel_module.tscn" id="8_8kcul"]
 [ext_resource type="PackedScene" uid="uid://pdh5dyrwx3aj" path="res://scenes/components/suspension_supports.tscn" id="9_0t8g0"]
@@ -58,14 +55,6 @@
 [sub_resource type="PlaneMesh" id="PlaneMesh_82m6p"]
 material = ExtResource("42_hpls4")
 size = Vector2(2400, 2400)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
-material = ExtResource("4_04nvq")
-size = Vector3(0.04, 0.15, 60)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0gdf6"]
-material = ExtResource("4_04nvq")
-size = Vector3(0.04, 0.15, 60)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vpnm2"]
 size = Vector3(12, 2, 60)
@@ -689,54 +678,6 @@ surface_offset = 0.015
 chevron_spacing = 12.0
 chevron_width = 2.5
 chevron_thickness = 0.2
-
-[node name="LeftWall" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=69406692]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 32.75, 60)
-visible = false
-size = Vector3(2, 7.5, 60)
-material = ExtResource("1_j5jbe")
-
-[node name="RightWall" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1365945168]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 32.75, 60)
-visible = false
-size = Vector3(2, 7.5, 60)
-material = ExtResource("1_j5jbe")
-
-[node name="TunnelCeiling" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=2133924091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36.5, 60)
-visible = false
-size = Vector3(12, 2, 60)
-material = ExtResource("3_lrkup")
-
-[node name="LeftLightStrip" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1614032056]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.97, 36.5, 60)
-visible = false
-mesh = SubResource("BoxMesh_0gddg")
-
-[node name="RightLightStrip" type="MeshInstance3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=789069108]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.97, 36.5, 60)
-visible = false
-mesh = SubResource("BoxMesh_0gdf6")
-
-[node name="Frame01" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1054587246 instance=ExtResource("6_gor7k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 85)
-visible = false
-
-[node name="Frame02" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1439165962 instance=ExtResource("6_gor7k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 73)
-visible = false
-
-[node name="Frame03" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1271631439 instance=ExtResource("6_gor7k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 61)
-visible = false
-
-[node name="Frame04" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=343282847 instance=ExtResource("6_gor7k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 49)
-visible = false
-
-[node name="Frame05" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1652626758 instance=ExtResource("6_gor7k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 37)
-visible = false
 
 [node name="ModularArchitecture" type="Node3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=607735836]
 
