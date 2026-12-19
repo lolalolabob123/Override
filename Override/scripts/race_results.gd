@@ -107,14 +107,22 @@ func update_personal_best_display() -> void:
 	var best: float = race_manager.personal_best
 	var previous: float = race_manager.previous_personal_best
 
-	personal_best_label.text = "PERSONAL BEST: %s" % (
-		race_manager.format_time(best)
-	)
+	if best < 0.0:
+		personal_best_label.text = "PERSONAL BEST: --"
+	else:
+		personal_best_label.text = "PERSONAL BEST: %s" % (
+			race_manager.format_time(best)
+		)
 
-	if previous < 0.0:
-		time_difference_label.text = "FIRST RECORD SET"
-		time_difference_label.modulate = Color("#39E887")
+	if race_manager.personal_best_save_failed:
+		time_difference_label.text = "NEW BEST\nRECORD NOT SAVED"
+		time_difference_label.modulate = Color("#E88759")
 		return
+
+		if previous < 0.0:
+			time_difference_label.text = "FIRST RECORD SET"
+			time_difference_label.modulate = Color("#39E887")
+			return
 
 	var difference: float = race_manager.elapsed_time - previous
 

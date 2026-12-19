@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://binc85lvwg7ab"]
 
 [ext_resource type="Material" uid="uid://c28dqpmribbxp" path="res://assets/materials/mat_structure_dark.tres" id="1_6ucwg"]
+[ext_resource type="Script" uid="uid://bcmmfh083tmpg" path="res://scenes/components/checkpoint_gateway.gd" id="1_ewu5a"]
 [ext_resource type="Material" uid="uid://cjh851rgva453" path="res://assets/materials/mat_checkpoint.tres" id="2_bu516"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_janx0"]
@@ -38,6 +39,7 @@ material = ExtResource("2_bu516")
 size = Vector3(14, 0.3, 0.04)
 
 [node name="CheckpointGateway" type="Node3D" unique_id=259353283]
+script = ExtResource("1_ewu5a")
 
 [node name="LeftPillar" type="MeshInstance3D" parent="." unique_id=885013144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 4, 0)

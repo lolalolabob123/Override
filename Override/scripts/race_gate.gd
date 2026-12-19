@@ -12,6 +12,14 @@ enum GateType {
 @export var race_manager: Node
 @export var player: CharacterBody3D
 @export var industrial_display: Node3D
+@export var checkpoint_gateway: Node3D
+
+@export_group("Detection")
+
+@export var require_forward_direction: bool = false
+
+@export_range(0.0, 5.0, 0.01)
+var minimum_forward_speed: float = 0.05
 
 @export_group("Gate Colours")
 @export var completed_color: Color = Color("#39E887")
@@ -108,6 +116,16 @@ func update_visuals() -> void:
 	gate_material.albedo_color = color
 	gate_material.emission = color
 	gate_label.modulate = color
+	
+	if (
+		gate_type == GateType.CHECKPOINT
+		and is_instance_valid(checkpoint_gateway)
+	):
+		checkpoint_gateway.call_deferred(
+			"set_status",
+			color,
+			checkpoint_index
+		)
 
 func _on_body_entered(body: Node3D) -> void:
 	if not body is CharacterBody3D:
@@ -138,6 +156,9 @@ func _on_body_entered(body: Node3D) -> void:
 			"GATE REJECTED | %s | RaceManager missing"
 			% name
 		)
+		return
+		
+	if not is_valid_crossing_direction():
 		return
 
 	print(
@@ -226,3 +247,30 @@ func update_industrial_display() -> void:
 			color = completed_color
 
 	industrial_display.call("set_display", message, color)
+
+func is_valid_crossing_direction() -> bool:
+	if not require_forward_direction:
+		return true
+
+	var gate_forward := -global_transform.basis.z
+
+	gate_forward.y = 0.0
+	gate_forward = gate_forward.normalized()
+
+	var player_velocity := player.get_real_velocity()
+
+	player_velocity.y = 0.0
+
+	var forward_speed := player_velocity.dot(
+		gate_forward
+	)
+
+	if forward_speed <= minimum_forward_speed:
+		print(
+			"GATE REJECTED | Wrong direction",
+			" | Forward speed: ", forward_speed
+		)
+
+		return false
+
+	return true

@@ -16,7 +16,7 @@ func _ready() -> void:
 	)
 
 	race_manager.race_started.connect(
-		capture_snapshot
+		_on_race_started
 	)
 
 	race_manager.checkpoint_reached.connect(
@@ -110,3 +110,7 @@ func _on_lap_completed(
 ) -> void:
 	if race_manager.race_state == 1:
 		capture_snapshot()
+
+func _on_race_started() -> void:
+	reset_environment()
+	capture_snapshot()

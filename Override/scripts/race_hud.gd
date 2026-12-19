@@ -47,7 +47,8 @@ func _process(_delta: float) -> void:
 		]
 
 		section_label.modulate = Color("#58C4FF")
-		update_section_comparison()
+		
+	update_section_comparison()
 
 func update_section_comparison() -> void:
 	if race_manager.last_section_time < 0.0:

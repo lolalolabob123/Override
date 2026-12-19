@@ -170,6 +170,10 @@ var grapple_target_body: Node3D = null
 
 func _ready() -> void:
 	spawn_transform = global_transform
+	
+	if is_instance_valid(race_manager):
+		race_manager.race_reset.connect(_on_race_reset)
+	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	collision_shape.shape = collision_shape.shape.duplicate()
@@ -247,7 +251,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("restart_race"):
-		respawn()
+		if is_instance_valid(race_manager):
+			race_manager.reset_race()
+		else:
+			respawn()
+
 		return
 
 	if Input.is_action_just_pressed("restart_checkpoint"):
@@ -456,8 +464,13 @@ func handle_ground_movement(
 		delta
 	)
 
+func _on_race_reset() -> void:
+	respawn(false)
 
 func respawn(use_checkpoint: bool = false) -> void:
+	if use_checkpoint and is_instance_valid(race_manager):
+		race_manager.register_checkpoint_respawn()
+	
 	if use_checkpoint and is_instance_valid(environment_manager):
 		environment_manager.restore_snapshot()
 	
@@ -493,9 +506,20 @@ func respawn(use_checkpoint: bool = false) -> void:
 	
 	set_crouched(false)
 	
+	# Reset edge detection.
 	detected_edge = "NONE"
+	edge_debug = ""
 	is_grinding = false
+	
+	# Reset grappling
 	stop_grapple()
+	
+	can_grapple = false
+	grapple_target = Vector3.ZERO
+	grapple_distance = 0.0
+	grapple_target_body = null
+	
+	grapple_cable.hide()
 	
 	pulse_cooldown_remaining = 0.0
 	pulse_beam_remaining = 0.0
@@ -503,7 +527,11 @@ func respawn(use_checkpoint: bool = false) -> void:
 	pulse_beam.hide()
 	pulse_impact.hide()
 	has_pulse_target = false
+	pulse_visual_start = Vector3.ZERO
+	pulse_visual_end = Vector3.ZERO
+	
 	is_diving = false
+	reset_physics_interpolation()
 
 func handle_air_movement(
 	horizontal_velocity: Vector3,

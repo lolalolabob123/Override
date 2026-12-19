@@ -130,6 +130,11 @@ var chevron_thickness: float = 0.35:
 
 @export_group("Generation")
 
+@export var track_enabled: bool = true:
+	set(value):
+		track_enabled = value
+		request_rebuild()
+
 @export_tool_button("Create Test Curve")
 var create_test_curve_button: Callable:
 	get:
@@ -229,6 +234,10 @@ func generate_track() -> void:
 
 	if not is_instance_valid(track_collision):
 		push_warning("TrackSegment: CollisionShape3D is missing.")
+		return
+
+	if not track_enabled:
+		clear_generated_geometry()
 		return
 
 	if curve == null or curve.point_count < 2:

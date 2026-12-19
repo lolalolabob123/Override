@@ -34,6 +34,7 @@ var last_section_index: int = 0
 var has_checkpoint_spawn: bool = false
 var checkpoint_spawn: Transform3D = Transform3D.IDENTITY
 var personal_best: float = -1.0
+var personal_best_save_failed: bool = false
 var previous_personal_best: float = -1.0
 var is_new_personal_best: bool = false
 var section_bests: Dictionary = {}
@@ -43,6 +44,8 @@ var last_section_delta: float = 0.0
 
 var has_section_comparison: bool = false
 var is_new_section_best: bool = false
+
+var checkpoint_respawn_count: int = 0
 
 func _physics_process(delta: float) -> void:
 	if race_state == RaceState.RACING:
@@ -56,6 +59,7 @@ func start_race() -> void:
 	next_checkpoint = 1
 
 	current_lap = 1
+	checkpoint_respawn_count = 0
 	lap_start_time = 0.0
 	lap_times.clear()
 	reset_section_timing()
@@ -84,6 +88,7 @@ func reset_race() -> void:
 	next_checkpoint = 1
 
 	current_lap = 1
+	checkpoint_respawn_count = 0
 	lap_start_time = 0.0
 	lap_times.clear()
 	reset_section_timing()
@@ -95,6 +100,7 @@ func reset_race() -> void:
 	
 	is_new_personal_best = false
 	previous_personal_best = -1.0
+	personal_best_save_failed = false
 
 	race_reset.emit()
 
@@ -103,20 +109,17 @@ func get_formatted_time() -> String:
 
 
 func format_time(time: float) -> String:
-	var total_ms := int(time * 1000.0)
-	var minutes := total_ms / 60000
-	var seconds := (total_ms / 1000) % 60
-	var milliseconds := total_ms % 1000
+	var total_ms: int = roundi(maxf(time, 0.0) * 1000.0)
+
+	var minutes: int = floori(total_ms / 60000.0)
+	var seconds: int = floori((total_ms % 60000) / 1000.0)
+	var milliseconds: int = total_ms % 1000
 
 	return "%02d:%02d.%03d" % [
 		minutes,
 		seconds,
 		milliseconds
 	]
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("restart_race"):
-		reset_race()
 
 func reach_checkpoint(
 	checkpoint_index: int,
@@ -218,6 +221,8 @@ func get_record_key() -> String:
 func update_personal_best() -> void:
 	var record_key := get_record_key()
 
+	personal_best_save_failed = false
+
 	previous_personal_best = SaveManager.get_personal_best(
 		record_key
 	)
@@ -230,13 +235,15 @@ func update_personal_best() -> void:
 	)
 
 	if is_new_personal_best:
-		personal_best = elapsed_time
-
-		SaveManager.save_personal_best(
+		var saved: bool = SaveManager.save_personal_best(
 			record_key,
-			personal_best
+			elapsed_time
 		)
 
+		if saved:
+			personal_best = elapsed_time
+		else:
+			personal_best_save_failed = true
 func reset_section_timing() -> void:
 	section_start_time = 0.0
 	section_times.clear()
@@ -306,3 +313,14 @@ func update_section_best(
 		section_bests[section_index] = section_time
 
 	last_section_best = section_bests[section_index]
+
+func register_checkpoint_respawn() -> void:
+	if race_state != RaceState.RACING:
+		return
+
+	checkpoint_respawn_count += 1
+
+	print(
+		"CHECKPOINT RESPAWNS | ",
+		checkpoint_respawn_count
+	)
