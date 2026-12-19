@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://c40022w5yuqcr"]
 
 [ext_resource type="PackedScene" uid="uid://binmu01y6qdga" path="res://assets/models/industrial_ventilation_01.blend" id="1_eho34"]
+[ext_resource type="Script" uid="uid://dvhprqcgvnlxx" path="res://scenes/components/industrial_ventilation.gd" id="1_evmdp"]
 
-[node name="IndustrialVentilation" type="Node3D" unique_id=589400856]
+[node name="IndustrialVentilation" type="Node3D" unique_id=589400856 node_paths=PackedStringArray("fan_01", "fan_02", "hub_01", "hub_02")]
+script = ExtResource("1_evmdp")
+fan_01 = NodePath("Model/Industrial_Ventilation_01/Ventilation_Fan_Blades_01")
+fan_02 = NodePath("Model/Industrial_Ventilation_01/Ventilation_Fan_Blades_02")
+hub_01 = NodePath("Model/Industrial_Ventilation_01/Ventilation_Fan_Hub_01")
+hub_02 = NodePath("Model/Industrial_Ventilation_01/Ventilation_Fan_Hub_02")
 
 [node name="Model" parent="." unique_id=244324541 instance=ExtResource("1_eho34")]
+
+[editable path="Model"]
