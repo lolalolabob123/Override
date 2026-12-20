@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dw3r75nu7qffa" path="res://scripts/player.gd" id="1_8afob"]
 [ext_resource type="AudioStream" uid="uid://iejdf4gnoa80" path="res://assets/audio/movement/slide.wav" id="2_dovo2"]
 [ext_resource type="AudioStream" uid="uid://bfr4mocw53726" path="res://assets/audio/movement/wind.wav" id="3_gmlin"]
+[ext_resource type="AudioStream" uid="uid://cqyrtamd7wbta" path="res://assets/audio/movement/grapple_attach_custom.wav" id="4_lvxji"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0gddg"]
 radius = 0.4
@@ -49,6 +50,10 @@ volume_db = -12.0
 [node name="WindAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1591622850]
 stream = ExtResource("3_gmlin")
 volume_db = -60.0
+
+[node name="GrappleAttachAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=571619610]
+stream = ExtResource("4_lvxji")
+volume_db = -6.0
 
 [node name="StandCheck" type="ShapeCast3D" parent="." unique_id=1067752017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)

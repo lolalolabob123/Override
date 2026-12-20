@@ -873,7 +873,6 @@ use_variable_width = true
 width_profile = SubResource("Curve_djojy")
 track_thickness = 2.0
 sample_spacing = 0.5
-right_marking_gap = null
 chevron_material = ExtResource("12_8kcul")
 
 [node name="Sector04_Descent" type="Node3D" parent="Geometry" unique_id=880103678]
@@ -889,7 +888,6 @@ track_width = 8.0
 track_thickness = 2.0
 sample_spacing = 0.5
 marking_material = ExtResource("6_fuso8")
-right_marking_gap = null
 chevron_material = ExtResource("6_fuso8")
 
 [node name="CheckpointGateway02" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1567799504 instance=ExtResource("11_74jmd")]
@@ -1119,7 +1117,6 @@ track_thickness = 2.0
 sample_spacing = 0.5
 marking_start_clearance = 8.0
 marking_end_clearance = 8.0
-right_marking_gap = null
 chevron_material = ExtResource("12_8kcul")
 
 [node name="TransformationApproachTrack" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=677679352 instance=ExtResource("11_lie5j")]
@@ -1128,7 +1125,6 @@ curve = SubResource("Curve3D_vvssa")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
-right_marking_gap = null
 chevron_material = ExtResource("12_8kcul")
 
 [node name="TransformationExit" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=864198371]
@@ -1158,7 +1154,6 @@ curve = SubResource("Curve3D_0f7fg")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
-right_marking_gap = null
 chevron_material = ExtResource("12_8kcul")
 
 [node name="TrackMesh" parent="Geometry/Sector06_Ascent/FinalAscent/AscentMainTrack" index="0" unique_id=1283530439]
@@ -1967,6 +1962,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.1, 82)
 race_manager = NodePath("../RaceManager")
 environment_manager = NodePath("../EnvironmentManager")
 edge_grinding_enabled = false
+grapple_speed_limit = 34.0
 grapple_steering_strength = 0.8
 grapple_initial_redirect = 0.1
 

@@ -48,6 +48,9 @@ extends CharacterBody3D
 @export var slide_camera_tilt: float = 3.0
 @export var camera_transition_speed: float = 12.0
 
+@export var grapple_fov_bonus: float = 4.0
+@export var grapple_attach_fov_bonus: float = 4.0
+
 @export_group("Movement Audio")
 @export var slide_min_volume: float = -30.0
 @export var slide_max_volume: float = -18.0
@@ -91,6 +94,8 @@ extends CharacterBody3D
 @export var grapple_cable_radius: float = 0.025
 @export var grapple_obstruction_tolerance: float = 0.15
 @export var grapple_air_turn_speed: float = 3.0
+@export var grapple_attach_pull_multiplier: float = 2.0
+@export var grapple_attach_pull_duration: float = 0.15
 
 @export_range(0.0, 10.0, 0.1)
 var grapple_steering_strength: float = 2.5
@@ -149,11 +154,13 @@ var grapple_attached_body: Node3D = null
 var grapple_local_anchor: Vector3 = Vector3.ZERO
 var is_diving: bool = false
 var grapple_target_body: Node3D = null
+var grapple_attach_pull_remaining: float = 0.0
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var slide_audio: AudioStreamPlayer = $MovementAudio/SlideAudio
 @onready var wind_audio: AudioStreamPlayer = $MovementAudio/WindAudio
+@onready var grapple_attach_audio: AudioStreamPlayer = $MovementAudio/GrappleAttachAudio
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var stand_check: ShapeCast3D = $StandCheck
 @onready var edge_detector: Node3D = $EdgeDetector
@@ -516,6 +523,8 @@ func respawn(use_checkpoint: bool = false) -> void:
 	wind_audio.volume_db = wind_min_volume
 	wind_audio.pitch_scale = wind_min_pitch
 	
+	grapple_attach_audio.stop()
+	
 	set_crouched(false)
 	
 	# Reset edge detection.
@@ -726,6 +735,12 @@ func update_camera_effects(delta: float) -> void:
 		sliding_fov if is_sliding
 		else normal_fov
 	)
+	
+	if is_grappling:
+		target_fov += grapple_fov_bonus
+
+	if grapple_attach_pull_remaining > 0.0:
+		target_fov += grapple_attach_fov_bonus
 
 	var target_tilt: float = (
 		deg_to_rad(slide_camera_tilt) if is_sliding
@@ -1099,7 +1114,11 @@ func start_grapple() -> void:
 	is_sliding = false
 	is_grinding = false
 	
+	grapple_attach_pull_remaining = grapple_attach_pull_duration
+	
 	apply_initial_grapple_redirect()
+	grapple_attach_audio.stop()	
+	grapple_attach_audio.play()
 
 func stop_grapple() -> void:
 	is_grappling = false
@@ -1107,6 +1126,8 @@ func stop_grapple() -> void:
 
 	grapple_attached_body = null
 	grapple_local_anchor = Vector3.ZERO
+	
+	grapple_attach_pull_remaining = 0.0
 
 func handle_grapple_input() -> void:
 	if Input.is_action_just_pressed("grapple"):
@@ -1139,11 +1160,16 @@ func apply_grapple_acceleration(delta: float) -> void:
 	var grapple_direction := offset.normalized()
 	var previous_speed := velocity.length()
 
-	velocity += (
-		grapple_direction
-		* grapple_acceleration
-		* delta
-	)
+	var pull_acceleration: float = grapple_acceleration
+
+	if grapple_attach_pull_remaining > 0.0:
+		pull_acceleration *= grapple_attach_pull_multiplier
+		grapple_attach_pull_remaining = maxf(
+			0.0,
+			grapple_attach_pull_remaining - delta
+		)
+
+	velocity += grapple_direction * pull_acceleration * delta
 
 	var speed_limit := maxf( 
 		previous_speed,
