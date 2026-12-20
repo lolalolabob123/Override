@@ -33,10 +33,12 @@ func _ready() -> void:
 	update_visuals()
 	purpose_label.text = purpose
 
+func receive_pulse() -> bool:
+	var previous_state := is_active
 
-func receive_pulse() -> void:
 	set_active(not is_active)
 
+	return is_active != previous_state
 
 func set_active(active: bool) -> void:
 	if is_active == active:

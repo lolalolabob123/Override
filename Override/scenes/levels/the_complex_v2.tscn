@@ -1984,7 +1984,6 @@ race_manager = NodePath("../RaceManager")
 [node name="CrosshairHUD" parent="." unique_id=1778288817 instance=ExtResource("15_hdg7w")]
 
 [node name="Crosshair" parent="CrosshairHUD" index="0" unique_id=718711768 node_paths=PackedStringArray("player")]
-anchors_preset = 8
 player = NodePath("../../Player")
 
 [editable path="Geometry/Sector04_Descent/DescendingSwitchback/CheckpointGateway02"]

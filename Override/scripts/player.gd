@@ -116,6 +116,7 @@ var grapple_assist_angle: float = 5.0
 @export var pulse_impact_duration: float = 0.12
 @export var pulse_impact_radius: float = 0.12
 @export var pulse_color: Color = Color("#FFDA20")
+@export var pulse_hit_duration: float = 0.15
 
 @export_group("Air Diving")
 @export var air_dive_acceleration: float = 55.0
@@ -149,18 +150,22 @@ var pulse_beam_remaining: float = 0.0
 var pulse_impact_remaining: float = 0.0
 var pulse_visual_start: Vector3 = Vector3.ZERO
 var pulse_visual_end: Vector3 = Vector3.ZERO
+var pulse_hit_remaining: float = 0.0
 var has_pulse_target: bool = false
 var grapple_attached_body: Node3D = null
 var grapple_local_anchor: Vector3 = Vector3.ZERO
 var is_diving: bool = false
 var grapple_target_body: Node3D = null
 var grapple_attach_pull_remaining: float = 0.0
+var grapple_tension_mix: float = 0.0
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var slide_audio: AudioStreamPlayer = $MovementAudio/SlideAudio
 @onready var wind_audio: AudioStreamPlayer = $MovementAudio/WindAudio
 @onready var grapple_attach_audio: AudioStreamPlayer = $MovementAudio/GrappleAttachAudio
+@onready var grapple_tension_audio: AudioStreamPlayer = $MovementAudio/GrappleTensionAudio
+@onready var grapple_release_audio: AudioStreamPlayer = $MovementAudio/GrappleReleaseAudio
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var stand_check: ShapeCast3D = $StandCheck
 @onready var edge_detector: Node3D = $EdgeDetector
@@ -177,6 +182,10 @@ var grapple_attach_pull_remaining: float = 0.0
 @onready var pulse_ray: RayCast3D = $Head/Camera/PulseRay
 @onready var pulse_beam: MeshInstance3D = $PulseBeam
 @onready var pulse_impact: MeshInstance3D = $PulseImpact
+
+@export var grapple_tension_volume_db: float = -6.0
+@export var grapple_tension_fade_in: float = 0.06
+@export var grapple_tension_fade_out: float = 0.10
 
 func _ready() -> void:
 	spawn_transform = global_transform
@@ -525,6 +534,10 @@ func respawn(use_checkpoint: bool = false) -> void:
 	
 	grapple_attach_audio.stop()
 	
+	grapple_tension_audio.stop()
+	grapple_tension_audio.volume_db = -60.0
+	grapple_tension_mix = 0.0
+	
 	set_crouched(false)
 	
 	# Reset edge detection.
@@ -533,7 +546,8 @@ func respawn(use_checkpoint: bool = false) -> void:
 	is_grinding = false
 	
 	# Reset grappling
-	stop_grapple()
+	stop_grapple(false)
+	grapple_release_audio.stop()
 	
 	can_grapple = false
 	grapple_target = Vector3.ZERO
@@ -543,6 +557,7 @@ func respawn(use_checkpoint: bool = false) -> void:
 	grapple_cable.hide()
 	
 	pulse_cooldown_remaining = 0.0
+	pulse_hit_remaining = 0.0
 	pulse_beam_remaining = 0.0
 	pulse_impact_remaining = 0.0
 	pulse_beam.hide()
@@ -773,6 +788,7 @@ func _process(delta: float) -> void:
 	update_camera_effects(delta)
 	update_slide_audio(delta)
 	update_wind_audio(delta)
+	update_grapple_tension_audio(delta)
 	update_grapple_anchor()
 	update_grapple_cable()
 	update_pulse_visuals(delta)
@@ -878,6 +894,35 @@ func update_wind_audio(delta: float) -> void:
 
 	if speed <= wind_start_speed and wind_audio.volume_db <= wind_min_volume + 2.0:
 		wind_audio.stop()
+
+func update_grapple_tension_audio(delta: float) -> void:
+	var target_mix: float = 1.0 if is_grappling else 0.0
+
+	var fade_duration: float = (
+		grapple_tension_fade_in if is_grappling
+		else grapple_tension_fade_out
+	)
+
+	if is_grappling and not grapple_tension_audio.playing:
+		grapple_tension_audio.volume_db = -60.0
+		grapple_tension_audio.play()
+
+	grapple_tension_mix = move_toward(
+		grapple_tension_mix,
+		target_mix,
+		delta / maxf(fade_duration, 0.001)
+	)
+
+	var target_gain: float = db_to_linear(
+		grapple_tension_volume_db
+	)
+
+	grapple_tension_audio.volume_db = linear_to_db(
+		maxf(grapple_tension_mix * target_gain, 0.001)
+	)
+
+	if not is_grappling and grapple_tension_mix <= 0.0:
+		grapple_tension_audio.stop()
 
 func set_crouched(crouched: bool) -> void:
 	is_crouched = crouched
@@ -1120,7 +1165,11 @@ func start_grapple() -> void:
 	grapple_attach_audio.stop()	
 	grapple_attach_audio.play()
 
-func stop_grapple() -> void:
+func stop_grapple(play_release_sound: bool = true) -> void:
+	if is_grappling and play_release_sound:
+		grapple_release_audio.stop()
+		grapple_release_audio.play()
+	
 	is_grappling = false
 	grapple_anchor = Vector3.ZERO
 
@@ -1255,7 +1304,10 @@ func fire_pulse() -> void:
 		
 		if is_instance_valid(collider):
 			if collider.has_method("receive_pulse"):
-				collider.receive_pulse()
+				var result: Variant = collider.call("receive_pulse")
+
+				if result is bool and result:
+					pulse_hit_remaining = pulse_hit_duration
 
 		end = pulse_ray.get_collision_point()
 
@@ -1276,6 +1328,11 @@ func fire_pulse() -> void:
 func handle_pulse_input(delta: float) -> void:
 	pulse_cooldown_remaining = maxf(
 		pulse_cooldown_remaining - delta,
+		0.0
+	)
+	
+	pulse_hit_remaining = maxf(
+		pulse_hit_remaining - delta,
 		0.0
 	)
 
