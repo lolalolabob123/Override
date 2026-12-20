@@ -11,31 +11,32 @@ extends CharacterBody3D
 @export var ground_deceleration: float = 32.0
 @export var gravity: float = 9.8
 
-@export var ground_turn_speed: float = 5.0
+@export var ground_turn_speed: float = 6.5
 @export var sharp_turn_braking: float = 30.0
-@export var backward_braking: float = 35.0
+@export var backward_braking: float = 48.0
 @export var slide_braking: float = 25.0
-@export var air_braking: float = 6.0
+@export var air_braking: float = 9.0
 
 @export var precision_speed: float = 6.0
-@export var precision_acceleration: float = 45.0
+@export var precision_acceleration: float = 36.0
 
 @export_group("Jumping")
 @export var jump_velocity: float = 6.0
+@export var fall_gravity_multiplier: float = 1.25
 @export var air_acceleration: float = 3.0
-@export var air_turn_speed: float = 1.2
+@export var air_turn_speed: float = 1.5
 
 @export_group("Sliding")
 @export var slide_min_speed: float = 8.0
 @export var slide_stop_speed: float = 3.0
-@export var slide_turn_speed: float = 1.0
-@export var slide_friction: float = 2.0
+@export var slide_turn_speed: float = 1.3
+@export var slide_friction: float = 1.5
 
 @export var slide_boost_multiplier: float = 1.3
 @export var slide_boost_duration: float = 0.3
 @export var slide_preserve_duration: float = 0.3
 @export var slide_speed_limit: float = 24.0
-@export var slide_boost_cooldown: float = 0.0
+@export var slide_boost_cooldown: float = 1.0
 
 @export_group("Camera Effects")
 @export var standing_camera_height: float = 1.6
@@ -77,6 +78,7 @@ extends CharacterBody3D
 @export var sliding_slope_speed_limit: float = 28.0
 
 @export_group("Edge Grinding")
+@export var edge_grinding_enabled: bool = true
 @export var edge_min_speed: float = 12.0
 @export var edge_acceleration: float = 14.0
 @export var edge_speed_limit: float = 30.0
@@ -88,6 +90,7 @@ extends CharacterBody3D
 @export var grapple_release_distance: float = 1.5
 @export var grapple_cable_radius: float = 0.025
 @export var grapple_obstruction_tolerance: float = 0.15
+@export var grapple_air_turn_speed: float = 3.0
 
 @export_range(0.0, 10.0, 0.1)
 var grapple_steering_strength: float = 2.5
@@ -110,7 +113,7 @@ var grapple_assist_angle: float = 5.0
 @export var pulse_color: Color = Color("#FFDA20")
 
 @export_group("Air Diving")
-@export var air_dive_acceleration: float = 45.0
+@export var air_dive_acceleration: float = 55.0
 @export var air_dive_max_speed: float = 25.0
 
 @export_subgroup("Landing Conversion")
@@ -296,8 +299,17 @@ func _physics_process(delta: float) -> void:
 	handle_pulse_input(delta)
 
 func apply_gravity(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y -= gravity * delta
+	if is_on_floor():
+		if not is_grappling:
+			velocity.y = 0.0
+		return
+
+	var gravity_multiplier: float = 1.0
+
+	if velocity.y < 0.0 and not is_grappling and not is_diving:
+		gravity_multiplier = fall_gravity_multiplier
+
+	velocity.y -= gravity * gravity_multiplier * delta
 
 func handle_jump() -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -560,7 +572,12 @@ func handle_air_movement(
 	)
 
 	var turn_angle: float = current_2d.angle_to(target_2d)
-	var max_turn: float = air_turn_speed * delta
+	var turn_speed: float = air_turn_speed
+
+	if is_grappling:
+		turn_speed = grapple_air_turn_speed
+
+	var max_turn: float = turn_speed * delta
 
 	var new_2d := current_2d.rotated(
 		clampf(turn_angle, -max_turn, max_turn)
@@ -685,7 +702,7 @@ func start_slide(horizontal_speed: float) -> void:
 	slide_time = 0.0
 	slide_entry_speed = horizontal_speed
 	slide_target_speed = horizontal_speed
-	
+
 	if slide_cooldown_remaining <= 0.0:
 		slide_target_speed = maxf(
 			horizontal_speed,
@@ -694,8 +711,10 @@ func start_slide(horizontal_speed: float) -> void:
 				slide_speed_limit
 			)
 		)
-		
+
 		slide_cooldown_remaining = slide_boost_cooldown
+	else:
+		slide_time = slide_boost_duration + slide_preserve_duration
 
 func update_camera_effects(delta: float) -> void:
 	var target_height: float = (
@@ -935,10 +954,20 @@ func apply_slope_acceleration(
 func update_edge_detection() -> void:
 	detected_edge = "NONE"
 	is_grinding = false
-	edge_debug = "Not grounded"
-
-	if not is_on_floor() or not is_sliding:
+	
+	if not edge_grinding_enabled:
+		edge_debug = "Grinding disabled"
 		return
+
+	if not is_on_floor():
+		edge_debug = "Airborne"
+		return
+
+	if not is_sliding:
+		edge_debug = "Edge detection inactive"
+		return
+
+	edge_debug = "Below grinding speed"
 
 	var horizontal_velocity := Vector3(
 		velocity.x,
@@ -1005,6 +1034,9 @@ func apply_edge_acceleration(
 	horizontal_velocity: Vector3,
 	delta: float
 ) -> Vector3:
+	
+	if not edge_grinding_enabled:
+		return horizontal_velocity
 
 	if not is_grinding or not is_sliding or not is_on_floor():
 		return horizontal_velocity
@@ -1364,12 +1396,10 @@ func apply_air_dive(delta: float) -> void:
 	if not is_diving:
 		return
 
-	if velocity.y > -air_dive_max_speed:
-		velocity.y = move_toward(
-			velocity.y,
-			-air_dive_max_speed,
-			air_dive_acceleration * delta
-		)
+	velocity.y = maxf(
+		velocity.y - air_dive_acceleration * delta,
+		-air_dive_max_speed
+	)
 
 func redirect_grapple_momentum(
 	direction: Vector3,
@@ -1610,9 +1640,13 @@ func apply_dive_landing_boost(
 	apply_horizontal_speed_limit()
 
 	print(
-		"DIVE LANDING | Boost: +%.2f km/h | Slope: %.1f | Alignment: %.2f"
+		"DIVE LANDING | Before: %.2f | After: %.2f | Potential boost: +%.2f | Applied boost: +%.2f | Impact: %.2f m/s | Slope: %.1f | Alignment: %.2f"
 		% [
+			speed_before_boost * 3.6,
+			exit_speed * 3.6,
+			boost * 3.6,
 			(exit_speed - speed_before_boost) * 3.6,
+			downward_speed,
 			slope_angle,
 			alignment
 		]

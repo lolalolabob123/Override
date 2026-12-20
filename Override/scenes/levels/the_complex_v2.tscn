@@ -1966,7 +1966,9 @@ environment = SubResource("Environment_veusf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.1, 82)
 race_manager = NodePath("../RaceManager")
 environment_manager = NodePath("../EnvironmentManager")
-grapple_steering_strength = 4.0
+edge_grinding_enabled = false
+grapple_steering_strength = 0.8
+grapple_initial_redirect = 0.1
 
 [node name="RaceManager" parent="." unique_id=2099500948 instance=ExtResource("10_ad4uu")]
 track_id = "the_complex_v2"
