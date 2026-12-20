@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dtnrams1bple0"]
+
+[ext_resource type="Script" uid="uid://p4fyqi2yf7x7" path="res://scenes/components/industrial_equipment_indicator.gd" id="1_0bl2d"]
+[ext_resource type="Material" uid="uid://den42bw6c7rkl" path="res://assets/materials/mat_exterior_trim.tres" id="1_gmd6e"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0gddg"]
+material = ExtResource("1_gmd6e")
+size = Vector3(0.8, 0.4, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82m6p"]
+resource_local_to_scene = true
+albedo_color = Color(0.6666667, 0.5764706, 0.47058824, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.8862745, 0.7176471, 0.5137255, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vpnm2"]
+material = SubResource("StandardMaterial3D_82m6p")
+size = Vector3(0.55, 0.18, 0.04)
+
+[node name="IndustrialEquipmentIndicator" type="Node3D" unique_id=226393829]
+script = ExtResource("1_0bl2d")
+
+[node name="Housing" type="MeshInstance3D" parent="." unique_id=1466216141]
+mesh = SubResource("BoxMesh_0gddg")
+
+[node name="IndicatorLens" type="MeshInstance3D" parent="." unique_id=421256514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_vpnm2")

@@ -87,6 +87,11 @@ var marking_end_clearance: float = 0.0:
 		marking_end_clearance = value
 		request_rebuild()
 
+@export var right_marking_gap: Vector2 = Vector2.ZERO:
+	set(value):
+		right_marking_gap = value
+		request_rebuild()
+
 @export_group("Chevrons")
 
 @export var show_chevrons: bool = true:
@@ -546,19 +551,26 @@ func generate_edge_markings(
 		)
 
 		# Right marking.
-		var right_outer_a := right_a - across_a * inset_a + offset
-		var right_outer_b := right_b - across_b * inset_b + offset
-
-		var right_inner_a := right_outer_a - across_a * width_a
-		var right_inner_b := right_outer_b - across_b * width_b
-
-		add_quad(
-			surface,
-			right_inner_a,
-			right_inner_b,
-			right_outer_b,
-			right_outer_a
+		var inside_right_gap := (
+			right_marking_gap.y > right_marking_gap.x
+			and distance_b > right_marking_gap.x
+			and distance_a < right_marking_gap.y
 		)
+
+		if not inside_right_gap:
+			var right_outer_a := right_a - across_a * inset_a + offset
+			var right_outer_b := right_b - across_b * inset_b + offset
+
+			var right_inner_a := right_outer_a - across_a * width_a
+			var right_inner_b := right_outer_b - across_b * width_b
+
+			add_quad(
+				surface,
+				right_inner_a,
+				right_inner_b,
+				right_outer_b,
+				right_outer_a
+			)
 		
 		generated_strips = true
 	
