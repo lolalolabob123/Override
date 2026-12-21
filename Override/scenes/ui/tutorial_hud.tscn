@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bth2b3dov8yv7"]
+
+[ext_resource type="Script" uid="uid://bidiyy6qhvpjq" path="res://scripts/tutorial_hud.gd" id="1_7js1h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nsabh"]
+bg_color = Color(0.07058824, 0.105882354, 0.14117648, 0.9098039)
+border_width_left = 3
+border_color = Color(0.34509805, 0.76862746, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TutorialHUD" type="CanvasLayer" unique_id=444345240]
+script = ExtResource("1_7js1h")
+
+[node name="Root" type="Control" parent="." unique_id=281919968]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PromptPosition" type="CenterContainer" parent="Root" unique_id=1728372290]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+
+[node name="PromptPanel" type="PanelContainer" parent="Root/PromptPosition" unique_id=505592240]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nsabh")
+
+[node name="Padding" type="MarginContainer" parent="Root/PromptPosition/PromptPanel" unique_id=8436950]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="PromptLabel" type="Label" parent="Root/PromptPosition/PromptPanel/Padding" unique_id=927829100]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "W A S D — Move  •  Mouse — Look"
+vertical_alignment = 1

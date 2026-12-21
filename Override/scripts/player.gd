@@ -166,6 +166,9 @@ var grapple_tension_mix: float = 0.0
 @onready var grapple_attach_audio: AudioStreamPlayer = $MovementAudio/GrappleAttachAudio
 @onready var grapple_tension_audio: AudioStreamPlayer = $MovementAudio/GrappleTensionAudio
 @onready var grapple_release_audio: AudioStreamPlayer = $MovementAudio/GrappleReleaseAudio
+@onready var pulse_fire_audio: AudioStreamPlayer = $MovementAudio/PulseFireAudio
+@onready var pulse_impact_audio: AudioStreamPlayer3D = $MovementAudio/PulseImpactAudio
+@onready var pulse_switch_audio: AudioStreamPlayer = $MovementAudio/PulseSwitchAudio
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var stand_check: ShapeCast3D = $StandCheck
 @onready var edge_detector: Node3D = $EdgeDetector
@@ -245,6 +248,8 @@ func _ready() -> void:
 	)
 	
 	setup_pulse_visuals()
+	
+	pulse_impact_audio.top_level = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -537,6 +542,10 @@ func respawn(use_checkpoint: bool = false) -> void:
 	grapple_tension_audio.stop()
 	grapple_tension_audio.volume_db = -60.0
 	grapple_tension_mix = 0.0
+	
+	pulse_fire_audio.stop()
+	pulse_impact_audio.stop()
+	pulse_switch_audio.stop()
 	
 	set_crouched(false)
 	
@@ -1288,6 +1297,9 @@ func is_grapple_obstructed() -> bool:
 
 func fire_pulse() -> void:
 	pulse_cooldown_remaining = pulse_cooldown
+	
+	pulse_fire_audio.pitch_scale = randf_range(0.96, 1.04)
+	pulse_fire_audio.play()
 
 	pulse_ray.force_raycast_update()
 
@@ -1308,14 +1320,20 @@ func fire_pulse() -> void:
 
 				if result is bool and result:
 					pulse_hit_remaining = pulse_hit_duration
+					pulse_switch_audio.play()
 
 		end = pulse_ray.get_collision_point()
+		
+		pulse_impact_audio.global_position = end
+		pulse_impact_audio.pitch_scale = randf_range(0.92, 1.08)
+		pulse_impact_audio.play()
 
 		pulse_impact.global_position = (
 			end + pulse_ray.get_collision_normal() * 0.05
 		)
 
 		pulse_impact_remaining = pulse_impact_duration
+		pulse_impact.scale = Vector3.ONE * 0.65
 		pulse_impact.show()
 
 		print("PULSE HIT: ", collider)
@@ -1434,6 +1452,27 @@ func update_pulse_visuals(delta: float) -> void:
 			pulse_impact_remaining - delta,
 			0.0
 		)
+		
+		var impact_progress := 1.0 - clampf(
+			pulse_impact_remaining / maxf(pulse_impact_duration, 0.001),
+			0.0,
+			1.0
+		)
+		
+		var impact_scale: float
+		
+		if impact_progress < 0.25:
+			impact_scale = lerpf(
+				0.65,
+				1.25,
+				impact_progress / 0.25
+			)
+		else:
+			impact_scale = lerpf(
+				1.25,
+				0.05,
+				(impact_progress - 0.25) / 0.75
+			)
 
 		if pulse_impact_remaining <= 0.0:
 			pulse_impact.hide()
