@@ -1994,6 +1994,9 @@ pulse_color = Color(1, 0.76862746, 0.41960785, 1)
 
 [node name="RaceManager" parent="." unique_id=2099500948 instance=ExtResource("10_ad4uu")]
 track_id = "the_complex_v2"
+bronze_medal_time = 150.0
+silver_medal_time = 120.0
+gold_medal_time = 108.0
 
 [node name="EnvironmentManager" parent="." unique_id=186629644 node_paths=PackedStringArray("race_manager") instance=ExtResource("11_l0don")]
 race_manager = NodePath("../RaceManager")

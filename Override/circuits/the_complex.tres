@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CircuitData" format=3 uid="uid://ykfavag1dds4"]
+
+[ext_resource type="Script" uid="uid://dkyqlfur2mxhp" path="res://scripts/circuit_data.gd" id="1_8frr6"]
+[ext_resource type="PackedScene" uid="uid://dd7d2us0qt6mx" path="res://scenes/levels/the_complex_v2.tscn" id="1_8m8em"]
+
+[resource]
+script = ExtResource("1_8frr6")
+track_id = "the_complex_v2"
+display_name = "THE COMPLEX"
+race_scene = ExtResource("1_8m8em")
+metadata/_custom_type_script = "uid://dkyqlfur2mxhp"

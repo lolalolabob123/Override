@@ -6,6 +6,13 @@ enum RaceState {
 	FINISHED
 }
 
+enum Medal {
+	NONE,
+	BRONZE,
+	SILVER,
+	GOLD
+}
+
 signal race_started
 signal race_finished(final_time: float)
 signal race_reset
@@ -20,6 +27,12 @@ signal section_completed(
 @export var track_id: String = "movement_test"
 @export var total_checkpoints: int = 3
 @export_range(1, 10) var total_laps: int = 3
+
+@export_group("Medal Targets")
+@export_range(1, 10) var medal_laps: int = 3
+@export var bronze_medal_time: float = 0.0
+@export var silver_medal_time: float = 0.0
+@export var gold_medal_time: float = 0.0
 
 var race_state: RaceState = RaceState.WAITING
 var elapsed_time: float = 0.0
@@ -80,6 +93,7 @@ func finish_race() -> void:
 	race_state = RaceState.FINISHED
 
 	update_personal_best()
+	print("MEDAL | ", Medal.keys()[get_medal_for_time(elapsed_time)])
 
 	race_finished.emit(elapsed_time)
 
@@ -324,3 +338,45 @@ func register_checkpoint_respawn() -> void:
 		"CHECKPOINT RESPAWNS | ",
 		checkpoint_respawn_count
 	)
+
+func get_medal_for_time(time: float) -> Medal:
+	if time <= 0.0 or total_laps != medal_laps:
+		return Medal.NONE
+
+	if gold_medal_time > 0.0 and time <= gold_medal_time:
+		return Medal.GOLD
+
+	if silver_medal_time > 0.0 and time <= silver_medal_time:
+		return Medal.SILVER
+
+	if bronze_medal_time > 0.0 and time <= bronze_medal_time:
+		return Medal.BRONZE
+
+	return Medal.NONE
+
+func get_medal_name(time: float) -> String:
+	return str(Medal.keys()[get_medal_for_time(time)])
+
+func get_next_medal_target(time: float) -> Dictionary:
+	if time <= 0.0 or total_laps != medal_laps:
+		return {}
+
+	if bronze_medal_time > 0.0 and time > bronze_medal_time:
+		return {
+			"name": "BRONZE",
+			"time": bronze_medal_time
+		}
+
+	if silver_medal_time > 0.0 and time > silver_medal_time:
+		return {
+			"name": "SILVER",
+			"time": silver_medal_time
+		}
+
+	if gold_medal_time > 0.0 and time > gold_medal_time:
+		return {
+			"name": "GOLD",
+			"time": gold_medal_time
+		}
+
+	return {}

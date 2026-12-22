@@ -27,6 +27,18 @@ extends CanvasLayer
 	$Panel/Margin/Content/TimeDifference
 )
 
+@onready var medal_label: Label = (
+	$Panel/Margin/Content/MedalLabel
+)
+
+@onready var next_medal_label: Label = (
+	$Panel/Margin/Content/NextMedalTarget
+)
+
+@onready var checkpoint_restarts_label: Label = (
+	$Panel/Margin/Content/CheckpointRestarts
+)
+
 var hidden_gameplay_huds: Array[CanvasLayer] = []
 
 func _ready() -> void:
@@ -42,6 +54,14 @@ func _ready() -> void:
 
 func _on_race_finished(final_time: float) -> void:
 	final_time_label.text = race_manager.format_time(final_time)
+	
+	checkpoint_restarts_label.text = (
+	"CHECKPOINT RESTARTS: %d"
+	% race_manager.checkpoint_respawn_count
+	)
+	
+	update_medal_display(final_time)
+	update_next_medal_display(final_time)
 
 	populate_lap_times()
 	update_personal_best_display()
@@ -73,8 +93,8 @@ func create_lap_row(
 	time_label.text = race_manager.format_time(lap_time)
 	time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
-	lap_label.add_theme_font_size_override("font_size", 16)
-	time_label.add_theme_font_size_override("font_size", 16)
+	lap_label.add_theme_font_size_override("font_size", 18)
+	time_label.add_theme_font_size_override("font_size", 18)
 
 	if is_fastest:
 		lap_label.modulate = Color("#39E887")
@@ -169,3 +189,58 @@ func restore_gameplay_huds() -> void:
 			hud.show()
 
 	hidden_gameplay_huds.clear()
+
+func update_medal_display(final_time: float) -> void:
+	var medal_name: String = race_manager.get_medal_name(final_time)
+
+	match medal_name:
+		"BRONZE":
+			medal_label.text = "BRONZE MEDAL"
+			medal_label.modulate = Color("#CD9B69")
+
+		"SILVER":
+			medal_label.text = "SILVER MEDAL"
+			medal_label.modulate = Color("#C3CDD7")
+
+		"GOLD":
+			medal_label.text = "GOLD MEDAL"
+			medal_label.modulate = Color("#FFD34E")
+
+		_:
+			medal_label.text = "NO MEDAL EARNED"
+			medal_label.modulate = Color("#A9B9C8")
+
+func update_next_medal_display(final_time: float) -> void:
+	var best_time: float = final_time
+
+	if race_manager.personal_best > 0.0:
+		best_time = minf(
+			final_time,
+			race_manager.personal_best
+		)
+
+	var target: Dictionary = (
+		race_manager.get_next_medal_target(best_time)
+	)
+
+	if target.is_empty():
+		if race_manager.get_medal_name(best_time) != "NONE":
+			next_medal_label.text = "HIGHEST MEDAL REACHED"
+			next_medal_label.show()
+		else:
+			next_medal_label.hide()
+
+		return
+
+	var target_time: float = float(target["time"])
+
+	next_medal_label.text = (
+		"NEXT: %s — %s\nImprove your best by %.3fs"
+		% [
+			str(target["name"]),
+			race_manager.format_time(target_time),
+			best_time - target_time
+		]
+	)
+
+	next_medal_label.show()

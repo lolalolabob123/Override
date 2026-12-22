@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://ctuacwov0440f"]
+
+[ext_resource type="Theme" uid="uid://bc33vjke4ca70" path="res://scenes/ui/override_ui_theme.tres" id="1_x15a5"]
+[ext_resource type="Script" uid="uid://b8gqshlktdgje" path="res://scripts/level_select.gd" id="2_ccmqc"]
+[ext_resource type="PackedScene" uid="uid://ds1i505jribh" path="res://scenes/ui/circuit_card.tscn" id="2_l0h45"]
+[ext_resource type="Resource" uid="uid://ykfavag1dds4" path="res://circuits/the_complex.tres" id="3_swyxg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l8mc"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1882353, 0.2509804, 0.3019608, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0h45"]
+bg_color = Color(0.050980393, 0.09019608, 0.1254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="LevelSelect" type="Control" unique_id=731681486]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_x15a5")
+script = ExtResource("2_ccmqc")
+circuit = ExtResource("3_swyxg")
+
+[node name="Background" type="ColorRect" parent="." unique_id=938265531]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.050980393, 0.09019608, 0.1254902, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="." unique_id=906540454]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 64
+
+[node name="Content" type="VBoxContainer" parent="PageMargin" unique_id=1617298645]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Header" type="HBoxContainer" parent="PageMargin/Content" unique_id=324327958]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="BackButton" type="Button" parent="PageMargin/Content/Header" unique_id=405770683]
+custom_minimum_size = Vector2(140, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "BACK"
+
+[node name="PageTitle" type="Label" parent="PageMargin/Content/Header" unique_id=1449408890]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "SELECT CIRCUIT"
+
+[node name="Body" type="HBoxContainer" parent="PageMargin/Content" unique_id=618811255]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="CircuitList" type="VBoxContainer" parent="PageMargin/Content/Body" unique_id=2054203738]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TheComplexCard" parent="PageMargin/Content/Body/CircuitList" unique_id=1387775962 instance=ExtResource("2_l0h45")]
+layout_mode = 2
+
+[node name="CircuitDetails" type="PanelContainer" parent="PageMargin/Content/Body" unique_id=934909275]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_7l8mc")
+
+[node name="Margin" type="MarginContainer" parent="PageMargin/Content/Body/CircuitDetails" unique_id=1929800366]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Content/Body/CircuitDetails/Margin" unique_id=294425479]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PreviewFrame" type="PanelContainer" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=1671373611]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l0h45")
+
+[node name="CircuitPreview" type="TextureRect" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/PreviewFrame" unique_id=1567060168]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CircuitTitle" type="Label" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=624343898]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "THE COMPLEX"
+
+[node name="RaceInfo" type="Label" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=343021324]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 18
+text = "3 LAPS · 3 CHECKPOINTS PER LAP"
+
+[node name="Separator" type="HSeparator" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=1184976661]
+layout_mode = 2
+
+[node name="Stats" type="HBoxContainer" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=27222410]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="PersonalBest" type="VBoxContainer" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/Stats" unique_id=917906293]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/Stats/PersonalBest" unique_id=428977064]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 16
+text = "PERSONAL BEST"
+
+[node name="Value" type="Label" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/Stats/PersonalBest" unique_id=447092749]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "	--:--.---"
+
+[node name="BestMedal" type="VBoxContainer" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/Stats" unique_id=100097753]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/Stats/BestMedal" unique_id=95108506]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 16
+text = "BEST MEDAL"
+
+[node name="Value" type="Label" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/Stats/BestMedal" unique_id=837361447]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.50980395, 0.5647059, 0.62352943, 1)
+theme_override_font_sizes/font_size = 32
+text = "NONE"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=1642846673]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartRaceButton" type="Button" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=1185532059]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "START RACE"

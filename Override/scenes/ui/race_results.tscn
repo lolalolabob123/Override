@@ -57,18 +57,44 @@ alignment = 1
 
 [node name="Title" type="Label" parent="Panel/Margin/Content" unique_id=1928468449]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 28
 text = "RACE COMPLETE"
 
 [node name="FinalTimeTitle" type="Label" parent="Panel/Margin/Content" unique_id=1591046434]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 14
 text = "FINAL TIME"
 
 [node name="FinalTime" type="Label" parent="Panel/Margin/Content" unique_id=1045725165]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 52
 text = "	00:00.000"
+
+[node name="MedalLabel" type="Label" parent="Panel/Margin/Content" unique_id=265955339]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "GOLD MEDAL"
+horizontal_alignment = 1
+
+[node name="NextMedalTarget" type="Label" parent="Panel/Margin/Content" unique_id=1544421827]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="PersonalBest" type="Label" parent="Panel/Margin/Content" unique_id=2044963477]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 16
+text = "	PERSONAL BEST: --"
+
+[node name="TimeDifference" type="Label" parent="Panel/Margin/Content" unique_id=1617655251]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "	NEW PERSONAL BEST"
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Seperator" type="HSeparator" parent="Panel/Margin/Content" unique_id=128915025]
 layout_mode = 2
@@ -77,29 +103,24 @@ theme_override_styles/separator = SubResource("StyleBoxLine_anqqs")
 [node name="LapTimes" type="VBoxContainer" parent="Panel/Margin/Content" unique_id=70755589]
 layout_mode = 2
 
+[node name="FastestLap" type="Label" parent="Panel/Margin/Content" unique_id=1501924464]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.9098039, 0.5294118, 1)
+theme_override_font_sizes/font_size = 16
+text = "	FASTEST LAP: --"
+
+[node name="CheckpointRestarts" type="Label" parent="Panel/Margin/Content" unique_id=132827058]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 14
+text = "CHECKPOINT RESTARTS: 0"
+
 [node name="Seperator2" type="HSeparator" parent="Panel/Margin/Content" unique_id=1942966447]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_anqqs")
 
-[node name="FastestLap" type="Label" parent="Panel/Margin/Content" unique_id=1501924464]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.22352941, 0.9098039, 0.5294118, 1)
-theme_override_font_sizes/font_size = 14
-text = "	FASTEST LAP: --"
-
-[node name="PersonalBest" type="Label" parent="Panel/Margin/Content" unique_id=2044963477]
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "	PERSONAL BEST: --"
-
-[node name="TimeDifference" type="Label" parent="Panel/Margin/Content" unique_id=1617655251]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "	NEW PERSONAL BEST"
-horizontal_alignment = 1
-autowrap_mode = 3
-
 [node name="RestartHint" type="Label" parent="Panel/Margin/Content" unique_id=315137730]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 16
 text = "	[R] Restart race"

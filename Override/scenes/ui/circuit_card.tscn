@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ds1i505jribh"]
+
+[ext_resource type="Theme" uid="uid://bc33vjke4ca70" path="res://scenes/ui/override_ui_theme.tres" id="1_fc46v"]
+
+[node name="CircuitCard" type="Button" unique_id=1387775962]
+custom_minimum_size = Vector2(420, 124)
+offset_right = 8.0
+offset_bottom = 8.0
+theme = ExtResource("1_fc46v")
+toggle_mode = true
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1093775627]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=249362136]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="CircuitIndex" type="Label" parent="Margin/Content" unique_id=1911495832]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 14
+text = "CIRCUIT 01"
+
+[node name="CircuitName" type="Label" parent="Margin/Content" unique_id=418029972]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "THE COMPLEX"
+
+[node name="MedalStatus" type="Label" parent="Margin/Content" unique_id=883606037]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.50980395, 0.5647059, 0.62352943, 1)
+theme_override_font_sizes/font_size = 16
+text = "NOT COMPLETED"
