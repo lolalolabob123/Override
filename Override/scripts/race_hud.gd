@@ -5,13 +5,18 @@ extends CanvasLayer
 @onready var timer_label: Label = $Panel/Margin/Stats/Timer
 @onready var checkpoint_label: Label = $Panel/Margin/Stats/CheckpointProgress
 @onready var lap_label: Label = $Panel/Margin/Stats/LapProgress
-@onready var section_label: Label = $Panel/Margin/Stats/SectionTime
+@onready var section_panel: PanelContainer = $SectionPanel
+
+@onready var section_label: Label = (
+	$SectionPanel/Margin/Stats/SectionTime
+)
+
 @onready var section_best_label: Label = (
-	$Panel/Margin/Stats/SectionBest
+	$SectionPanel/Margin/Stats/SectionBest
 )
 
 @onready var section_delta_label: Label = (
-	$Panel/Margin/Stats/SectionDelta
+	$SectionPanel/Margin/Stats/SectionDelta
 )
 
 func _process(_delta: float) -> void:
@@ -52,10 +57,10 @@ func _process(_delta: float) -> void:
 
 func update_section_comparison() -> void:
 	if race_manager.last_section_time < 0.0:
-		section_best_label.hide()
-		section_delta_label.hide()
+		section_panel.hide()
 		return
-
+	
+	section_panel.show()
 	section_best_label.show()
 	section_delta_label.show()
 

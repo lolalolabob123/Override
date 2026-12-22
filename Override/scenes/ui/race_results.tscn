@@ -2,32 +2,58 @@
 
 [ext_resource type="Script" uid="uid://erboucgiicf4" path="res://scripts/race_results.gd" id="1_anqqs"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_anqqs"]
+bg_color = Color(0.0627451, 0.10980392, 0.15294118, 0.98039216)
+border_width_top = 3
+border_color = Color(0.34509805, 0.76862746, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_anqqs"]
+color = Color(0.1882353, 0.2509804, 0.3019608, 1)
+
 [node name="RaceResults" type="CanvasLayer" unique_id=1160389673]
 script = ExtResource("1_anqqs")
 
+[node name="Backdrop" type="ColorRect" parent="." unique_id=869876710]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
 [node name="Panel" type="PanelContainer" parent="." unique_id=1535129161]
 anchors_preset = -1
-anchor_left = 1.0
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -20.0
-offset_right = -180.0
-offset_bottom = 180.0
+offset_left = -260.0
+offset_top = -280.0
+offset_right = 260.0
+offset_bottom = 280.0
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_anqqs")
 
 [node name="Margin" type="MarginContainer" parent="Panel" unique_id=1220234747]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
 [node name="Content" type="VBoxContainer" parent="Panel/Margin" unique_id=646673107]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
+alignment = 1
 
 [node name="Title" type="Label" parent="Panel/Margin/Content" unique_id=1928468449]
 layout_mode = 2
@@ -46,12 +72,14 @@ text = "	00:00.000"
 
 [node name="Seperator" type="HSeparator" parent="Panel/Margin/Content" unique_id=128915025]
 layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_anqqs")
 
 [node name="LapTimes" type="VBoxContainer" parent="Panel/Margin/Content" unique_id=70755589]
 layout_mode = 2
 
 [node name="Seperator2" type="HSeparator" parent="Panel/Margin/Content" unique_id=1942966447]
 layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_anqqs")
 
 [node name="FastestLap" type="Label" parent="Panel/Margin/Content" unique_id=1501924464]
 layout_mode = 2

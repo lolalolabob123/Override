@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cbujjwyovh58x"]
+
+[ext_resource type="Script" uid="uid://cew2f3fpakf15" path="res://scenes/ui/speed_hud.gd" id="1_5rbow"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y7ya3"]
+bg_color = Color(0.0627451, 0.10980392, 0.15294118, 0.9490196)
+border_width_left = 2
+border_color = Color(0.34509805, 0.76862746, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rbow"]
+bg_color = Color(0.1882353, 0.2509804, 0.3019608, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rm3vf"]
+bg_color = Color(0.34509805, 0.76862746, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="SpeedHUD" type="CanvasLayer" unique_id=1579061324]
+script = ExtResource("1_5rbow")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1547164417]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -198.0
+offset_right = 264.0
+offset_bottom = -72.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y7ya3")
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=564177472]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Stats" type="VBoxContainer" parent="Panel/Margin" unique_id=202965751]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SpeedTitle" type="Label" parent="Panel/Margin/Stats" unique_id=102668388]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 14
+text = "SPEED"
+
+[node name="SpeedRow" type="HBoxContainer" parent="Panel/Margin/Stats" unique_id=347408739]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedValue" type="Label" parent="Panel/Margin/Stats/SpeedRow" unique_id=835404029]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "0"
+
+[node name="SpeedUnit" type="Label" parent="Panel/Margin/Stats/SpeedRow" unique_id=893261589]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 16
+text = "km/h"
+
+[node name="SpeedBar" type="ProgressBar" parent="Panel/Margin/Stats" unique_id=709549256]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_5rbow")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rm3vf")
+max_value = 130.0
+step = 0.1
+show_percentage = false

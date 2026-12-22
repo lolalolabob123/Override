@@ -1,8 +1,11 @@
 extends CanvasLayer
 
 @export var race_manager: Node
+@export var gameplay_huds: Array[CanvasLayer] = []
+
 
 @onready var panel: PanelContainer = $Panel
+@onready var backdrop: ColorRect = $Backdrop
 
 @onready var final_time_label: Label = (
 	$Panel/Margin/Content/FinalTime
@@ -24,8 +27,11 @@ extends CanvasLayer
 	$Panel/Margin/Content/TimeDifference
 )
 
+var hidden_gameplay_huds: Array[CanvasLayer] = []
+
 func _ready() -> void:
 	panel.hide()
+	backdrop.hide()
 
 	if not is_instance_valid(race_manager):
 		return
@@ -39,10 +45,14 @@ func _on_race_finished(final_time: float) -> void:
 
 	populate_lap_times()
 	update_personal_best_display()
-
+	
+	hide_gameplay_huds()
+	backdrop.show()
 	panel.show()
 
 func _on_race_reset() -> void:
+	restore_gameplay_huds()
+	backdrop.hide()
 	panel.hide()
 	clear_lap_times()
 
@@ -119,10 +129,10 @@ func update_personal_best_display() -> void:
 		time_difference_label.modulate = Color("#E88759")
 		return
 
-		if previous < 0.0:
-			time_difference_label.text = "FIRST RECORD SET"
-			time_difference_label.modulate = Color("#39E887")
-			return
+	if previous < 0.0:
+		time_difference_label.text = "FIRST RECORD SET"
+		time_difference_label.modulate = Color("#39E887")
+		return
 
 	var difference: float = race_manager.elapsed_time - previous
 
@@ -143,3 +153,19 @@ func update_personal_best_display() -> void:
 		)
 
 		time_difference_label.modulate = Color("#E88759")
+
+func hide_gameplay_huds() -> void:
+	hidden_gameplay_huds.clear()
+
+	for hud in gameplay_huds:
+		if is_instance_valid(hud) and hud.visible:
+			hidden_gameplay_huds.append(hud)
+			hud.hide()
+
+
+func restore_gameplay_huds() -> void:
+	for hud in hidden_gameplay_huds:
+		if is_instance_valid(hud):
+			hud.show()
+
+	hidden_gameplay_huds.clear()

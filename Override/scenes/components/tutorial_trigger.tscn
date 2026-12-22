@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cpwxdnx56fmda"]
+
+[ext_resource type="Script" uid="uid://dgtiscwyyyopn" path="res://scripts/tutorial_trigger.gd" id="1_enaul"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nsabh"]
+size = Vector3(12, 8, 6)
+
+[node name="TutorialTrigger" type="Area3D" unique_id=499112504]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_enaul")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1183020545]
+shape = SubResource("BoxShape3D_nsabh")
