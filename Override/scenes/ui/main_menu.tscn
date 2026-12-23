@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://bc33vjke4ca70" path="res://scenes/ui/override_ui_theme.tres" id="1_sl1te"]
 [ext_resource type="Script" uid="uid://dhfq7xbampk1a" path="res://scripts/main_menu.gd" id="2_fe2o3"]
-[ext_resource type="PackedScene" uid="uid://dd7d2us0qt6mx" path="res://scenes/levels/the_complex_v2.tscn" id="3_1g8jr"]
+[ext_resource type="PackedScene" uid="uid://ctuacwov0440f" path="res://scenes/ui/level_select.tscn" id="3_1g8jr"]
 
 [node name="MainMenu" type="Control" unique_id=979365962]
 layout_mode = 3

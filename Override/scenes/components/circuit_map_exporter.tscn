@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bl3qa575k6iij"]
+
+[ext_resource type="Script" uid="uid://cmthctgb6b716" path="res://scripts/circuit_map_exporter.gd" id="1_psldi"]
+
+[node name="CircuitMapExporter" type="Node" unique_id=457694359]
+script = ExtResource("1_psldi")

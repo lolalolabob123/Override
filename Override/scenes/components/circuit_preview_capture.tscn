@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://4f6b5gcvdyvf"]
+
+[ext_resource type="Script" uid="uid://c1rdxdi30p86n" path="res://scripts/circuit_preview_capture.gd" id="1_1pqjr"]
+
+[node name="CircuitPreviewCapture" type="Marker3D" unique_id=642469060]
+script = ExtResource("1_1pqjr")

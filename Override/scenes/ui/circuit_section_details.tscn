@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://jdcx3twrynjh"]
+
+[ext_resource type="Script" uid="uid://b6l7ga765argw" path="res://scripts/circuit_section_details.gd" id="1_kk5x5"]
+[ext_resource type="Resource" uid="uid://ykfavag1dds4" path="res://circuits/the_complex.tres" id="2_irqj8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ru423"]
+bg_color = Color(0.09803922, 0.14901961, 0.19215687, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20784314, 0.27450982, 0.3254902, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="CircuitSectionDetails" type="PanelContainer" unique_id=2141030343]
+custom_minimum_size = Vector2(460, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ru423")
+script = ExtResource("1_kk5x5")
+circuit_data = ExtResource("2_irqj8")
+initial_gate_index = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=564427690]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1918147563]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SectionTitle" type="Label" parent="Margin/Content" unique_id=1659550405]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "SECTION 02"
+
+[node name="SectionRoute" type="Label" parent="Margin/Content" unique_id=1897012288]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.72156864, 0.77254903, 1)
+theme_override_font_sizes/font_size = 16
+text = "Checkpoint 01 → Checkpoint 02"
+
+[node name="Separator" type="HSeparator" parent="Margin/Content" unique_id=603689509]
+layout_mode = 2
+
+[node name="Stats" type="HBoxContainer" parent="Margin/Content" unique_id=786948996]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="BestSection" type="VBoxContainer" parent="Margin/Content/Stats" unique_id=162294353]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Margin/Content/Stats/BestSection" unique_id=1045828777]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.72156864, 0.77254903, 1)
+theme_override_font_sizes/font_size = 14
+text = "BEST SECTION"
+
+[node name="Value" type="Label" parent="Margin/Content/Stats/BestSection" unique_id=1703035004]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.9098039, 0.5294118, 1)
+theme_override_font_sizes/font_size = 30
+text = "00:08.342"
+
+[node name="PBSection" type="VBoxContainer" parent="Margin/Content/Stats" unique_id=1607729031]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Margin/Content/Stats/PBSection" unique_id=1080243707]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.72156864, 0.77254903, 1)
+theme_override_font_sizes/font_size = 14
+text = "BEST IN PB RACE"
+
+[node name="Value" type="Label" parent="Margin/Content/Stats/PBSection" unique_id=313780225]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "00:08.671"
+
+[node name="PotentialSaving" type="Label" parent="Margin/Content" unique_id=978430610]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Potential improvement: 0.329s"

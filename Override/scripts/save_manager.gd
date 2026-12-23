@@ -109,3 +109,169 @@ func save_records() -> Error:
 		ProjectSettings.globalize_path(TEMP_PATH),
 		ProjectSettings.globalize_path(SAVE_PATH)
 	)
+
+func is_valid_record_time(value: Variant) -> bool:
+	if typeof(value) != TYPE_FLOAT and typeof(value) != TYPE_INT:
+		return false
+
+	var time: float = float(value)
+
+	return is_finite(time) and time > 0.0
+
+
+func get_section_bests(record_key: String) -> Dictionary:
+	var stored: Variant = records.get_value(
+		"section_bests",
+		record_key,
+		{}
+	)
+
+	var result: Dictionary = {}
+
+	if typeof(stored) != TYPE_DICTIONARY:
+		return result
+
+	for index in stored:
+		if typeof(index) != TYPE_INT:
+			continue
+
+		if index > 0 and is_valid_record_time(stored[index]):
+			result[index] = float(stored[index])
+
+	return result
+
+
+func get_section_best(
+	record_key: String,
+	section_index: int
+) -> float:
+	var bests := get_section_bests(record_key)
+
+	return float(bests.get(section_index, -1.0))
+
+
+func get_personal_best_sections(
+	record_key: String
+) -> Array[float]:
+	var result: Array[float] = []
+
+	var stored: Variant = records.get_value(
+		"personal_best_splits",
+		record_key,
+		{}
+	)
+
+	if typeof(stored) != TYPE_DICTIONARY:
+		return result
+
+	var saved_time: Variant = stored.get("race_time", -1.0)
+
+	if not is_valid_record_time(saved_time):
+		return result
+
+	if float(saved_time) != get_personal_best(record_key):
+		return result
+
+	var times: Variant = stored.get("sections", [])
+
+	if typeof(times) != TYPE_ARRAY:
+		return result
+
+	for time in times:
+		if not is_valid_record_time(time):
+			result.clear()
+			return result
+
+		result.append(float(time))
+
+	return result
+
+func save_completed_race(
+	record_key: String,
+	race_time: float,
+	section_times: Array[float],
+	sections_per_lap: int,
+	race_laps: int
+) -> Error:
+
+	if record_key.strip_edges().is_empty():
+		return ERR_INVALID_PARAMETER
+
+	if not is_valid_record_time(race_time):
+		return ERR_INVALID_PARAMETER
+
+	if sections_per_lap <= 0 or race_laps <= 0:
+		return ERR_INVALID_PARAMETER
+
+	if section_times.size() != sections_per_lap * race_laps:
+		return ERR_INVALID_PARAMETER
+
+	for time in section_times:
+		if not is_valid_record_time(time):
+			return ERR_INVALID_PARAMETER
+
+	var changes: Dictionary = {}
+
+	var previous_best := get_personal_best(record_key)
+
+	if previous_best < 0.0 or race_time < previous_best:
+		changes["personal_bests"] = race_time
+
+		changes["personal_best_splits"] = {
+			"race_time": race_time,
+			"sections": section_times.duplicate()
+		}
+
+	var bests := get_section_bests(record_key)
+	var sections_changed: bool = false
+
+	for i in range(section_times.size()):
+		var section_index := (i % sections_per_lap) + 1
+
+		var time := section_times[i]
+
+		var previous_section_best: float = bests.get(
+			section_index,
+			-1.0
+		)
+
+		if previous_section_best < 0.0 or time < previous_section_best:
+			bests[section_index] = time
+			sections_changed = true
+
+	if sections_changed:
+		changes["section_bests"] = bests
+
+	if changes.is_empty():
+		return OK
+
+	var previous_values: Dictionary = {}
+
+	for section in changes:
+		previous_values[section] = null
+
+		if records.has_section_key(section, record_key):
+			previous_values[section] = records.get_value(
+				section,
+				record_key
+			)
+
+		records.set_value(
+			section,
+			record_key,
+			changes[section]
+		)
+
+	var error := save_records()
+
+	if error != OK:
+		for section in previous_values:
+			records.set_value(
+				section,
+				record_key,
+				previous_values[section]
+			)
+
+		push_error("Unable to save completed race records.")
+
+	return error

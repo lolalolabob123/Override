@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dlbkhdfytv1p6"]
+
+[ext_resource type="Script" uid="uid://0vpjl1h8tptg" path="res://scripts/circuit_overview.gd" id="1_5m0jt"]
+[ext_resource type="PackedScene" uid="uid://cikr88wkquvkm" path="res://scenes/ui/circuit_map_viewer.tscn" id="1_fifji"]
+[ext_resource type="PackedScene" uid="uid://jdcx3twrynjh" path="res://scenes/ui/circuit_section_details.tscn" id="2_5m0jt"]
+[ext_resource type="Resource" uid="uid://ykfavag1dds4" path="res://circuits/the_complex.tres" id="2_vdlqn"]
+
+[node name="CircuitOverview" type="HBoxContainer" unique_id=54720393]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+script = ExtResource("1_5m0jt")
+circuit_data = ExtResource("2_vdlqn")
+
+[node name="MapColumn" type="VBoxContainer" parent="." unique_id=759686338]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CircuitMapViewer" parent="MapColumn" unique_id=1086942357 instance=ExtResource("1_fifji")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+map_scene = null
+
+[node name="MapLegend" type="HBoxContainer" parent="MapColumn" unique_id=437382269]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="MainRoute" type="Label" parent="MapColumn/MapLegend" unique_id=1653326452]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47058824, 0.5882353, 0.6666667, 1)
+theme_override_font_sizes/font_size = 14
+text = "● Main route"
+
+[node name="AlternativeRoute" type="Label" parent="MapColumn/MapLegend" unique_id=1972339815]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "● Alternative route"
+
+[node name="GrappleAnchor" type="Label" parent="MapColumn/MapLegend" unique_id=1394845423]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85490197, 0.1254902, 1)
+theme_override_font_sizes/font_size = 14
+text = "◆ Grapple anchor"
+
+[node name="GrappleConnectionLegend" type="Label" parent="MapColumn/MapLegend" unique_id=260425929]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85490197, 0.1254902, 1)
+theme_override_font_sizes/font_size = 14
+text = "┄ Grapple route"
+
+[node name="CameraHint" type="Label" parent="MapColumn" unique_id=11667017]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.72156864, 0.77254903, 1)
+theme_override_font_sizes/font_size = 13
+text = "Drag to rotate · Scroll to zoom · Right-click to reset"
+horizontal_alignment = 1
+
+[node name="CircuitSectionDetails" parent="." unique_id=2141030343 instance=ExtResource("2_5m0jt")]
+layout_mode = 2
+size_flags_vertical = 4
+circuit_data = null
+initial_gate_index = -1

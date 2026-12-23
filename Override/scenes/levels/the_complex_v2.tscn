@@ -52,9 +52,12 @@
 [ext_resource type="PackedScene" uid="uid://dtnrams1bple0" path="res://scenes/components/industrial_equipment_indicator.tscn" id="38_y3dhe"]
 [ext_resource type="PackedScene" uid="uid://buc6g7fqyxfqk" path="res://scenes/components/industrial_exterior_light_warm.tscn" id="40_fqt1t"]
 [ext_resource type="Material" uid="uid://dna7aujpr0hx8" path="res://assets/materials/mat_background_ground.tres" id="42_hpls4"]
+[ext_resource type="Resource" uid="uid://ykfavag1dds4" path="res://circuits/the_complex.tres" id="48_3otb5"]
 [ext_resource type="PackedScene" uid="uid://bth2b3dov8yv7" path="res://scenes/ui/tutorial_hud.tscn" id="53_djojy"]
 [ext_resource type="PackedScene" uid="uid://cbujjwyovh58x" path="res://scenes/ui/speed_hud.tscn" id="54_eqvbc"]
 [ext_resource type="PackedScene" uid="uid://cpwxdnx56fmda" path="res://scenes/components/tutorial_trigger.tscn" id="54_fqt1t"]
+[ext_resource type="PackedScene" uid="uid://4f6b5gcvdyvf" path="res://scenes/components/circuit_preview_capture.tscn" id="57_vvssa"]
+[ext_resource type="PackedScene" uid="uid://bl3qa575k6iij" path="res://scenes/components/circuit_map_exporter.tscn" id="58_0f7fg"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_82m6p"]
 material = ExtResource("42_hpls4")
@@ -573,11 +576,11 @@ amount_ratio = 0.6
 
 [node name="Geometry" type="Node3D" parent="." unique_id=592423099]
 
-[node name="Sector01_Launch" type="Node3D" parent="Geometry" unique_id=1191741947]
+[node name="Sector01_Launch" type="Node3D" parent="Geometry" unique_id=1191741947 groups=["01 — Launch"]]
 
 [node name="LaunchTunnel" type="Node3D" parent="Geometry/Sector01_Launch" unique_id=353560461]
 
-[node name="TunnelFloor" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1403503721]
+[node name="TunnelFloor" type="CSGBox3D" parent="Geometry/Sector01_Launch/LaunchTunnel" unique_id=1403503721 groups=["01 — Launch", "circuit_map_main"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 60)
 cast_shadow = 0
 size = Vector3(12, 2, 60)
@@ -705,7 +708,7 @@ ACCESS CONTROLLED"
 font_size = 64
 outline_size = 0
 
-[node name="LaunchRamp" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=1025701272]
+[node name="LaunchRamp" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=1025701272 groups=["01 — Launch", "circuit_map_main"]]
 transform = Transform3D(1, 0, 0, 0, 0.95105654, 0.309017, 0, -0.309017, 0.95105654, 0, 22.823, 11.235)
 use_collision = true
 size = Vector3(8, 2, 40)
@@ -719,7 +722,7 @@ chevron_spacing = 12.0
 chevron_width = 2.5
 chevron_thickness = 0.2
 
-[node name="LaunchPlatform" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=397335515]
+[node name="LaunchPlatform" type="CSGBox3D" parent="Geometry/Sector01_Launch" unique_id=397335515 groups=["01 — Launch", "circuit_map_main"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.639, -15.042)
 use_collision = true
 size = Vector3(8, 2, 14)
@@ -747,11 +750,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.47, 15)
 [node name="LaunchPlatformSupport01" parent="Geometry/Sector01_Launch/ExteriorInfrastructure" unique_id=1837929606 instance=ExtResource("16_tyxx7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.69, -15.042)
 
-[node name="Sector02_Ascent" type="Node3D" parent="Geometry" unique_id=1155207495]
+[node name="Sector02_Ascent" type="Node3D" parent="Geometry" unique_id=1155207495 groups=["02 — Ascent"]]
 
 [node name="GrappleChamber" type="Node3D" parent="Geometry/Sector02_Ascent" unique_id=342469397]
 
-[node name="SuspendedAnchor01" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=1333001208]
+[node name="SuspendedAnchor01" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=1333001208 groups=["circuit_map_grapple"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, -42)
 use_collision = true
 collision_layer = 5
@@ -770,7 +773,7 @@ light_color = Color(0.34509805, 0.76862746, 1, 1)
 light_energy = 2.5
 omni_range = 18.0
 
-[node name="SuspendedAnchor02" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=110117116]
+[node name="SuspendedAnchor02" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=110117116 groups=["circuit_map_grapple"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 40, -65)
 use_collision = true
 collision_layer = 5
@@ -789,7 +792,7 @@ light_color = Color(0.34509805, 0.76862746, 1, 1)
 light_energy = 2.5
 omni_range = 18.0
 
-[node name="LandingPlatform02" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=247091351]
+[node name="LandingPlatform02" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=247091351 groups=["02 — Ascent", "circuit_map_main"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 31, -112)
 use_collision = true
 size = Vector3(12, 2, 60)
@@ -811,17 +814,17 @@ light_color = Color(0.8980392, 0.9137255, 0.9411765, 1)
 light_energy = 3.0
 omni_range = 35.0
 
-[node name="RecoveryPlatform01" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=1726455913]
+[node name="RecoveryPlatform01" type="CSGBox3D" parent="Geometry/Sector02_Ascent/GrappleChamber" unique_id=1726455913 groups=["circuit_map_alternative"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -73)
 use_collision = true
 size = Vector3(20, 2, 30)
 material = ExtResource("1_j5jbe")
 
-[node name="Sector03_Transfer" type="Node3D" parent="Geometry" unique_id=2033484052]
+[node name="Sector03_Transfer" type="Node3D" parent="Geometry" unique_id=2033484052 groups=["03 — Processing"]]
 
 [node name="ProcessingCircuit" type="Node3D" parent="Geometry/Sector03_Transfer" unique_id=2032062543]
 
-[node name="ConvergencePlatform" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=1780347658]
+[node name="ConvergencePlatform" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=1780347658 groups=["03 — Processing", "circuit_map_main"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 18, -184.177)
 use_collision = true
 size = Vector3(26, 2, 16)
@@ -834,7 +837,7 @@ chevron_spacing = 8.0
 
 [node name="TechnicalShortcut" type="Node3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=914762191]
 
-[node name="ShortcutAnchor01" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut" unique_id=56487093]
+[node name="ShortcutAnchor01" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut" unique_id=56487093 groups=["circuit_map_grapple"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 40, -148)
 use_collision = true
 collision_layer = 5
@@ -853,7 +856,7 @@ mesh = SubResource("BoxMesh_xxrxi")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.53, 0)
 mesh = SubResource("BoxMesh_74jmd")
 
-[node name="ShortcutAnchor02" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut" unique_id=1107412945]
+[node name="ShortcutAnchor02" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit/TechnicalShortcut" unique_id=1107412945 groups=["circuit_map_grapple"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 32, -170)
 use_collision = true
 collision_layer = 5
@@ -875,7 +878,7 @@ mesh = SubResource("BoxMesh_74jmd")
 [node name="CheckpointGateway01" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=259353283 instance=ExtResource("11_74jmd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 101, 19, -184.177)
 
-[node name="CheckpointExit" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=467637248]
+[node name="CheckpointExit" type="CSGBox3D" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=467637248 groups=["03 — Processing", "circuit_map_main"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 18, -184.177)
 use_collision = true
 size = Vector3(24.4, 2, 12)
@@ -886,7 +889,7 @@ edge_inset = 0.5
 route_direction = 1
 chevron_spacing = 8.0
 
-[node name="ProcessingMainTrack" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=1064626918 instance=ExtResource("11_lie5j")]
+[node name="ProcessingMainTrack" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=1064626918 groups=["03 — Processing", "circuit_map_main"] instance=ExtResource("11_lie5j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, -65)
 curve = SubResource("Curve3D_eqvbc")
 track_width = 12.0
@@ -896,13 +899,13 @@ track_thickness = 2.0
 sample_spacing = 0.5
 chevron_material = ExtResource("12_8kcul")
 
-[node name="Sector04_Descent" type="Node3D" parent="Geometry" unique_id=880103678]
+[node name="Sector04_Descent" type="Node3D" parent="Geometry" unique_id=880103678 groups=["04 — Descent"]]
 
 [node name="DescendingSwitchback" type="Node3D" parent="Geometry/Sector04_Descent" unique_id=1992726645]
 
 [node name="CompetitiveShortcut" type="Node3D" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1796811388]
 
-[node name="DescentTechnicalTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback/CompetitiveShortcut" unique_id=189022484 instance=ExtResource("11_lie5j")]
+[node name="DescentTechnicalTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback/CompetitiveShortcut" unique_id=189022484 groups=["circuit_map_alternative"] instance=ExtResource("11_lie5j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 14.49, -148.5)
 curve = SubResource("Curve3D_vvssa")
 track_width = 8.0
@@ -917,7 +920,7 @@ transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e
 [node name="CheckpointLabel" parent="Geometry/Sector04_Descent/DescendingSwitchback/CheckpointGateway02" index="9" unique_id=29021247]
 text = "02"
 
-[node name="DescentMainTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=496274694 instance=ExtResource("11_lie5j")]
+[node name="DescentMainTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=496274694 groups=["04 — Descent", "circuit_map_main"] instance=ExtResource("11_lie5j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 19, -184.177)
 curve = SubResource("Curve3D_0f7fg")
 track_width = 12.0
@@ -947,13 +950,13 @@ mesh = SubResource("BoxMesh_mk14g")
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 2.95, 0)
 sign_text = "04 / DESCENT"
 
-[node name="Sector05_Transformation" type="Node3D" parent="Geometry" unique_id=235100746]
+[node name="Sector05_Transformation" type="Node3D" parent="Geometry" unique_id=235100746 groups=["05 — Transformation"]]
 
 [node name="TransformationCircuit" type="Node3D" parent="Geometry/Sector05_Transformation" unique_id=1238323626]
 
 [node name="IndustrialCrossing" type="Node3D" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=906228265]
 
-[node name="CrossingEntrance" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=952330001]
+[node name="CrossingEntrance" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=952330001 groups=["05 — Transformation", "circuit_map_main"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 4.364, 15)
 use_collision = true
 size = Vector3(20, 2, 24.4)
@@ -966,7 +969,7 @@ chevron_spacing = 8.0
 chevron_width = 3.0
 reverse_direction = true
 
-[node name="CrossingExit" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=1756400701]
+[node name="CrossingExit" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=1756400701 groups=["05 — Transformation", "circuit_map_main"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 4.364, 141.968)
 use_collision = true
 size = Vector3(16, 2, 24.4)
@@ -1037,17 +1040,17 @@ mesh = SubResource("BoxMesh_ls2mi")
 [node name="ActivationRoute" type="Node3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=140092029]
 visible = false
 
-[node name="MaintenanceEntry" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=2119607286]
+[node name="MaintenanceEntry" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=2119607286 groups=["circuit_map_alternative"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.364, 15)
 size = Vector3(14, 2, 12)
 material = ExtResource("2_exl8e")
 
-[node name="MaintenanceControlPlatform" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1106535810]
+[node name="MaintenanceControlPlatform" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1106535810 groups=["circuit_map_alternative"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 15, 43)
 size = Vector3(12, 2, 24)
 material = ExtResource("2_exl8e")
 
-[node name="MaintenanceControlAnchor" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1357616846]
+[node name="MaintenanceControlAnchor" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1357616846 groups=["circuit_map_grapple"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 25, 26)
 layers = 5
 size = Vector3(6, 3, 6)
@@ -1070,7 +1073,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 17.5, 49.5)
 size = Vector3(4, 3, 1)
 material = ExtResource("1_j5jbe")
 
-[node name="MaintenanceDeparture" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=122041577]
+[node name="MaintenanceDeparture" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=122041577 groups=["circuit_map_alternative"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 15, 60)
 size = Vector3(12, 2, 10.4)
 material = ExtResource("2_exl8e")
@@ -1083,7 +1086,7 @@ chevron_spacing = 6.0
 chevron_width = 2.5
 reverse_direction = true
 
-[node name="MaintenanceDescent" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1701581449]
+[node name="MaintenanceDescent" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1701581449 groups=["circuit_map_alternative"]]
 transform = Transform3D(1, 0, 0, 0, 0.96547264, -0.2605045, 0, 0.2605045, 0.96547264, -24, 9.716, 84.489)
 size = Vector3(10, 2, 40.907)
 material = ExtResource("2_exl8e")
@@ -1096,7 +1099,7 @@ chevron_spacing = 6.0
 chevron_width = 2.5
 reverse_direction = true
 
-[node name="MaintenanceTurn01" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1865482644]
+[node name="MaintenanceTurn01" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1865482644 groups=["circuit_map_alternative"]]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, -18.822, 4.364, 112.71)
 size = Vector3(12, 2, 20.4)
 material = ExtResource("2_exl8e")
@@ -1108,7 +1111,7 @@ chevron_material = ExtResource("6_fuso8")
 chevron_spacing = 6.0
 chevron_width = 2.5
 
-[node name="MaintenanceTurn02" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1532460915]
+[node name="MaintenanceTurn02" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=1532460915 groups=["circuit_map_alternative"]]
 transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, -5.162, 4.364, 126.37)
 size = Vector3(12, 2, 20.4)
 material = ExtResource("2_exl8e")
@@ -1120,7 +1123,7 @@ chevron_material = ExtResource("6_fuso8")
 chevron_spacing = 6.0
 chevron_width = 2.5
 
-[node name="MaintenanceMerge" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=2093378589]
+[node name="MaintenanceMerge" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing/ActivationRoute" unique_id=2093378589 groups=["circuit_map_alternative"]]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 8.498, 4.364, 140.04)
 size = Vector3(12, 2, 20.4)
 material = ExtResource("2_exl8e")
@@ -1130,7 +1133,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.8
 modulate = Color(0.34509805, 0.76862746, 1, 1)
 text = "DIRECT CROSSING"
 
-[node name="CrossingBypassTrack" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=1100370068 instance=ExtResource("11_lie5j")]
+[node name="CrossingBypassTrack" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=1100370068 groups=["05 — Transformation", "circuit_map_main"] instance=ExtResource("11_lie5j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 5.364, 27.2)
 curve = SubResource("Curve3D_mslqs")
 track_width = 12.0
@@ -1140,7 +1143,7 @@ marking_start_clearance = 8.0
 marking_end_clearance = 8.0
 chevron_material = ExtResource("12_8kcul")
 
-[node name="TransformationApproachTrack" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=677679352 instance=ExtResource("11_lie5j")]
+[node name="TransformationApproachTrack" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=677679352 groups=["05 — Transformation", "circuit_map_main"] instance=ExtResource("11_lie5j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.2, 5.364, -49.39)
 curve = SubResource("Curve3D_sqj1f")
 track_width = 12.0
@@ -1148,7 +1151,7 @@ track_thickness = 2.0
 sample_spacing = 0.5
 chevron_material = ExtResource("12_8kcul")
 
-[node name="TransformationExit" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=864198371]
+[node name="TransformationExit" type="CSGBox3D" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=864198371 groups=["05 — Transformation", "circuit_map_main"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 4.364, 166.168)
 use_collision = true
 size = Vector3(12, 2, 24.4)
@@ -1165,11 +1168,11 @@ transform = Transform3D(-0.75, 0, -6.556708e-08, 0, 0.75, 0, 6.556708e-08, 0, -0
 [node name="CheckpointLabel" parent="Geometry/Sector05_Transformation/TransformationCircuit/CheckpointGateway03" index="9" unique_id=29021247]
 text = "03"
 
-[node name="Sector06_Ascent" type="Node3D" parent="Geometry" unique_id=1924348557]
+[node name="Sector06_Ascent" type="Node3D" parent="Geometry" unique_id=1924348557 groups=["06 — Final Ascent"]]
 
 [node name="FinalAscent" type="Node3D" parent="Geometry/Sector06_Ascent" unique_id=388365795]
 
-[node name="AscentMainTrack" parent="Geometry/Sector06_Ascent/FinalAscent" unique_id=339333018 instance=ExtResource("11_lie5j")]
+[node name="AscentMainTrack" parent="Geometry/Sector06_Ascent/FinalAscent" unique_id=339333018 groups=["06 — Final Ascent", "circuit_map_main"] instance=ExtResource("11_lie5j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 5.364, 178.368)
 curve = SubResource("Curve3D_rwaep")
 track_width = 12.0
@@ -1879,7 +1882,7 @@ spot_range = 12.0
 
 [node name="RaceGates" type="Node3D" parent="." unique_id=1190779851]
 
-[node name="StartFinishGate" parent="RaceGates" unique_id=2085275853 node_paths=PackedStringArray("race_manager", "player", "industrial_display") instance=ExtResource("12_0t8g0")]
+[node name="StartFinishGate" parent="RaceGates" unique_id=2085275853 node_paths=PackedStringArray("race_manager", "player", "industrial_display") groups=["circuit_map_gate"] instance=ExtResource("12_0t8g0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.5, 75)
 gate_type = 3
 race_manager = NodePath("../../RaceManager")
@@ -1901,7 +1904,7 @@ visible = false
 [node name="RespawnPoint" parent="RaceGates/StartFinishGate" index="3" unique_id=427724430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, -3)
 
-[node name="Checkpoint01" parent="RaceGates" unique_id=878456426 node_paths=PackedStringArray("race_manager", "player", "checkpoint_gateway") instance=ExtResource("12_0t8g0")]
+[node name="Checkpoint01" parent="RaceGates" unique_id=878456426 node_paths=PackedStringArray("race_manager", "player", "checkpoint_gateway") groups=["circuit_map_gate"] instance=ExtResource("12_0t8g0")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 101, 23, -184.177)
 gate_type = 2
 race_manager = NodePath("../../RaceManager")
@@ -1923,7 +1926,7 @@ visible = false
 [node name="RespawnPoint" parent="RaceGates/Checkpoint01" index="3" unique_id=427724430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.9, -3)
 
-[node name="Checkpoint02" parent="RaceGates" unique_id=1413566336 node_paths=PackedStringArray("race_manager", "player", "checkpoint_gateway") instance=ExtResource("12_0t8g0")]
+[node name="Checkpoint02" parent="RaceGates" unique_id=1413566336 node_paths=PackedStringArray("race_manager", "player", "checkpoint_gateway") groups=["circuit_map_gate"] instance=ExtResource("12_0t8g0")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 94, 9.364, -49.39)
 gate_type = 2
 checkpoint_index = 2
@@ -1945,7 +1948,7 @@ visible = false
 [node name="RespawnPoint" parent="RaceGates/Checkpoint02" index="3" unique_id=427724430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.9, -3)
 
-[node name="Checkpoint03" parent="RaceGates" unique_id=771688181 node_paths=PackedStringArray("race_manager", "player", "checkpoint_gateway") instance=ExtResource("12_0t8g0")]
+[node name="Checkpoint03" parent="RaceGates" unique_id=771688181 node_paths=PackedStringArray("race_manager", "player", "checkpoint_gateway") groups=["circuit_map_gate"] instance=ExtResource("12_0t8g0")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 9.364, 163)
 gate_type = 2
 checkpoint_index = 3
@@ -1994,6 +1997,7 @@ pulse_color = Color(1, 0.76862746, 0.41960785, 1)
 
 [node name="RaceManager" parent="." unique_id=2099500948 instance=ExtResource("10_ad4uu")]
 track_id = "the_complex_v2"
+circuit_data = ExtResource("48_3otb5")
 bronze_medal_time = 150.0
 silver_medal_time = 120.0
 gold_medal_time = 108.0
@@ -2076,6 +2080,15 @@ display_duration = 8.0
 
 [node name="CollisionShape3D" parent="TutorialTriggers/LapTutorialTrigger" index="0" unique_id=1183020545]
 shape = SubResource("BoxShape3D_3otb5")
+
+[node name="CircuitPreviewCapture" parent="." unique_id=642469060 instance=ExtResource("57_vvssa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 23, -30)
+capture_on_start = true
+output_path = "res://assets/ui/circuit_previews/the_complex_preview.png"
+
+[node name="CircuitMapExporter" parent="." unique_id=457694359 instance=ExtResource("58_0f7fg")]
+export_on_start = true
+output_path = "res://circuits/maps/the_complex_map.tscn"
 
 [editable path="Geometry/Sector04_Descent/DescendingSwitchback/CheckpointGateway02"]
 [editable path="Geometry/Sector05_Transformation/TransformationCircuit/CheckpointGateway03"]

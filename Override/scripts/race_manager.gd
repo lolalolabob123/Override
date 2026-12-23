@@ -25,6 +25,7 @@ signal section_completed(
 )
 
 @export var track_id: String = "movement_test"
+@export var circuit_data: CircuitData
 @export var total_checkpoints: int = 3
 @export_range(1, 10) var total_laps: int = 3
 
@@ -60,6 +61,20 @@ var is_new_section_best: bool = false
 
 var checkpoint_respawn_count: int = 0
 
+func _enter_tree() -> void:
+	if circuit_data == null:
+		return
+
+	track_id = circuit_data.track_id
+	total_checkpoints = circuit_data.total_checkpoints
+	total_laps = circuit_data.total_laps
+
+	medal_laps = circuit_data.total_laps
+
+	bronze_medal_time = circuit_data.bronze_time
+	silver_medal_time = circuit_data.silver_time
+	gold_medal_time = circuit_data.gold_time
+
 func _physics_process(delta: float) -> void:
 	if race_state == RaceState.RACING:
 		elapsed_time += delta
@@ -77,6 +92,10 @@ func start_race() -> void:
 	lap_times.clear()
 	reset_section_timing()
 	
+	section_bests = SaveManager.get_section_bests(
+		get_record_key()
+	)
+	
 	has_checkpoint_spawn = false
 	checkpoint_spawn = Transform3D.IDENTITY
 
@@ -92,7 +111,7 @@ func finish_race() -> void:
 
 	race_state = RaceState.FINISHED
 
-	update_personal_best()
+	update_race_records()
 	print("MEDAL | ", Medal.keys()[get_medal_for_time(elapsed_time)])
 
 	race_finished.emit(elapsed_time)
@@ -231,9 +250,10 @@ func save_checkpoint_spawn(spawn: Transform3D) -> void:
 func get_record_key() -> String:
 	return "%s_%d_laps" % [track_id, total_laps]
 
-
-func update_personal_best() -> void:
+func update_race_records() -> void:
 	var record_key := get_record_key()
+	
+	print("RACE RECORD KEY | ", record_key)
 
 	personal_best_save_failed = false
 
@@ -248,16 +268,44 @@ func update_personal_best() -> void:
 		or elapsed_time < previous_personal_best
 	)
 
-	if is_new_personal_best:
-		var saved: bool = SaveManager.save_personal_best(
-			record_key,
-			elapsed_time
+	var error := SaveManager.save_completed_race(
+		record_key,
+		elapsed_time,
+		section_times,
+		total_checkpoints + 1,
+		total_laps
+	)
+
+	if error != OK:
+		personal_best_save_failed = is_new_personal_best
+
+		push_warning(
+			"Unable to save completed race records: "
+			+ str(error)
 		)
 
-		if saved:
-			personal_best = elapsed_time
-		else:
-			personal_best_save_failed = true
+		return
+
+	personal_best = SaveManager.get_personal_best(
+		record_key
+	)
+
+	section_bests = SaveManager.get_section_bests(
+		record_key
+	)
+
+	print(
+		"STORED SECTION BESTS | ",
+		section_bests
+	)
+
+	print(
+		"PB SPLITS STORED | ",
+		SaveManager.get_personal_best_sections(
+			record_key
+		).size()
+	)
+
 func reset_section_timing() -> void:
 	section_start_time = 0.0
 	section_times.clear()
@@ -341,6 +389,19 @@ func register_checkpoint_respawn() -> void:
 
 func get_medal_for_time(time: float) -> Medal:
 	if time <= 0.0 or total_laps != medal_laps:
+		return Medal.NONE
+
+	if circuit_data != null:
+		match circuit_data.get_medal_name(time):
+			"GOLD":
+				return Medal.GOLD
+
+			"SILVER":
+				return Medal.SILVER
+
+			"BRONZE":
+				return Medal.BRONZE
+
 		return Medal.NONE
 
 	if gold_medal_time > 0.0 and time <= gold_medal_time:

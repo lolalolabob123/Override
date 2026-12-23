@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b8gqshlktdgje" path="res://scripts/level_select.gd" id="2_ccmqc"]
 [ext_resource type="PackedScene" uid="uid://ds1i505jribh" path="res://scenes/ui/circuit_card.tscn" id="2_l0h45"]
 [ext_resource type="Resource" uid="uid://ykfavag1dds4" path="res://circuits/the_complex.tres" id="3_swyxg"]
+[ext_resource type="PackedScene" uid="uid://dlbkhdfytv1p6" path="res://scenes/ui/circuit_overview.tscn" id="5_swyxg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l8mc"]
 bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
@@ -26,6 +27,7 @@ corner_radius_bottom_left = 4
 
 [node name="LevelSelect" type="Control" unique_id=731681486]
 layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -104,16 +106,6 @@ theme_override_constants/margin_bottom = 24
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="PreviewFrame" type="PanelContainer" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=1671373611]
-custom_minimum_size = Vector2(0, 320)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_l0h45")
-
-[node name="CircuitPreview" type="TextureRect" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/PreviewFrame" unique_id=1567060168]
-layout_mode = 2
-expand_mode = 1
-stretch_mode = 6
-
 [node name="CircuitTitle" type="Label" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=624343898]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
@@ -124,6 +116,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
 theme_override_font_sizes/font_size = 18
 text = "3 LAPS · 3 CHECKPOINTS PER LAP"
+
+[node name="PreviewFrame" type="PanelContainer" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=1671373611]
+custom_minimum_size = Vector2(0, 480)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l0h45")
+
+[node name="CircuitOverview" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content/PreviewFrame" unique_id=54720393 instance=ExtResource("5_swyxg")]
+layout_mode = 2
 
 [node name="Separator" type="HSeparator" parent="PageMargin/Content/Body/CircuitDetails/Margin/Content" unique_id=1184976661]
 layout_mode = 2

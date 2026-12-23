@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cikr88wkquvkm"]
+
+[ext_resource type="Script" uid="uid://is6yr5a024j2" path="res://scripts/circuit_map_viewer.gd" id="1_05851"]
+[ext_resource type="PackedScene" path="res://circuits/maps/the_complex_map.tscn" id="2_3h5pt"]
+
+[node name="CircuitMapViewer" type="SubViewportContainer" unique_id=1086942357]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+stretch = true
+mouse_target = true
+script = ExtResource("1_05851")
+map_scene = ExtResource("2_3h5pt")
+default_elevation = 42.0
+framing_padding = 1.08
+
+[node name="Viewport" type="SubViewport" parent="." unique_id=1389752935]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Viewport" unique_id=1528998131]
+
+[node name="ModelRoot" type="Node3D" parent="Viewport/World" unique_id=44966986]
+
+[node name="Camera" type="Camera3D" parent="Viewport/World" unique_id=715954112]
+projection = 1
+current = true
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Viewport/World" unique_id=993816555]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
