@@ -26,6 +26,26 @@ func _ready() -> void:
 	export_circuit_map()
 
 func export_circuit_map() -> void:
+	print(
+		"EXPORT SOURCE | ",
+		get_tree().current_scene.scene_file_path
+	)
+
+	print(
+		"EXPORT DESTINATION | ",
+		ProjectSettings.globalize_path(output_path)
+	)
+
+	for i in range(1, 5):
+		var group_name := "circuit_map_section_%02d" % i
+
+		print(
+			"EXPORT GROUP | ",
+			group_name,
+			" | Nodes: ",
+			get_tree().get_nodes_in_group(group_name).size()
+		)
+	
 	var model := Node3D.new()
 	model.name = "CircuitMap"
 
@@ -230,6 +250,11 @@ func export_grapple_routes(model: Node3D) -> void:
 		part.set_meta(
 			"map_category",
 			"circuit_map_grapple_connection"
+		)
+		
+		part.set_meta(
+			"source_groups",
+			route.get_groups()
 		)
 
 		model.add_child(part, true)

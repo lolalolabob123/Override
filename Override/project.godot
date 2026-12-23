@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 [autoload]
 
 SaveManager="*uid://xrrvbsw8ebc2"
+SettingsManager="*uid://cj8ltw437v508"
 
 [display]
 

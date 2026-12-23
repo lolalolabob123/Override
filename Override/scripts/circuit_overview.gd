@@ -8,7 +8,7 @@ extends HBoxContainer
 
 func _ready() -> void:
 	map_viewer.gate_selected.connect(
-		section_details.show_gate
+		_on_gate_selected
 	)
 
 	set_circuit(circuit_data)
@@ -27,3 +27,13 @@ func set_circuit(data: CircuitData) -> void:
 		return
 
 	map_viewer.load_map(circuit_data.map_scene)
+
+func _on_gate_selected(gate_index: int) -> void:
+	section_details.show_gate(gate_index)
+
+	var section_index: int = gate_index
+
+	if gate_index == 0 and circuit_data != null:
+		section_index = circuit_data.total_checkpoints + 1
+
+	map_viewer.highlight_section(section_index)

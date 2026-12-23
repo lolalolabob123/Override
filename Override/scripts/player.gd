@@ -258,14 +258,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			camera.fov = SettingsManager.field_of_view
 
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 
 	if event is InputEventMouseMotion:
-		rotate_y(-event.relative.x * mouse_sensitivity)
+		var effective_sensitivity: float = (
+			mouse_sensitivity * SettingsManager.mouse_sensitivity
+		)
 
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
+		rotate_y(-event.relative.x * effective_sensitivity)
+
+		head.rotate_x(-event.relative.y * effective_sensitivity)
 
 		head.rotation.x = clampf(
 			head.rotation.x,
@@ -526,7 +531,7 @@ func respawn(use_checkpoint: bool = false) -> void:
 	slide_cooldown_remaining = 0.0
 	
 	head.position.y = standing_camera_height
-	camera.fov = normal_fov
+	camera.fov = SettingsManager.field_of_view
 	camera.rotation.z = 0.0
 	
 	slide_audio.stop()
@@ -755,10 +760,10 @@ func update_camera_effects(delta: float) -> void:
 		else standing_camera_height
 	)
 
-	var target_fov: float = (
-		sliding_fov if is_sliding
-		else normal_fov
-	)
+	var target_fov: float = SettingsManager.field_of_view
+
+	if is_sliding:
+		target_fov += sliding_fov - normal_fov
 	
 	if is_grappling:
 		target_fov += grapple_fov_bonus

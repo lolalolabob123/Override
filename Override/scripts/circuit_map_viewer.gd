@@ -33,6 +33,7 @@ var fitted_camera_size: float = 0.0
 var gate_labels: Array[Label3D] = []
 
 var selected_gate_index: int = -1
+var section_materials: Dictionary = {}
 
 var left_press_position: Vector2
 var left_press_active: bool = false
@@ -330,6 +331,7 @@ func set_selected_gate(gate_index: int) -> void:
 
 func load_map(new_map: PackedScene) -> void:
 	gate_labels.clear()
+	section_materials.clear()
 
 	if is_instance_valid(circuit_model):
 		model_root.remove_child(circuit_model)
@@ -376,6 +378,8 @@ func load_map(new_map: PackedScene) -> void:
 
 	reset_view()
 
+	prepare_section_materials()
+
 func adjust_preview_geometry() -> void:
 	for child in circuit_model.get_children():
 		if not child is MeshInstance3D:
@@ -388,3 +392,91 @@ func adjust_preview_geometry() -> void:
 
 		if category == "circuit_map_alternative":
 			child.position.y += alternative_surface_offset
+
+func prepare_section_materials() -> void:
+	section_materials.clear()
+
+	for child in circuit_model.get_children():
+		if not child.has_meta("map_category"):
+			continue
+
+		var geometry := child as GeometryInstance3D
+
+		if geometry == null:
+			continue
+
+		var original: Material = geometry.material_override
+		var base_material: Material = original
+
+		if base_material == null:
+			if geometry is MeshInstance3D:
+				var mesh_instance := geometry as MeshInstance3D
+
+				if mesh_instance.mesh != null:
+					if mesh_instance.mesh.get_surface_count() > 0:
+						base_material = mesh_instance.get_active_material(0)
+
+			elif geometry is MultiMeshInstance3D:
+				var multi_instance := geometry as MultiMeshInstance3D
+
+				if multi_instance.multimesh != null:
+					var mesh := multi_instance.multimesh.mesh
+
+					if mesh != null and mesh.get_surface_count() > 0:
+						base_material = mesh.surface_get_material(0)
+
+		var standard := base_material as StandardMaterial3D
+
+		if standard == null:
+			continue
+
+		var dimmed := standard.duplicate() as StandardMaterial3D
+
+		dimmed.albedo_color = (
+			dimmed.albedo_color.darkened(0.65)
+		)
+
+		section_materials[geometry] = {
+			"original": original,
+			"dimmed": dimmed
+		}
+
+func highlight_section(section_index: int) -> void:
+	var group_name := StringName(
+		"circuit_map_section_%02d" % section_index
+	)
+
+	var matching_parts: Array[GeometryInstance3D] = []
+
+	if section_index > 0:
+		for key in section_materials:
+			var geometry := key as GeometryInstance3D
+
+			var groups: Array = geometry.get_meta(
+				"source_groups",
+				[]
+			)
+
+			if groups.has(group_name):
+				matching_parts.append(geometry)
+			
+			print(
+				"SECTION | ", section_index,
+				" | MATCHES: ", matching_parts.size()
+			)
+
+	for part in matching_parts:
+		print("MATCHED PART | ", part.name)
+
+	for key in section_materials:
+		var geometry := key as GeometryInstance3D
+		var materials: Dictionary = section_materials[key]
+
+		if matching_parts.is_empty():
+			geometry.material_override = materials["original"]
+
+		elif matching_parts.has(geometry):
+			geometry.material_override = materials["original"]
+
+		else:
+			geometry.material_override = materials["dimmed"]

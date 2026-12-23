@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ds1i505jribh"]
 
 [ext_resource type="Theme" uid="uid://bc33vjke4ca70" path="res://scenes/ui/override_ui_theme.tres" id="1_fc46v"]
+[ext_resource type="Script" uid="uid://dpg30yrqtdtgq" path="res://scripts/circuit_card.gd" id="2_0i0x6"]
 
 [node name="CircuitCard" type="Button" unique_id=1387775962]
 custom_minimum_size = Vector2(420, 124)
@@ -8,6 +9,7 @@ offset_right = 8.0
 offset_bottom = 8.0
 theme = ExtResource("1_fc46v")
 toggle_mode = true
+script = ExtResource("2_0i0x6")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1093775627]
 layout_mode = 1

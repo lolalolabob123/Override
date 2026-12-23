@@ -66,21 +66,37 @@ func show_gate(gate_index: int) -> void:
 		record_key,
 		section_index
 	)
+	
+	var pb_section_total := get_pb_section_total(
+		record_key,
+		section_index
+	)
 
 	best_value.text = format_time(best_time)
 	pb_value.text = format_time(pb_time)
 
 	if best_time <= 0.0:
-		potential_saving.text = "Complete a race to record section times."
+		potential_saving.text = (
+			"Complete a race to record section times."
+		)
 
-	elif pb_time <= 0.0:
-		potential_saving.text = "No saved splits for personal best."
+	elif pb_time <= 0.0 or pb_section_total <= 0.0:
+		potential_saving.text = (
+			"No saved splits for personal best."
+		)
 
 	else:
-		var saving := maxf(pb_time - best_time, 0.0)
+		var ideal_section_total := (
+			best_time * circuit_data.total_laps
+		)
+
+		var saving := maxf(
+			pb_section_total - ideal_section_total,
+			0.0
+		)
 
 		potential_saving.text = (
-			"Potential improvement: %.3fs" % saving
+			"Potential race saving: %.3fs" % saving
 		)
 
 
@@ -124,6 +140,37 @@ func get_pb_section_time(
 
 	return best_time
 
+func get_pb_section_total(
+	record_key: String,
+	section_index: int
+) -> float:
+	var times := SaveManager.get_personal_best_sections(
+		record_key
+	)
+
+	var sections_per_lap := (
+		circuit_data.total_checkpoints + 1
+	)
+
+	if times.size() != sections_per_lap * circuit_data.total_laps:
+		return -1.0
+
+	var total_time: float = 0.0
+
+	for lap in range(circuit_data.total_laps):
+		var index := (
+			lap * sections_per_lap
+			+ section_index - 1
+		)
+
+		var time: float = float(times[index])
+
+		if time <= 0.0 or not is_finite(time):
+			return -1.0
+
+		total_time += time
+
+	return total_time
 
 func format_time(time: float) -> String:
 	if time <= 0.0:

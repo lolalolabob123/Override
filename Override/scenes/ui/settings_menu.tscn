@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://h2n7xbf2x1s1"]
+
+[ext_resource type="Theme" uid="uid://bc33vjke4ca70" path="res://scenes/ui/override_ui_theme.tres" id="1_qwcqe"]
+[ext_resource type="Script" uid="uid://bvlmauhmu0sl6" path="res://scripts/settings_menu.gd" id="2_mhswj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwcqe"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20392157, 0.2627451, 0.30980393, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SettingsMenu" type="Control" unique_id=703223043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_qwcqe")
+script = ExtResource("2_mhswj")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1546781759]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05882353, 0.09803922, 0.13333334, 1)
+
+[node name="PageMargin" type="MarginContainer" parent="." unique_id=1956203594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="PageMargin" unique_id=1335031743]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="PageMargin/Content" unique_id=978562907]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="BackButton" type="Button" parent="PageMargin/Content/Header" unique_id=1501851088]
+custom_minimum_size = Vector2(140, 56)
+layout_mode = 2
+text = "BACK"
+
+[node name="PageTitle" type="Label" parent="PageMargin/Content/Header" unique_id=437638064]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "SETTINGS"
+
+[node name="Body" type="HBoxContainer" parent="PageMargin/Content" unique_id=1015943271]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="CategoryList" type="VBoxContainer" parent="PageMargin/Content/Body" unique_id=1374637390]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GameplayButton" type="Button" parent="PageMargin/Content/Body/CategoryList" unique_id=2050547846]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+text = "GAMEPLAY"
+
+[node name="ControlsButton" type="Button" parent="PageMargin/Content/Body/CategoryList" unique_id=10574316]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+text = "CONTROLS"
+
+[node name="DisplayButton" type="Button" parent="PageMargin/Content/Body/CategoryList" unique_id=165306746]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+text = "DISPLAY"
+
+[node name="AudioButton" type="Button" parent="PageMargin/Content/Body/CategoryList" unique_id=881257997]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+text = "AUDIO"
+
+[node name="SettingsPanel" type="PanelContainer" parent="PageMargin/Content/Body" unique_id=925013208]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_qwcqe")
+
+[node name="Margin" type="MarginContainer" parent="PageMargin/Content/Body/SettingsPanel" unique_id=427217680]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin" unique_id=2031711162]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CategoryTitle" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content" unique_id=647315400]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "CONTROLS"
+
+[node name="Separator" type="HSeparator" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content" unique_id=561145563]
+layout_mode = 2
+
+[node name="Pages" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content" unique_id=747660716]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ControlsPage" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages" unique_id=193732916]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SensitivityRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage" unique_id=15920645]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SensitivityLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/SensitivityRow" unique_id=325942089]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Mouse sensitivity"
+
+[node name="SensitivitySlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/SensitivityRow" unique_id=1909282637]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.25
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="SensitivityValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/SensitivityRow" unique_id=1892034057]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "1.00×"
+horizontal_alignment = 2
+
+[node name="InvertYRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage" unique_id=1168798199]
+layout_mode = 2
+
+[node name="InvertYLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/InvertYRow" unique_id=1398640117]
+layout_mode = 2
+
+[node name="InvertYToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/InvertYRow" unique_id=744298278]
+layout_mode = 2
+
+[node name="GameplayPage" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages" unique_id=1284255306]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FOVRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage" unique_id=1126444904]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="FOVLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage/FOVRow" unique_id=1705131937]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Field of view"
+
+[node name="FOVSlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage/FOVRow" unique_id=733483887]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 70.0
+max_value = 110.0
+value = 90.0
+
+[node name="FOVValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage/FOVRow" unique_id=112754448]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "90°"
+horizontal_alignment = 2
+
+[node name="Footer" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content" unique_id=2132883080]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StatusLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Footer" unique_id=1827026692]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResetButton" type="Button" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Footer" unique_id=753686321]
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+text = "RESET DEFAULTS"
+
+[node name="ApplyButton" type="Button" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Footer" unique_id=181769612]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "APPLY"
