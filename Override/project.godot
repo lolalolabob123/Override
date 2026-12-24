@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Override"
-run/main_scene="uid://dd7d2us0qt6mx"
+run/main_scene="uid://dvgq26omh2arp"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]

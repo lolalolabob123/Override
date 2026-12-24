@@ -9,12 +9,19 @@ const DEFAULT_CAMERA_EFFECTS_STRENGTH: float = 1.0
 const DEFAULT_MASTER_VOLUME: float = 1.0
 const DEFAULT_SFX_VOLUME: float = 1.0
 const DEFAULT_AMBIENCE_VOLUME: float = 1.0
+const DEFAULT_FPS_LIMIT: int = 0
+const FPS_LIMITS: Array[int] = [
+	30, 60, 90, 120, 144, 165, 240, 0
+]
+const DEFAULT_VSYNC: bool = true
 
 var mouse_sensitivity: float = DEFAULT_MOUSE_SENSITIVITY
 var field_of_view: float = DEFAULT_FOV
 var invert_y: bool = DEFAULT_INVERT_Y
 var master_volume: float = DEFAULT_MASTER_VOLUME
 var sfx_volume: float = DEFAULT_SFX_VOLUME
+var fps_limit: int = DEFAULT_FPS_LIMIT
+var vsync_enabled: bool = DEFAULT_VSYNC
 
 var camera_effects_strength: float = (
 	DEFAULT_CAMERA_EFFECTS_STRENGTH
@@ -27,6 +34,7 @@ var ambience_volume: float = (
 func _ready() -> void:
 	load_settings()
 	apply_audio_settings()
+	apply_display_settings()
 
 	print("SETTINGS LOADED | Sensitivity: ", mouse_sensitivity)
 
@@ -112,6 +120,25 @@ func load_settings() -> void:
 
 	if typeof(invert_value) == TYPE_BOOL:
 		invert_y = invert_value
+	
+	var fps_value: Variant = config.get_value(
+		"display",
+		"fps_limit",
+		DEFAULT_FPS_LIMIT
+	)
+
+	if typeof(fps_value) == TYPE_INT:
+		if FPS_LIMITS.has(fps_value):
+			fps_limit = int(fps_value)
+	
+	var vsync_value: Variant = config.get_value(
+		"display",
+		"vsync_enabled",
+		DEFAULT_VSYNC
+	)
+
+	if typeof(vsync_value) == TYPE_BOOL:
+		vsync_enabled = vsync_value
 
 func save_settings() -> Error:
 	var config := ConfigFile.new()
@@ -156,6 +183,18 @@ func save_settings() -> Error:
 		"audio",
 		"ambience_volume",
 		ambience_volume
+	)
+	
+	config.set_value(
+		"display",
+		"fps_limit",
+		fps_limit
+	)
+	
+	config.set_value(
+		"display",
+		"vsync_enabled",
+		vsync_enabled
 	)
 
 	return config.save(SAVE_PATH)
@@ -205,3 +244,15 @@ func apply_bus_volume(
 		bus_index,
 		volume <= 0.0
 	)
+
+func apply_display_settings() -> void:
+	Engine.max_fps = fps_limit
+
+	DisplayServer.window_set_vsync_mode(
+		DisplayServer.VSYNC_ENABLED
+		if vsync_enabled
+		else DisplayServer.VSYNC_DISABLED
+	)
+
+	print("FPS LIMIT | ", Engine.max_fps)
+	print("VSYNC ENABLED | ", vsync_enabled)

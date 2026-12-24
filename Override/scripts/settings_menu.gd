@@ -1,4 +1,5 @@
 extends Control
+signal back_requested
 
 @onready var content: VBoxContainer = (
 	$PageMargin/Content/Body/SettingsPanel/Margin/Content
@@ -120,6 +121,24 @@ extends Control
 	)
 )
 
+@onready var display_button: Button = (
+	category_list.get_node("DisplayButton")
+)
+
+@onready var display_page: VBoxContainer = (
+	content.get_node("Pages/DisplayPage")
+)
+
+@onready var fps_limit_option: OptionButton = (
+	display_page.get_node("FPSLimitRow/FPSLimitOption")
+)
+
+@onready var vsync_toggle: CheckButton = (
+	display_page.get_node("VSyncRow/VSyncToggle")
+)
+
+var opened_from_pause: bool = false
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -159,6 +178,7 @@ func _ready() -> void:
 				child != controls_button
 				and child != gameplay_button
 				and child != audio_button
+				and child != display_button
 			)
 
 	fov_slider.set_value_no_signal(
@@ -202,6 +222,19 @@ func _ready() -> void:
 	ambience_volume_slider.value_changed.connect(
 		_on_master_volume_changed
 	)
+	
+	vsync_toggle.set_pressed_no_signal(
+		SettingsManager.vsync_enabled
+	)
+
+	vsync_toggle.toggled.connect(
+		_on_vsync_toggled
+	)
+	
+	display_button.pressed.connect(_on_display_pressed)
+
+	setup_fps_options()
+	
 
 	refresh_controls()
 
@@ -234,6 +267,8 @@ func refresh_controls() -> void:
 		)
 		or invert_y_toggle.button_pressed
 			!= SettingsManager.invert_y
+		or vsync_toggle.button_pressed
+			!= SettingsManager.vsync_enabled
 		or not is_equal_approx(
 			fov_slider.value,
 			SettingsManager.field_of_view
@@ -254,7 +289,9 @@ func refresh_controls() -> void:
 			ambience_volume_slider.value,
 			SettingsManager.ambience_volume
 		)
-	)
+		or fps_limit_option.get_selected_id()
+			!= SettingsManager.fps_limit
+		)
 
 	apply_button.disabled = not has_changes
 	status_label.text = "Unsaved changes" if has_changes else ""
@@ -281,6 +318,17 @@ func _on_reset_pressed() -> void:
 
 		ambience_volume_slider.value = (
 			SettingsManager.DEFAULT_AMBIENCE_VOLUME
+		)
+	
+	elif display_page.visible:
+		fps_limit_option.select(
+			SettingsManager.FPS_LIMITS.find(
+				SettingsManager.DEFAULT_FPS_LIMIT
+			)
+		)
+
+		vsync_toggle.set_pressed_no_signal(
+			SettingsManager.DEFAULT_VSYNC
 		)
 
 	else:
@@ -323,6 +371,14 @@ func _on_apply_pressed() -> void:
 	var previous_ambience_volume: float = (
 		SettingsManager.ambience_volume
 	)
+	
+	var previous_fps_limit: int = (
+		SettingsManager.fps_limit
+	)
+	
+	var previous_vsync: bool = (
+		SettingsManager.vsync_enabled
+	)
 
 	SettingsManager.mouse_sensitivity = (
 		sensitivity_slider.value
@@ -347,6 +403,14 @@ func _on_apply_pressed() -> void:
 	SettingsManager.ambience_volume = (
 		ambience_volume_slider.value
 	)
+	
+	SettingsManager.fps_limit = (
+		fps_limit_option.get_selected_id()
+	)
+	
+	SettingsManager.vsync_enabled = (
+		vsync_toggle.button_pressed
+	)
 
 	var error := SettingsManager.save_settings()
 
@@ -365,6 +429,9 @@ func _on_apply_pressed() -> void:
 		SettingsManager.ambience_volume = (
 			previous_ambience_volume
 		)
+		
+		SettingsManager.fps_limit = previous_fps_limit
+		SettingsManager.vsync_enabled = previous_vsync
 
 		refresh_controls()
 
@@ -409,6 +476,10 @@ func _on_fov_changed(_value: float) -> void:
 
 
 func _on_back_pressed() -> void:
+	if opened_from_pause:
+		back_requested.emit()
+		return
+
 	get_tree().change_scene_to_file(
 		"res://scenes/ui/main_menu.tscn"
 	)
@@ -424,4 +495,36 @@ func _on_audio_pressed() -> void:
 
 
 func _on_master_volume_changed(_value: float) -> void:
+	refresh_controls()
+
+func setup_fps_options() -> void:
+	fps_limit_option.clear()
+
+	for limit in SettingsManager.FPS_LIMITS:
+		var option_text: String = (
+			"Unlimited" if limit == 0
+			else "%d FPS" % limit
+		)
+
+		fps_limit_option.add_item(option_text, limit)
+
+	fps_limit_option.select(
+		SettingsManager.FPS_LIMITS.find(
+			SettingsManager.fps_limit
+		)
+	)
+
+	fps_limit_option.item_selected.connect(
+		_on_fps_limit_changed
+	)
+
+
+func _on_fps_limit_changed(_index: int) -> void:
+	refresh_controls()
+
+
+func _on_display_pressed() -> void:
+	show_category(display_page, display_button)
+
+func _on_vsync_toggled(_enabled: bool) -> void:
 	refresh_controls()

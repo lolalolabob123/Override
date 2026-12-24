@@ -252,13 +252,9 @@ func _ready() -> void:
 	pulse_impact_audio.top_level = true
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			camera.fov = SettingsManager.field_of_view
 
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return

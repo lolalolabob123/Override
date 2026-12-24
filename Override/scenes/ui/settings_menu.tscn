@@ -306,6 +306,44 @@ theme_override_font_sizes/font_size = 22
 text = "100%"
 horizontal_alignment = 2
 
+[node name="DisplayPage" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages" unique_id=1182263798]
+layout_mode = 2
+
+[node name="FPSLimitRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=1059070473]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="FPSLimitLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/FPSLimitRow" unique_id=130045060]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Frame rate limit"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/FPSLimitRow" unique_id=115778720]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FPSLimitOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/FPSLimitRow" unique_id=672780591]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="VSyncRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=163861241]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="VSyncLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/VSyncRow" unique_id=108317848]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "VSync"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/VSyncRow" unique_id=1281108897]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSyncToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/VSyncRow" unique_id=301226059]
+layout_mode = 2
+button_pressed = true
+
 [node name="Footer" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content" unique_id=2132883080]
 layout_mode = 2
 theme_override_constants/separation = 16

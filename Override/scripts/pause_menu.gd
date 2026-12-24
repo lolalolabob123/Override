@@ -1,0 +1,107 @@
+extends CanvasLayer
+
+const SETTINGS_SCENE: PackedScene = preload(
+	"res://scenes/ui/settings_menu.tscn"
+)
+
+@onready var overlay: Control = $Overlay
+
+@onready var content: VBoxContainer = (
+	$Overlay/Center/Panel/Margin/Content
+)
+
+@onready var resume_button: Button = (
+	content.get_node("ResumeButton")
+)
+
+@onready var settings_button: Button = (
+	content.get_node("SettingsButton")
+)
+
+@onready var restart_button: Button = (
+	content.get_node("RestartButton")
+)
+
+@onready var main_menu_button: Button = (
+	content.get_node("MainMenuButton")
+)
+
+var previous_mouse_mode: Input.MouseMode
+var settings_menu = null
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+	overlay.hide()
+
+	resume_button.pressed.connect(resume_game)
+
+	settings_button.disabled = false
+	settings_button.pressed.connect(open_settings)
+	restart_button.disabled = true
+	main_menu_button.disabled = true
+	
+	print("PAUSE MENU READY | ", get_path())
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		print("PAUSE INPUT RECEIVED")
+
+		if is_instance_valid(settings_menu):
+			close_settings()
+
+		elif overlay.visible:
+			resume_game()
+
+		elif not get_tree().paused:
+			pause_game()
+
+		get_viewport().set_input_as_handled()
+
+func pause_game() -> void:
+	previous_mouse_mode = Input.mouse_mode
+
+	get_tree().paused = true
+
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	overlay.show()
+
+	resume_button.grab_focus()
+
+
+func resume_game() -> void:
+	overlay.hide()
+
+	get_tree().paused = false
+
+	Input.mouse_mode = previous_mouse_mode
+
+func open_settings() -> void:
+	if is_instance_valid(settings_menu):
+		return
+
+	settings_menu = SETTINGS_SCENE.instantiate()
+	settings_menu.opened_from_pause = true
+
+	settings_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	settings_menu.back_requested.connect(close_settings)
+
+	overlay.hide()
+
+	add_child(settings_menu)
+
+
+func close_settings() -> void:
+	if not is_instance_valid(settings_menu):
+		return
+
+	settings_menu.hide()
+	settings_menu.queue_free()
+	settings_menu = null
+
+	overlay.show()
+
+	settings_button.grab_focus()

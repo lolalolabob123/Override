@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://qcd3eqsuqm04"]
+
+[ext_resource type="Script" uid="uid://dsrnjypa7wg3o" path="res://scripts/pause_menu.gd" id="1_6tw0m"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=448497028]
+process_mode = 3
+layer = 20
+script = ExtResource("1_6tw0m")
+
+[node name="Overlay" type="Control" parent="." unique_id=1958020155]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DimBackground" type="ColorRect" parent="Overlay" unique_id=1138671594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0.09803922, 0.13333334, 0.8)
+
+[node name="Center" type="CenterContainer" parent="Overlay" unique_id=880779543]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay/Center" unique_id=331726570]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Overlay/Center/Panel" unique_id=1472554015]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="Overlay/Center/Panel/Margin" unique_id=646192385]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PauseTitle" type="Label" parent="Overlay/Center/Panel/Margin/Content" unique_id=1547774906]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Overlay/Center/Panel/Margin/Content" unique_id=2014547618]
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "RESUME"
+
+[node name="SettingsButton" type="Button" parent="Overlay/Center/Panel/Margin/Content" unique_id=641777427]
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SETTINGS"
+
+[node name="RestartButton" type="Button" parent="Overlay/Center/Panel/Margin/Content" unique_id=397179502]
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "RESTART RACE"
+
+[node name="MainMenuButton" type="Button" parent="Overlay/Center/Panel/Margin/Content" unique_id=295462751]
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "MAIN MENU"

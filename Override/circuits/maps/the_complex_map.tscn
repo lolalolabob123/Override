@@ -138,216 +138,216 @@ size = Vector3(8, 3, 6)
 [sub_resource type="BoxMesh" id="BoxMesh_xmwgy"]
 size = Vector3(6, 3, 6)
 
-[node name="CircuitMap" type="Node3D" unique_id=698007215]
+[node name="CircuitMap" type="Node3D" unique_id=1002747243]
 
-[node name="TunnelFloor" type="MeshInstance3D" parent="." unique_id=1196408052]
+[node name="TunnelFloor" type="MeshInstance3D" parent="." unique_id=964038718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 60)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_pyr8l")
 metadata/source_groups = Array[StringName]([&"01 — Launch", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="LaunchRamp" type="MeshInstance3D" parent="." unique_id=940920058]
+[node name="LaunchRamp" type="MeshInstance3D" parent="." unique_id=1707293414]
 transform = Transform3D(1, 0, 0, 0, 0.95105654, 0.309017, 0, -0.309017, 0.95105654, 0, 22.823, 11.235)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_1io2p")
 metadata/source_groups = Array[StringName]([&"01 — Launch", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="LaunchPlatform" type="MeshInstance3D" parent="." unique_id=108571941]
+[node name="LaunchPlatform" type="MeshInstance3D" parent="." unique_id=1021051636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.639, -15.042)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_gnhwt")
 metadata/source_groups = Array[StringName]([&"01 — Launch", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="LandingPlatform02" type="MeshInstance3D" parent="." unique_id=1639347043]
+[node name="LandingPlatform02" type="MeshInstance3D" parent="." unique_id=864280913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 31, -112)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_tapgi")
 metadata/source_groups = Array[StringName]([&"02 — Ascent", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="ConvergencePlatform" type="MeshInstance3D" parent="." unique_id=1902918074]
+[node name="ConvergencePlatform" type="MeshInstance3D" parent="." unique_id=17868564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 18, -184.177)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_mmc7c")
 metadata/source_groups = Array[StringName]([&"03 — Processing", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="CheckpointExit" type="MeshInstance3D" parent="." unique_id=866003579]
+[node name="CheckpointExit" type="MeshInstance3D" parent="." unique_id=1618818427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 18, -184.177)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_ty5bb")
 metadata/source_groups = Array[StringName]([&"03 — Processing", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="ProcessingMainTrack" type="MeshInstance3D" parent="." unique_id=50870502]
+[node name="ProcessingMainTrack" type="MeshInstance3D" parent="." unique_id=1999150070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, -65)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("ArrayMesh_bpxli")
 metadata/source_groups = Array[StringName]([&"03 — Processing", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="DescentMainTrack" type="MeshInstance3D" parent="." unique_id=1600277842]
+[node name="DescentMainTrack" type="MeshInstance3D" parent="." unique_id=1664221008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 19, -184.177)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("ArrayMesh_ct3ts")
 metadata/source_groups = Array[StringName]([&"04 — Descent", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="CrossingEntrance" type="MeshInstance3D" parent="." unique_id=1614103637]
+[node name="CrossingEntrance" type="MeshInstance3D" parent="." unique_id=1866343031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 4.364, 15)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_otl6r")
 metadata/source_groups = Array[StringName]([&"05 — Transformation", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="CrossingExit" type="MeshInstance3D" parent="." unique_id=802818113]
+[node name="CrossingExit" type="MeshInstance3D" parent="." unique_id=773840517]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 4.364, 141.968)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_onn4x")
 metadata/source_groups = Array[StringName]([&"05 — Transformation", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="CrossingBypassTrack" type="MeshInstance3D" parent="." unique_id=924674133]
+[node name="CrossingBypassTrack" type="MeshInstance3D" parent="." unique_id=1608069999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 5.364, 27.2)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("ArrayMesh_ay5q3")
 metadata/source_groups = Array[StringName]([&"05 — Transformation", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="TransformationApproachTrack" type="MeshInstance3D" parent="." unique_id=2054888100]
+[node name="TransformationApproachTrack" type="MeshInstance3D" parent="." unique_id=1362311832]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.2, 5.364, -49.39)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("ArrayMesh_6syuh")
 metadata/source_groups = Array[StringName]([&"05 — Transformation", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="TransformationExit" type="MeshInstance3D" parent="." unique_id=400426458]
+[node name="TransformationExit" type="MeshInstance3D" parent="." unique_id=67153033]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 4.364, 166.168)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("BoxMesh_4fmg4")
 metadata/source_groups = Array[StringName]([&"05 — Transformation", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="AscentMainTrack" type="MeshInstance3D" parent="." unique_id=123584660]
+[node name="AscentMainTrack" type="MeshInstance3D" parent="." unique_id=697219120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 5.364, 178.368)
 material_override = SubResource("StandardMaterial3D_0qm6y")
 mesh = SubResource("ArrayMesh_0ogmt")
 metadata/source_groups = Array[StringName]([&"06 — Final Ascent", &"circuit_map_main", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_main"
 
-[node name="RecoveryPlatform01" type="MeshInstance3D" parent="." unique_id=2110739637]
+[node name="RecoveryPlatform01" type="MeshInstance3D" parent="." unique_id=499934096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -73)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("BoxMesh_h6px6")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"02 — Ascent", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="DescentTechnicalTrack" type="MeshInstance3D" parent="." unique_id=529444606]
+[node name="DescentTechnicalTrack" type="MeshInstance3D" parent="." unique_id=1466046909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 14.49, -148.5)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("ArrayMesh_kj1qd")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"04 — Descent", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="MaintenanceEntry" type="MeshInstance3D" parent="." unique_id=1870959632]
+[node name="MaintenanceEntry" type="MeshInstance3D" parent="." unique_id=388463179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.364, 15)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("BoxMesh_vgqwi")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"05 — Transformation", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="MaintenanceControlPlatform" type="MeshInstance3D" parent="." unique_id=1837442798]
+[node name="MaintenanceControlPlatform" type="MeshInstance3D" parent="." unique_id=2124563705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 15, 43)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("BoxMesh_c6d0j")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"05 — Transformation", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="MaintenanceDeparture" type="MeshInstance3D" parent="." unique_id=1357147235]
+[node name="MaintenanceDeparture" type="MeshInstance3D" parent="." unique_id=1418072532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 15, 60)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("BoxMesh_d8ugs")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"05 — Transformation", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="MaintenanceDescent" type="MeshInstance3D" parent="." unique_id=552419271]
+[node name="MaintenanceDescent" type="MeshInstance3D" parent="." unique_id=345981142]
 transform = Transform3D(1, 0, 0, 0, 0.96547264, -0.2605045, 0, 0.2605045, 0.96547264, -24, 9.716, 84.489)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("BoxMesh_rui11")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"05 — Transformation", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="MaintenanceTurn01" type="MeshInstance3D" parent="." unique_id=1863897519]
+[node name="MaintenanceTurn01" type="MeshInstance3D" parent="." unique_id=321286623]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, -18.822, 4.364, 112.71)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("BoxMesh_c2jbv")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"05 — Transformation", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="MaintenanceTurn02" type="MeshInstance3D" parent="." unique_id=863613232]
+[node name="MaintenanceTurn02" type="MeshInstance3D" parent="." unique_id=850115648]
 transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, -5.162, 4.364, 126.37)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("BoxMesh_a6rcp")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"05 — Transformation", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="MaintenanceMerge" type="MeshInstance3D" parent="." unique_id=1372353888]
+[node name="MaintenanceMerge" type="MeshInstance3D" parent="." unique_id=1001850282]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 8.498, 4.364, 140.04)
 material_override = SubResource("StandardMaterial3D_v71go")
 mesh = SubResource("BoxMesh_0yg1a")
 metadata/source_groups = Array[StringName]([&"circuit_map_alternative", &"05 — Transformation", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_alternative"
 
-[node name="SuspendedAnchor01" type="MeshInstance3D" parent="." unique_id=120444500]
+[node name="SuspendedAnchor01" type="MeshInstance3D" parent="." unique_id=1145391098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, -42)
 material_override = SubResource("StandardMaterial3D_e3inh")
 mesh = SubResource("BoxMesh_70ucv")
 metadata/source_groups = Array[StringName]([&"circuit_map_grapple", &"02 — Ascent", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_grapple"
 
-[node name="SuspendedAnchor02" type="MeshInstance3D" parent="." unique_id=1442419160]
+[node name="SuspendedAnchor02" type="MeshInstance3D" parent="." unique_id=727412321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 40, -65)
 material_override = SubResource("StandardMaterial3D_e3inh")
 mesh = SubResource("BoxMesh_mefuc")
 metadata/source_groups = Array[StringName]([&"circuit_map_grapple", &"02 — Ascent", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_grapple"
 
-[node name="ShortcutAnchor01" type="MeshInstance3D" parent="." unique_id=1821287921]
+[node name="ShortcutAnchor01" type="MeshInstance3D" parent="." unique_id=1881955442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 40, -148)
 material_override = SubResource("StandardMaterial3D_e3inh")
 mesh = SubResource("BoxMesh_w63k0")
 metadata/source_groups = Array[StringName]([&"circuit_map_grapple", &"03 — Processing", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_grapple"
 
-[node name="ShortcutAnchor02" type="MeshInstance3D" parent="." unique_id=1974116596]
+[node name="ShortcutAnchor02" type="MeshInstance3D" parent="." unique_id=420971862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 32, -170)
 material_override = SubResource("StandardMaterial3D_e3inh")
 mesh = SubResource("BoxMesh_s4w54")
 metadata/source_groups = Array[StringName]([&"circuit_map_grapple", &"03 — Processing", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_grapple"
 
-[node name="MaintenanceControlAnchor" type="MeshInstance3D" parent="." unique_id=78006608]
+[node name="MaintenanceControlAnchor" type="MeshInstance3D" parent="." unique_id=1418937688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 25, 26)
 material_override = SubResource("StandardMaterial3D_e3inh")
 mesh = SubResource("BoxMesh_xmwgy")
 metadata/source_groups = Array[StringName]([&"circuit_map_grapple", &"05 — Transformation", &"_picking_viewports", &"_viewports"])
 metadata/map_category = "circuit_map_grapple"
 
-[node name="StartFinishGate" type="Marker3D" parent="." unique_id=1774724093]
+[node name="StartFinishGate" type="Marker3D" parent="." unique_id=427496909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.5, 75)
 metadata/gate_index = 0
 
-[node name="Checkpoint01" type="Marker3D" parent="." unique_id=2096428764]
+[node name="Checkpoint01" type="Marker3D" parent="." unique_id=939727767]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 101, 23, -184.177)
 metadata/gate_index = 1
 
-[node name="Checkpoint02" type="Marker3D" parent="." unique_id=717415635]
+[node name="Checkpoint02" type="Marker3D" parent="." unique_id=1424857915]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 94, 9.364, -49.39)
 metadata/gate_index = 2
 
-[node name="Checkpoint03" type="Marker3D" parent="." unique_id=1982230809]
+[node name="Checkpoint03" type="Marker3D" parent="." unique_id=320753429]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.88, 9.364, 163)
 metadata/gate_index = 3
