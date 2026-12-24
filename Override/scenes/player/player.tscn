@@ -51,36 +51,44 @@ collide_with_areas = true
 [node name="SlideAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1898022240]
 stream = ExtResource("2_dovo2")
 volume_db = -12.0
+bus = &"SFX"
 
 [node name="WindAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1591622850]
 stream = ExtResource("3_gmlin")
 volume_db = -60.0
+bus = &"Ambience"
 
 [node name="GrappleAttachAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=571619610]
 stream = ExtResource("4_lvxji")
 volume_db = -6.0
+bus = &"SFX"
 
 [node name="GrappleTensionAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1442582678]
 stream = ExtResource("5_p47bc")
 volume_db = -6.0
+bus = &"SFX"
 
 [node name="GrappleReleaseAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=244864344]
 stream = ExtResource("6_75vfm")
 volume_db = -3.0
+bus = &"SFX"
 
 [node name="PulseFireAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=1233907860]
 stream = ExtResource("7_0owmy")
 volume_db = -6.0
+bus = &"SFX"
 
 [node name="PulseImpactAudio" type="AudioStreamPlayer3D" parent="MovementAudio" unique_id=1702583290]
 stream = ExtResource("8_qek5x")
 volume_db = -3.0
 unit_size = 15.0
 max_distance = 120.0
+bus = &"SFX"
 
 [node name="PulseSwitchAudio" type="AudioStreamPlayer" parent="MovementAudio" unique_id=635732014]
 stream = ExtResource("9_5gtgg")
 volume_db = -6.0
+bus = &"SFX"
 
 [node name="StandCheck" type="ShapeCast3D" parent="." unique_id=1067752017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)

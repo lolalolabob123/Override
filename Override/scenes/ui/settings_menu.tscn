@@ -198,6 +198,114 @@ theme_override_font_sizes/font_size = 22
 text = "90°"
 horizontal_alignment = 2
 
+[node name="CameraEffectsRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage" unique_id=432193899]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CameraEffectsLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage/CameraEffectsRow" unique_id=104223718]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Camera effects strength"
+
+[node name="CameraEffectsSlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage/CameraEffectsRow" unique_id=298005103]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="CameraEffectsValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage/CameraEffectsRow" unique_id=495410657]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="AudioPage" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages" unique_id=122662617]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MasterVolumeRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage" unique_id=177176444]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="MasterVolumeLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/MasterVolumeRow" unique_id=1387371727]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Master volume"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/MasterVolumeRow" unique_id=1386127250]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MasterVolumeValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/MasterVolumeRow" unique_id=502977218]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SFXVolumeRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage" unique_id=977156560]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SFXVolumeLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/SFXVolumeRow" unique_id=99308596]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Sound effects volume"
+
+[node name="SFXVolumeSlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/SFXVolumeRow" unique_id=509523816]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFXVolumeValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/SFXVolumeRow" unique_id=855761647]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="AmbienceVolumeRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage" unique_id=1464645538]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="AmbienceVolumeLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/AmbienceVolumeRow" unique_id=556242053]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Ambience volume"
+
+[node name="AmbienceVolumeSlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/AmbienceVolumeRow" unique_id=724886736]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="AmbienceVolumeValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AudioPage/AmbienceVolumeRow" unique_id=784009834]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
 [node name="Footer" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content" unique_id=2132883080]
 layout_mode = 2
 theme_override_constants/separation = 16

@@ -760,19 +760,30 @@ func update_camera_effects(delta: float) -> void:
 		else standing_camera_height
 	)
 
+	var effects_strength: float = (
+		SettingsManager.camera_effects_strength
+	)
+
 	var target_fov: float = SettingsManager.field_of_view
 
 	if is_sliding:
-		target_fov += sliding_fov - normal_fov
-	
+		target_fov += (
+			(sliding_fov - normal_fov) * effects_strength
+		)
+
 	if is_grappling:
-		target_fov += grapple_fov_bonus
+		target_fov += (
+			grapple_fov_bonus * effects_strength
+		)
 
 	if grapple_attach_pull_remaining > 0.0:
-		target_fov += grapple_attach_fov_bonus
+		target_fov += (
+			grapple_attach_fov_bonus * effects_strength
+		)
 
 	var target_tilt: float = (
-		deg_to_rad(slide_camera_tilt) if is_sliding
+		deg_to_rad(slide_camera_tilt) * effects_strength
+		if is_sliding
 		else 0.0
 	)
 
