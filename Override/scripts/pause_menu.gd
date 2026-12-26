@@ -4,6 +4,8 @@ const SETTINGS_SCENE: PackedScene = preload(
 	"res://scenes/ui/settings_menu.tscn"
 )
 
+@export var race_manager: Node
+
 @onready var overlay: Control = $Overlay
 
 @onready var content: VBoxContainer = (
@@ -38,8 +40,14 @@ func _ready() -> void:
 
 	settings_button.disabled = false
 	settings_button.pressed.connect(open_settings)
-	restart_button.disabled = true
-	main_menu_button.disabled = true
+	restart_button.disabled = not is_instance_valid(
+		race_manager
+	)
+
+	restart_button.pressed.connect(restart_race)
+
+	main_menu_button.disabled = false
+	main_menu_button.pressed.connect(return_to_main_menu)
 	
 	print("PAUSE MENU READY | ", get_path())
 
@@ -105,3 +113,27 @@ func close_settings() -> void:
 	overlay.show()
 
 	settings_button.grab_focus()
+
+func restart_race() -> void:
+	if not is_instance_valid(race_manager):
+		push_error("RaceManager has not been assigned.")
+		return
+
+	resume_game()
+
+	race_manager.reset_race()
+
+func return_to_main_menu() -> void:
+	var tree := get_tree()
+
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	tree.paused = false
+
+	var error := tree.change_scene_to_file(
+		"res://scenes/ui/main_menu.tscn"
+	)
+
+	if error != OK:
+		tree.paused = true
+		push_error("Unable to load main menu.")

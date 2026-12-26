@@ -26,6 +26,10 @@ func _ready() -> void:
 	export_circuit_map()
 
 func export_circuit_map() -> void:
+	if output_path.get_extension().to_lower() != "tscn":
+		push_error("Circuit map output must be a .tscn file.")
+		return
+	
 	print(
 		"EXPORT SOURCE | ",
 		get_tree().current_scene.scene_file_path

@@ -29,6 +29,10 @@ func _ready() -> void:
 
 
 func capture_preview() -> void:
+	if output_path.get_extension().to_lower() != "png":
+		push_error("Preview output must be a .png file.")
+		return
+	
 	var viewport := SubViewport.new()
 
 	viewport.size = IMAGE_SIZE

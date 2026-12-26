@@ -443,6 +443,13 @@ func _on_apply_pressed() -> void:
 	refresh_controls()
 
 	status_label.text = "Settings saved."
+	
+	SettingsManager.apply_audio_settings()
+	SettingsManager.apply_display_settings()
+
+	refresh_controls()
+
+	status_label.text = "Settings saved."
 
 
 func _on_controls_pressed() -> void:
