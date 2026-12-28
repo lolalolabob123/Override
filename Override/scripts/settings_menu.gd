@@ -1,4 +1,5 @@
 extends Control
+
 signal back_requested
 
 @onready var content: VBoxContainer = (
@@ -137,7 +138,12 @@ signal back_requested
 	display_page.get_node("VSyncRow/VSyncToggle")
 )
 
+@onready var window_mode_option: OptionButton = (
+	display_page.get_node("WindowModeRow/WindowModeOption")
+)
+
 var opened_from_pause: bool = false
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -161,7 +167,7 @@ func _ready() -> void:
 	gameplay_button.pressed.connect(
 		_on_gameplay_pressed
 	)
-	
+
 	audio_button.pressed.connect(_on_audio_pressed)
 
 	master_volume_slider.set_value_no_signal(
@@ -190,7 +196,7 @@ func _ready() -> void:
 	)
 
 	show_category(controls_page, controls_button)
-	
+
 	invert_y_toggle.set_pressed_no_signal(
 		SettingsManager.invert_y
 	)
@@ -198,7 +204,7 @@ func _ready() -> void:
 	invert_y_toggle.toggled.connect(
 		_on_invert_y_toggled
 	)
-	
+
 	camera_effects_slider.set_value_no_signal(
 		SettingsManager.camera_effects_strength
 	)
@@ -206,7 +212,7 @@ func _ready() -> void:
 	camera_effects_slider.value_changed.connect(
 		_on_camera_effects_changed
 	)
-	
+
 	sfx_volume_slider.set_value_no_signal(
 		SettingsManager.sfx_volume
 	)
@@ -222,7 +228,7 @@ func _ready() -> void:
 	ambience_volume_slider.value_changed.connect(
 		_on_master_volume_changed
 	)
-	
+
 	vsync_toggle.set_pressed_no_signal(
 		SettingsManager.vsync_enabled
 	)
@@ -230,12 +236,11 @@ func _ready() -> void:
 	vsync_toggle.toggled.connect(
 		_on_vsync_toggled
 	)
-	
+
 	display_button.pressed.connect(_on_display_pressed)
 
 	setup_fps_options()
-	
-
+	setup_window_mode_options()
 	refresh_controls()
 
 
@@ -291,10 +296,13 @@ func refresh_controls() -> void:
 		)
 		or fps_limit_option.get_selected_id()
 			!= SettingsManager.fps_limit
-		)
+		or window_mode_option.get_selected_id()
+			!= SettingsManager.window_mode
+	)
 
 	apply_button.disabled = not has_changes
 	status_label.text = "Unsaved changes" if has_changes else ""
+
 
 func _on_sensitivity_changed(_value: float) -> void:
 	refresh_controls()
@@ -302,27 +310,27 @@ func _on_sensitivity_changed(_value: float) -> void:
 
 func _on_reset_pressed() -> void:
 	if gameplay_page.visible:
-		fov_slider.value = SettingsManager.DEFAULT_FOV
-		camera_effects_slider.value = (
+		fov_slider.set_value_no_signal(SettingsManager.DEFAULT_FOV)
+		camera_effects_slider.set_value_no_signal(
 			SettingsManager.DEFAULT_CAMERA_EFFECTS_STRENGTH
 		)
-	
+
 	elif audio_page.visible:
-		master_volume_slider.value = (
+		master_volume_slider.set_value_no_signal(
 			SettingsManager.DEFAULT_MASTER_VOLUME
 		)
 
-		sfx_volume_slider.value = (
+		sfx_volume_slider.set_value_no_signal(
 			SettingsManager.DEFAULT_SFX_VOLUME
 		)
 
-		ambience_volume_slider.value = (
+		ambience_volume_slider.set_value_no_signal(
 			SettingsManager.DEFAULT_AMBIENCE_VOLUME
 		)
-	
+
 	elif display_page.visible:
 		fps_limit_option.select(
-			SettingsManager.FPS_LIMITS.find(
+			fps_limit_option.get_item_index(
 				SettingsManager.DEFAULT_FPS_LIMIT
 			)
 		)
@@ -331,8 +339,14 @@ func _on_reset_pressed() -> void:
 			SettingsManager.DEFAULT_VSYNC
 		)
 
+		window_mode_option.select(
+			window_mode_option.get_item_index(
+				SettingsManager.DEFAULT_WINDOW_MODE
+			)
+		)
+
 	else:
-		sensitivity_slider.value = (
+		sensitivity_slider.set_value_no_signal(
 			SettingsManager.DEFAULT_MOUSE_SENSITIVITY
 		)
 
@@ -355,15 +369,15 @@ func _on_apply_pressed() -> void:
 	var previous_fov: float = (
 		SettingsManager.field_of_view
 	)
-	
+
 	var previous_camera_effects: float = (
 		SettingsManager.camera_effects_strength
 	)
-	
+
 	var previous_master_volume: float = (
 		SettingsManager.master_volume
 	)
-	
+
 	var previous_sfx_volume: float = (
 		SettingsManager.sfx_volume
 	)
@@ -371,13 +385,17 @@ func _on_apply_pressed() -> void:
 	var previous_ambience_volume: float = (
 		SettingsManager.ambience_volume
 	)
-	
+
 	var previous_fps_limit: int = (
 		SettingsManager.fps_limit
 	)
-	
+
 	var previous_vsync: bool = (
 		SettingsManager.vsync_enabled
+	)
+
+	var previous_window_mode: int = (
+		SettingsManager.window_mode
 	)
 
 	SettingsManager.mouse_sensitivity = (
@@ -389,27 +407,31 @@ func _on_apply_pressed() -> void:
 	)
 
 	SettingsManager.field_of_view = fov_slider.value
-	
+
 	SettingsManager.camera_effects_strength = (
 		camera_effects_slider.value
 	)
-	
+
 	SettingsManager.master_volume = (
 		master_volume_slider.value
 	)
-	
+
 	SettingsManager.sfx_volume = sfx_volume_slider.value
 
 	SettingsManager.ambience_volume = (
 		ambience_volume_slider.value
 	)
-	
+
 	SettingsManager.fps_limit = (
 		fps_limit_option.get_selected_id()
 	)
-	
+
 	SettingsManager.vsync_enabled = (
 		vsync_toggle.button_pressed
+	)
+
+	SettingsManager.window_mode = (
+		window_mode_option.get_selected_id()
 	)
 
 	var error := SettingsManager.save_settings()
@@ -429,21 +451,16 @@ func _on_apply_pressed() -> void:
 		SettingsManager.ambience_volume = (
 			previous_ambience_volume
 		)
-		
+
 		SettingsManager.fps_limit = previous_fps_limit
 		SettingsManager.vsync_enabled = previous_vsync
+		SettingsManager.window_mode = previous_window_mode
 
 		refresh_controls()
 
 		status_label.text = "Unable to save settings."
 		return
 
-	SettingsManager.apply_audio_settings()
-
-	refresh_controls()
-
-	status_label.text = "Settings saved."
-	
 	SettingsManager.apply_audio_settings()
 	SettingsManager.apply_display_settings()
 
@@ -478,6 +495,7 @@ func show_category(
 
 	category_title.text = selected_button.text
 
+
 func _on_fov_changed(_value: float) -> void:
 	refresh_controls()
 
@@ -491,11 +509,14 @@ func _on_back_pressed() -> void:
 		"res://scenes/ui/main_menu.tscn"
 	)
 
+
 func _on_invert_y_toggled(_enabled: bool) -> void:
 	refresh_controls()
 
+
 func _on_camera_effects_changed(_value: float) -> void:
 	refresh_controls()
+
 
 func _on_audio_pressed() -> void:
 	show_category(audio_page, audio_button)
@@ -503,6 +524,7 @@ func _on_audio_pressed() -> void:
 
 func _on_master_volume_changed(_value: float) -> void:
 	refresh_controls()
+
 
 func setup_fps_options() -> void:
 	fps_limit_option.clear()
@@ -515,11 +537,16 @@ func setup_fps_options() -> void:
 
 		fps_limit_option.add_item(option_text, limit)
 
-	fps_limit_option.select(
-		SettingsManager.FPS_LIMITS.find(
-			SettingsManager.fps_limit
-		)
+	var selected_index := fps_limit_option.get_item_index(
+		SettingsManager.fps_limit
 	)
+
+	if selected_index < 0:
+		selected_index = fps_limit_option.get_item_index(
+			SettingsManager.DEFAULT_FPS_LIMIT
+		)
+
+	fps_limit_option.select(selected_index)
 
 	fps_limit_option.item_selected.connect(
 		_on_fps_limit_changed
@@ -533,5 +560,44 @@ func _on_fps_limit_changed(_index: int) -> void:
 func _on_display_pressed() -> void:
 	show_category(display_page, display_button)
 
+
 func _on_vsync_toggled(_enabled: bool) -> void:
+	refresh_controls()
+
+
+func setup_window_mode_options() -> void:
+	window_mode_option.clear()
+
+	window_mode_option.add_item(
+		"Windowed",
+		DisplayServer.WINDOW_MODE_WINDOWED
+	)
+
+	window_mode_option.add_item(
+		"Borderless fullscreen",
+		DisplayServer.WINDOW_MODE_FULLSCREEN
+	)
+
+	window_mode_option.add_item(
+		"Exclusive fullscreen",
+		DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	)
+
+	var selected_index := window_mode_option.get_item_index(
+		SettingsManager.window_mode
+	)
+
+	if selected_index < 0:
+		selected_index = window_mode_option.get_item_index(
+			SettingsManager.DEFAULT_WINDOW_MODE
+		)
+
+	window_mode_option.select(selected_index)
+
+	window_mode_option.item_selected.connect(
+		_on_window_mode_changed
+	)
+
+
+func _on_window_mode_changed(_index: int) -> void:
 	refresh_controls()

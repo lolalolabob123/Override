@@ -266,7 +266,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		rotate_y(-event.relative.x * effective_sensitivity)
 
-		head.rotate_x(-event.relative.y * effective_sensitivity)
+		var vertical_input: float = (
+			-event.relative.y * effective_sensitivity
+		)
+
+		if SettingsManager.invert_y:
+			vertical_input *= -1.0
+
+		head.rotate_x(vertical_input)
 
 		head.rotation.x = clampf(
 			head.rotation.x,

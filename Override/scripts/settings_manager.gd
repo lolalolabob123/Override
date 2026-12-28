@@ -14,6 +14,15 @@ const FPS_LIMITS: Array[int] = [
 	30, 60, 90, 120, 144, 165, 240, 0
 ]
 const DEFAULT_VSYNC: bool = true
+const DEFAULT_WINDOW_MODE: int = (
+	DisplayServer.WINDOW_MODE_WINDOWED
+)
+
+const WINDOW_MODES: Array[int] = [
+	DisplayServer.WINDOW_MODE_WINDOWED,
+	DisplayServer.WINDOW_MODE_FULLSCREEN,
+	DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+]
 
 var mouse_sensitivity: float = DEFAULT_MOUSE_SENSITIVITY
 var field_of_view: float = DEFAULT_FOV
@@ -26,10 +35,10 @@ var vsync_enabled: bool = DEFAULT_VSYNC
 var camera_effects_strength: float = (
 	DEFAULT_CAMERA_EFFECTS_STRENGTH
 )
-
 var ambience_volume: float = (
 	DEFAULT_AMBIENCE_VOLUME
 )
+var window_mode: int = DEFAULT_WINDOW_MODE
 
 func _ready() -> void:
 	load_settings()
@@ -139,6 +148,16 @@ func load_settings() -> void:
 
 	if typeof(vsync_value) == TYPE_BOOL:
 		vsync_enabled = vsync_value
+	
+	var mode_value: Variant = config.get_value(
+		"display",
+		"window_mode",
+		DEFAULT_WINDOW_MODE
+	)
+
+	if typeof(mode_value) == TYPE_INT:
+		if WINDOW_MODES.has(mode_value):
+			window_mode = int(mode_value)
 
 func save_settings() -> Error:
 	var config := ConfigFile.new()
@@ -196,7 +215,13 @@ func save_settings() -> Error:
 		"vsync_enabled",
 		vsync_enabled
 	)
-
+	
+	config.set_value(
+		"display",
+		"window_mode",
+		window_mode
+	)
+	
 	return config.save(SAVE_PATH)
 
 func apply_audio_settings() -> void:
@@ -246,6 +271,8 @@ func apply_bus_volume(
 	)
 
 func apply_display_settings() -> void:
+	apply_window_mode()
+	
 	Engine.max_fps = fps_limit
 
 	DisplayServer.window_set_vsync_mode(
@@ -256,3 +283,23 @@ func apply_display_settings() -> void:
 
 	print("FPS LIMIT | ", Engine.max_fps)
 	print("VSYNC ENABLED | ", vsync_enabled)
+
+func apply_window_mode() -> void:
+	if DisplayServer.window_get_mode() == window_mode:
+		return
+
+	match window_mode:
+		DisplayServer.WINDOW_MODE_WINDOWED:
+			DisplayServer.window_set_mode(
+				DisplayServer.WINDOW_MODE_WINDOWED
+			)
+
+		DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(
+				DisplayServer.WINDOW_MODE_FULLSCREEN
+			)
+
+		DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+			DisplayServer.window_set_mode(
+				DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+			)

@@ -2085,7 +2085,6 @@ shape = SubResource("BoxShape3D_3otb5")
 
 [node name="CircuitPreviewCapture" parent="." unique_id=642469060 instance=ExtResource("57_mn73w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 23, -30)
-capture_on_start = true
 output_path = "res://assets/ui/circuit_previews/the_complex_preview.png"
 
 [node name="CircuitMapExporter" parent="." unique_id=457694359 instance=ExtResource("58_mbodm")]

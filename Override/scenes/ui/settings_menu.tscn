@@ -163,6 +163,7 @@ layout_mode = 2
 
 [node name="InvertYLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/InvertYRow" unique_id=1398640117]
 layout_mode = 2
+text = "Invert Y"
 
 [node name="InvertYToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/InvertYRow" unique_id=744298278]
 layout_mode = 2
@@ -343,6 +344,24 @@ size_flags_horizontal = 3
 [node name="VSyncToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/VSyncRow" unique_id=301226059]
 layout_mode = 2
 button_pressed = true
+
+[node name="WindowModeRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=549064778]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="WindowModeLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/WindowModeRow" unique_id=587299277]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Window mode"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/WindowModeRow" unique_id=9563168]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WindowModeOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/WindowModeRow" unique_id=2124338970]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
 
 [node name="Footer" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content" unique_id=2132883080]
 layout_mode = 2
