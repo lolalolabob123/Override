@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://b8gqshlktdgje" path="res://scripts/level_select.gd" id="2_ccmqc"]
 [ext_resource type="Resource" uid="uid://ykfavag1dds4" path="res://circuits/the_complex.tres" id="3_swyxg"]
 [ext_resource type="Script" uid="uid://dkyqlfur2mxhp" path="res://scripts/circuit_data.gd" id="4_8yp2s"]
-[ext_resource type="Resource" uid="uid://pg0n2egnjx1u" path="res://circuits/menu_test.tres" id="5_8yp2s"]
 [ext_resource type="PackedScene" uid="uid://dlbkhdfytv1p6" path="res://scenes/ui/circuit_overview.tscn" id="5_swyxg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l8mc"]
@@ -35,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_x15a5")
 script = ExtResource("2_ccmqc")
-circuits = Array[ExtResource("4_8yp2s")]([ExtResource("3_swyxg"), ExtResource("5_8yp2s"), ExtResource("5_8yp2s"), ExtResource("5_8yp2s"), ExtResource("5_8yp2s"), ExtResource("5_8yp2s"), ExtResource("5_8yp2s"), ExtResource("5_8yp2s")])
+circuits = Array[ExtResource("4_8yp2s")]([ExtResource("3_swyxg")])
 
 [node name="Background" type="ColorRect" parent="." unique_id=938265531]
 layout_mode = 1

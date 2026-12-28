@@ -264,10 +264,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			mouse_sensitivity * SettingsManager.mouse_sensitivity
 		)
 
-		rotate_y(-event.relative.x * effective_sensitivity)
+		rotate_y(
+			-event.screen_relative.x * effective_sensitivity
+		)
 
 		var vertical_input: float = (
-			-event.relative.y * effective_sensitivity
+			-event.screen_relative.y * effective_sensitivity
 		)
 
 		if SettingsManager.invert_y:
