@@ -24,6 +24,93 @@ const WINDOW_MODES: Array[int] = [
 	DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 ]
 
+const DEFAULT_WINDOW_RESOLUTION: Vector2i = Vector2i(1600, 900)
+
+const WINDOW_RESOLUTIONS: Array[Vector2i] = [
+	Vector2i(1280, 720),
+	Vector2i(1600, 900),
+	Vector2i(1680, 1050),
+	Vector2i(1920, 1080),
+	Vector2i(2560, 1440),
+	Vector2i(3840, 2160)
+]
+
+const DEFAULT_RENDER_SCALE: int = 100
+const RENDER_SCALES: Array[int] = [100, 85, 75, 67, 50]
+
+# These are persistent menu IDs, independent of Godot's renderer enums.
+enum AntiAliasingMode {
+	OFF = 0,
+	FXAA = 1,
+	SMAA = 2,
+	MSAA_2X = 3,
+	MSAA_4X = 4,
+	TAA = 5
+}
+
+# Preserve the project's existing MSAA 4x setting.
+const DEFAULT_ANTI_ALIASING: int = AntiAliasingMode.MSAA_4X
+
+const ANTI_ALIASING_OPTIONS: Dictionary[int, String] = {
+	AntiAliasingMode.OFF: "Off",
+	AntiAliasingMode.FXAA: "FXAA",
+	AntiAliasingMode.SMAA: "SMAA",
+	AntiAliasingMode.MSAA_2X: "MSAA 2×",
+	AntiAliasingMode.MSAA_4X: "MSAA 4×",
+	AntiAliasingMode.TAA: "TAA"
+}
+
+enum ShadowQualityLevel {
+	LOW = 0,
+	MEDIUM = 1,
+	HIGH = 2,
+	ULTRA = 3
+}
+
+# Medium matches Godot's typical existing 4096-pixel shadow atlases
+# and low soft-shadow filtering.
+const DEFAULT_SHADOW_QUALITY: int = ShadowQualityLevel.MEDIUM
+
+const SHADOW_QUALITY_OPTIONS: Dictionary[int, String] = {
+	ShadowQualityLevel.LOW: "Low",
+	ShadowQualityLevel.MEDIUM: "Medium",
+	ShadowQualityLevel.HIGH: "High",
+	ShadowQualityLevel.ULTRA: "Ultra"
+}
+
+enum GraphicsPreset {
+	CUSTOM = 0,
+	LOW = 1,
+	MEDIUM = 2,
+	HIGH = 3,
+	ULTRA = 4
+}
+
+const GRAPHICS_PRESET_OPTIONS: Dictionary[int, String] = {
+	GraphicsPreset.CUSTOM: "Custom",
+	GraphicsPreset.LOW: "Low",
+	GraphicsPreset.MEDIUM: "Medium",
+	GraphicsPreset.HIGH: "High",
+	GraphicsPreset.ULTRA: "Ultra"
+}
+
+# Each preset stores (render-scale percentage, AA mode ID, shadow-quality ID).
+# Presets are derived from these individual settings, not saved separately.
+const GRAPHICS_PRESETS: Dictionary[int, Vector3i] = {
+	GraphicsPreset.LOW: Vector3i(
+		67, AntiAliasingMode.FXAA, ShadowQualityLevel.LOW
+	),
+	GraphicsPreset.MEDIUM: Vector3i(
+		85, AntiAliasingMode.SMAA, ShadowQualityLevel.MEDIUM
+	),
+	GraphicsPreset.HIGH: Vector3i(
+		100, AntiAliasingMode.MSAA_2X, ShadowQualityLevel.HIGH
+	),
+	GraphicsPreset.ULTRA: Vector3i(
+		100, AntiAliasingMode.MSAA_4X, ShadowQualityLevel.ULTRA
+	)
+}
+
 var mouse_sensitivity: float = DEFAULT_MOUSE_SENSITIVITY
 var field_of_view: float = DEFAULT_FOV
 var invert_y: bool = DEFAULT_INVERT_Y
@@ -39,9 +126,18 @@ var ambience_volume: float = (
 	DEFAULT_AMBIENCE_VOLUME
 )
 var window_mode: int = DEFAULT_WINDOW_MODE
+var window_resolution: Vector2i = DEFAULT_WINDOW_RESOLUTION
+var render_scale: int = DEFAULT_RENDER_SCALE
+var anti_aliasing: int = DEFAULT_ANTI_ALIASING
+var shadow_quality: int = DEFAULT_SHADOW_QUALITY
+
+# The global shadow configuration and root viewport persist between scenes.
+var _applied_shadow_quality: int = -1
+var _applied_directional_atlas_size: int = -1
 
 func _ready() -> void:
 	load_settings()
+	window_resolution = resolve_window_resolution(window_resolution)
 	apply_audio_settings()
 	apply_display_settings()
 
@@ -74,7 +170,7 @@ func load_settings() -> void:
 				0.25,
 				3.0
 			)
-	
+
 	var fov_value: Variant = config.get_value(
 		"gameplay",
 		"field_of_view",
@@ -86,7 +182,7 @@ func load_settings() -> void:
 
 		if is_finite(fov):
 			field_of_view = clampf(fov, 70.0, 110.0)
-	
+
 	var effects_value: Variant = config.get_value(
 	"gameplay",
 	"camera_effects_strength",
@@ -102,7 +198,7 @@ func load_settings() -> void:
 				0.0,
 				1.0
 			)
-	
+
 	master_volume = load_volume(
 		config,
 		"master_volume",
@@ -120,7 +216,7 @@ func load_settings() -> void:
 		"ambience_volume",
 		DEFAULT_AMBIENCE_VOLUME
 	)
-	
+
 	var invert_value: Variant = config.get_value(
 		"controls",
 		"invert_y",
@@ -129,7 +225,7 @@ func load_settings() -> void:
 
 	if typeof(invert_value) == TYPE_BOOL:
 		invert_y = invert_value
-	
+
 	var fps_value: Variant = config.get_value(
 		"display",
 		"fps_limit",
@@ -139,7 +235,7 @@ func load_settings() -> void:
 	if typeof(fps_value) == TYPE_INT:
 		if FPS_LIMITS.has(fps_value):
 			fps_limit = int(fps_value)
-	
+
 	var vsync_value: Variant = config.get_value(
 		"display",
 		"vsync_enabled",
@@ -148,7 +244,7 @@ func load_settings() -> void:
 
 	if typeof(vsync_value) == TYPE_BOOL:
 		vsync_enabled = vsync_value
-	
+
 	var mode_value: Variant = config.get_value(
 		"display",
 		"window_mode",
@@ -158,6 +254,47 @@ func load_settings() -> void:
 	if typeof(mode_value) == TYPE_INT:
 		if WINDOW_MODES.has(mode_value):
 			window_mode = int(mode_value)
+
+
+	var resolution_value: Variant = config.get_value(
+		"display",
+		"window_resolution",
+		DEFAULT_WINDOW_RESOLUTION
+	)
+
+	if typeof(resolution_value) == TYPE_VECTOR2I:
+		window_resolution = resolution_value
+
+	var scale_value: Variant = config.get_value(
+		"display",
+		"render_scale",
+		DEFAULT_RENDER_SCALE
+	)
+
+	if typeof(scale_value) == TYPE_INT:
+		if RENDER_SCALES.has(int(scale_value)):
+			render_scale = int(scale_value)
+
+	var aa_value: Variant = config.get_value(
+		"display",
+		"anti_aliasing",
+		DEFAULT_ANTI_ALIASING
+	)
+
+	if typeof(aa_value) == TYPE_INT:
+		if ANTI_ALIASING_OPTIONS.has(int(aa_value)):
+			anti_aliasing = int(aa_value)
+
+	var shadow_value: Variant = config.get_value(
+		"display",
+		"shadow_quality",
+		DEFAULT_SHADOW_QUALITY
+	)
+
+	if typeof(shadow_value) == TYPE_INT:
+		if SHADOW_QUALITY_OPTIONS.has(int(shadow_value)):
+			shadow_quality = int(shadow_value)
+
 
 func save_settings() -> Error:
 	var config := ConfigFile.new()
@@ -203,25 +340,49 @@ func save_settings() -> Error:
 		"ambience_volume",
 		ambience_volume
 	)
-	
+
 	config.set_value(
 		"display",
 		"fps_limit",
 		fps_limit
 	)
-	
+
 	config.set_value(
 		"display",
 		"vsync_enabled",
 		vsync_enabled
 	)
-	
+
 	config.set_value(
 		"display",
 		"window_mode",
 		window_mode
 	)
-	
+
+	config.set_value(
+		"display",
+		"window_resolution",
+		window_resolution
+	)
+
+	config.set_value(
+		"display",
+		"render_scale",
+		render_scale
+	)
+
+	config.set_value(
+		"display",
+		"anti_aliasing",
+		anti_aliasing
+	)
+
+	config.set_value(
+		"display",
+		"shadow_quality",
+		shadow_quality
+	)
+
 	return config.save(SAVE_PATH)
 
 func apply_audio_settings() -> void:
@@ -272,7 +433,11 @@ func apply_bus_volume(
 
 func apply_display_settings() -> void:
 	apply_window_mode()
-	
+	apply_window_resolution()
+	apply_render_scale()
+	apply_anti_aliasing()
+	apply_shadow_quality()
+
 	Engine.max_fps = fps_limit
 
 	DisplayServer.window_set_vsync_mode(
@@ -303,3 +468,238 @@ func apply_window_mode() -> void:
 			DisplayServer.window_set_mode(
 				DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 			)
+
+
+# Windowed resolutions are client-area sizes, not the design viewport.
+# Leave room for the Windows taskbar, title bar and window decorations.
+func get_available_window_resolutions() -> Array[Vector2i]:
+	var usable_rect := DisplayServer.screen_get_usable_rect(
+		DisplayServer.window_get_current_screen()
+	)
+
+	return filter_window_resolutions(usable_rect.size)
+
+
+func filter_window_resolutions(usable_size: Vector2i) -> Array[Vector2i]:
+	var available: Array[Vector2i] = []
+
+	if usable_size.x <= 0 or usable_size.y <= 0:
+		available.append(DEFAULT_WINDOW_RESOLUTION)
+		return available
+
+	var max_size := Vector2i(
+		maxi(usable_size.x - 32, 1),
+		maxi(usable_size.y - 64, 1)
+	)
+
+	for resolution in WINDOW_RESOLUTIONS:
+		if (
+			resolution.x <= max_size.x
+			and resolution.y <= max_size.y
+		):
+			available.append(resolution)
+
+	if available.is_empty():
+		for fallback in [
+			Vector2i(960, 540),
+			Vector2i(800, 450),
+			Vector2i(640, 360)
+		]:
+			if fallback.x <= max_size.x and fallback.y <= max_size.y:
+				available.append(fallback)
+				break
+
+	if available.is_empty():
+		available.append(max_size)
+
+	return available
+
+
+func get_default_window_resolution() -> Vector2i:
+	var available := get_available_window_resolutions()
+
+	if available.has(DEFAULT_WINDOW_RESOLUTION):
+		return DEFAULT_WINDOW_RESOLUTION
+
+	return available.back()
+
+
+func resolve_window_resolution(requested: Vector2i) -> Vector2i:
+	var available := get_available_window_resolutions()
+
+	if available.has(requested):
+		return requested
+
+	if available.has(DEFAULT_WINDOW_RESOLUTION):
+		return DEFAULT_WINDOW_RESOLUTION
+
+	return available.back()
+
+
+func apply_window_resolution() -> void:
+	if window_mode != DisplayServer.WINDOW_MODE_WINDOWED:
+		return
+
+	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		return
+
+	window_resolution = resolve_window_resolution(window_resolution)
+
+	if DisplayServer.window_get_size() == window_resolution:
+		return
+
+	var usable_rect := DisplayServer.screen_get_usable_rect(
+		DisplayServer.window_get_current_screen()
+	)
+
+	# Headless or unsupported windowing environments have no usable screen.
+	if usable_rect.size.x <= 0 or usable_rect.size.y <= 0:
+		return
+
+	DisplayServer.window_set_size(window_resolution)
+
+	var centered_position := usable_rect.position + Vector2i(
+		Vector2(usable_rect.size - window_resolution) * 0.5
+	)
+
+	DisplayServer.window_set_position(centered_position)
+
+	print("WINDOW RESOLUTION | ", window_resolution)
+
+
+# Change only the root viewport's 3D render buffer.
+# Canvas/UI rendering and the window size remain independent.
+func apply_render_scale() -> void:
+	if not RENDER_SCALES.has(render_scale):
+		render_scale = DEFAULT_RENDER_SCALE
+
+	var scale_factor := float(render_scale) / 100.0
+	get_tree().root.scaling_3d_scale = scale_factor
+
+	print("RENDER SCALE | ", render_scale, "%")
+
+
+# Apply exactly one type of 3D anti-aliasing at a time.
+# Do not change 2D MSAA or the circuit-map SubViewport.
+func apply_anti_aliasing() -> void:
+	if not ANTI_ALIASING_OPTIONS.has(anti_aliasing):
+		anti_aliasing = DEFAULT_ANTI_ALIASING
+
+	var viewport: Viewport = get_tree().root
+
+	var target_msaa: Viewport.MSAA = Viewport.MSAA_DISABLED
+	var target_screen_aa: Viewport.ScreenSpaceAA = (
+		Viewport.SCREEN_SPACE_AA_DISABLED
+	)
+	var target_taa: bool = false
+
+	match anti_aliasing:
+		AntiAliasingMode.FXAA:
+			target_screen_aa = Viewport.SCREEN_SPACE_AA_FXAA
+
+		AntiAliasingMode.SMAA:
+			target_screen_aa = Viewport.SCREEN_SPACE_AA_SMAA
+
+		AntiAliasingMode.MSAA_2X:
+			target_msaa = Viewport.MSAA_2X
+
+		AntiAliasingMode.MSAA_4X:
+			target_msaa = Viewport.MSAA_4X
+
+		AntiAliasingMode.TAA:
+			target_taa = true
+
+	# Avoid needless viewport reconfiguration when only another setting changes.
+	if viewport.msaa_3d != target_msaa:
+		viewport.msaa_3d = target_msaa
+
+	if viewport.screen_space_aa != target_screen_aa:
+		viewport.screen_space_aa = target_screen_aa
+
+	if viewport.use_taa != target_taa:
+		viewport.use_taa = target_taa
+
+	print("ANTI-ALIASING | ", ANTI_ALIASING_OPTIONS[anti_aliasing])
+
+
+# Tune the existing shadows without enabling shadow casting on any lights.
+func apply_shadow_quality() -> void:
+	if not SHADOW_QUALITY_OPTIONS.has(shadow_quality):
+		shadow_quality = DEFAULT_SHADOW_QUALITY
+
+	if _applied_shadow_quality == shadow_quality:
+		return
+
+	var atlas_size: int = 4096
+	var filter_quality: RenderingServer.ShadowQuality = (
+		RenderingServer.SHADOW_QUALITY_SOFT_LOW
+	)
+
+	match shadow_quality:
+		ShadowQualityLevel.LOW:
+			atlas_size = 2048
+			filter_quality = RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW
+
+		ShadowQualityLevel.MEDIUM:
+			atlas_size = 4096
+			filter_quality = RenderingServer.SHADOW_QUALITY_SOFT_LOW
+
+		ShadowQualityLevel.HIGH:
+			atlas_size = 4096
+			filter_quality = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+
+		ShadowQualityLevel.ULTRA:
+			atlas_size = 8192
+			filter_quality = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+
+	# Preserve the project's existing directional shadow depth precision.
+	if _applied_directional_atlas_size != atlas_size:
+		var use_16_bits: bool = bool(
+			ProjectSettings.get_setting(
+				"rendering/lights_and_shadows/directional_shadow/16_bits",
+				true
+			)
+		)
+
+		RenderingServer.directional_shadow_atlas_set_size(
+			atlas_size,
+			use_16_bits
+		)
+
+		_applied_directional_atlas_size = atlas_size
+
+	var viewport: Viewport = get_tree().root
+
+	if viewport.positional_shadow_atlas_size != atlas_size:
+		viewport.positional_shadow_atlas_size = atlas_size
+
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+		filter_quality
+	)
+
+	RenderingServer.positional_soft_shadow_filter_set_quality(
+		filter_quality
+	)
+
+	_applied_shadow_quality = shadow_quality
+
+	print(
+		"SHADOW QUALITY | ",
+		SHADOW_QUALITY_OPTIONS[shadow_quality],
+		" | Atlas: ",
+		atlas_size
+	)
+
+
+func find_graphics_preset(
+	scale_percent: int,
+	aa_mode: int,
+	shadow_level: int
+) -> int:
+	var current := Vector3i(scale_percent, aa_mode, shadow_level)
+
+	for preset_id in GRAPHICS_PRESETS:
+		if GRAPHICS_PRESETS[preset_id] == current:
+			return preset_id
+
+	return GraphicsPreset.CUSTOM

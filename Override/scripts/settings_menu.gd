@@ -142,6 +142,28 @@ signal back_requested
 	display_page.get_node("WindowModeRow/WindowModeOption")
 )
 
+@onready var resolution_option: OptionButton = (
+	display_page.get_node("ResolutionRow/ResolutionOption")
+)
+
+@onready var render_scale_option: OptionButton = (
+	display_page.get_node("RenderScaleRow/RenderScaleOption")
+)
+
+@onready var anti_aliasing_option: OptionButton = (
+	display_page.get_node("AntiAliasingRow/AntiAliasingOption")
+)
+
+@onready var shadow_quality_option: OptionButton = (
+	display_page.get_node("ShadowQualityRow/ShadowQualityOption")
+)
+
+@onready var graphics_preset_option: OptionButton = (
+	display_page.get_node("GraphicsPresetRow/GraphicsPresetOption")
+)
+
+var available_window_resolutions: Array[Vector2i] = []
+
 var opened_from_pause: bool = false
 
 
@@ -241,6 +263,13 @@ func _ready() -> void:
 
 	setup_fps_options()
 	setup_window_mode_options()
+	setup_resolution_options(SettingsManager.window_resolution)
+	resolution_option.item_selected.connect(_on_resolution_changed)
+	setup_render_scale_options()
+	setup_anti_aliasing_options()
+	setup_shadow_quality_options()
+	setup_graphics_preset_options()
+
 	refresh_controls()
 
 
@@ -263,6 +292,15 @@ func refresh_controls() -> void:
 
 	ambience_volume_value.text = "%d%%" % roundi(
 		ambience_volume_slider.value * 100.0
+	)
+
+	resolution_option.disabled = (
+		window_mode_option.get_selected_id()
+		!= DisplayServer.WINDOW_MODE_WINDOWED
+	)
+
+	resolution_option.tooltip_text = (
+		"Windowed resolution. Fullscreen uses the desktop resolution."
 	)
 
 	var has_changes: bool = (
@@ -298,8 +336,17 @@ func refresh_controls() -> void:
 			!= SettingsManager.fps_limit
 		or window_mode_option.get_selected_id()
 			!= SettingsManager.window_mode
+		or get_selected_resolution()
+			!= SettingsManager.window_resolution
+		or render_scale_option.get_selected_id()
+			!= SettingsManager.render_scale
+		or anti_aliasing_option.get_selected_id()
+			!= SettingsManager.anti_aliasing
+		or shadow_quality_option.get_selected_id()
+			!= SettingsManager.shadow_quality
 	)
 
+	refresh_graphics_preset()
 	apply_button.disabled = not has_changes
 	status_label.text = "Unsaved changes" if has_changes else ""
 
@@ -342,6 +389,28 @@ func _on_reset_pressed() -> void:
 		window_mode_option.select(
 			window_mode_option.get_item_index(
 				SettingsManager.DEFAULT_WINDOW_MODE
+			)
+		)
+
+		setup_resolution_options(
+			SettingsManager.get_default_window_resolution()
+		)
+
+		render_scale_option.select(
+			render_scale_option.get_item_index(
+				SettingsManager.DEFAULT_RENDER_SCALE
+			)
+		)
+
+		anti_aliasing_option.select(
+			anti_aliasing_option.get_item_index(
+				SettingsManager.DEFAULT_ANTI_ALIASING
+			)
+		)
+
+		shadow_quality_option.select(
+			shadow_quality_option.get_item_index(
+				SettingsManager.DEFAULT_SHADOW_QUALITY
 			)
 		)
 
@@ -398,6 +467,14 @@ func _on_apply_pressed() -> void:
 		SettingsManager.window_mode
 	)
 
+	var previous_window_resolution: Vector2i = (
+		SettingsManager.window_resolution
+	)
+
+	var previous_render_scale: int = SettingsManager.render_scale
+	var previous_anti_aliasing: int = SettingsManager.anti_aliasing
+	var previous_shadow_quality: int = SettingsManager.shadow_quality
+
 	SettingsManager.mouse_sensitivity = (
 		sensitivity_slider.value
 	)
@@ -434,6 +511,16 @@ func _on_apply_pressed() -> void:
 		window_mode_option.get_selected_id()
 	)
 
+	SettingsManager.window_resolution = (
+		SettingsManager.resolve_window_resolution(
+			get_selected_resolution()
+		)
+	)
+
+	SettingsManager.render_scale = render_scale_option.get_selected_id()
+	SettingsManager.anti_aliasing = anti_aliasing_option.get_selected_id()
+	SettingsManager.shadow_quality = shadow_quality_option.get_selected_id()
+
 	var error := SettingsManager.save_settings()
 
 	if error != OK:
@@ -455,6 +542,10 @@ func _on_apply_pressed() -> void:
 		SettingsManager.fps_limit = previous_fps_limit
 		SettingsManager.vsync_enabled = previous_vsync
 		SettingsManager.window_mode = previous_window_mode
+		SettingsManager.window_resolution = previous_window_resolution
+		SettingsManager.render_scale = previous_render_scale
+		SettingsManager.anti_aliasing = previous_anti_aliasing
+		SettingsManager.shadow_quality = previous_shadow_quality
 
 		refresh_controls()
 
@@ -464,6 +555,7 @@ func _on_apply_pressed() -> void:
 	SettingsManager.apply_audio_settings()
 	SettingsManager.apply_display_settings()
 
+	setup_resolution_options(SettingsManager.window_resolution)
 	refresh_controls()
 
 	status_label.text = "Settings saved."
@@ -558,7 +650,10 @@ func _on_fps_limit_changed(_index: int) -> void:
 
 
 func _on_display_pressed() -> void:
+	# Refresh available sizes for the current monitor, keeping staged changes.
+	setup_resolution_options(get_selected_resolution())
 	show_category(display_page, display_button)
+	refresh_controls()
 
 
 func _on_vsync_toggled(_enabled: bool) -> void:
@@ -600,4 +695,207 @@ func setup_window_mode_options() -> void:
 
 
 func _on_window_mode_changed(_index: int) -> void:
+	refresh_controls()
+
+
+func setup_resolution_options(preferred_resolution: Vector2i) -> void:
+	available_window_resolutions = (
+		SettingsManager.get_available_window_resolutions()
+	)
+
+	resolution_option.clear()
+
+	for resolution in available_window_resolutions:
+		resolution_option.add_item(
+			"%d × %d" % [resolution.x, resolution.y]
+		)
+
+	var selected_index := available_window_resolutions.find(
+		preferred_resolution
+	)
+
+	if selected_index < 0:
+		selected_index = available_window_resolutions.find(
+			SettingsManager.get_default_window_resolution()
+		)
+
+	if selected_index < 0 and not available_window_resolutions.is_empty():
+		selected_index = 0
+
+	resolution_option.select(selected_index)
+
+
+func get_selected_resolution() -> Vector2i:
+	var selected_index := resolution_option.selected
+
+	if (
+		selected_index >= 0
+		and selected_index < available_window_resolutions.size()
+	):
+		return available_window_resolutions[selected_index]
+
+	return SettingsManager.get_default_window_resolution()
+
+
+func _on_resolution_changed(_index: int) -> void:
+	refresh_controls()
+
+
+func setup_render_scale_options() -> void:
+	render_scale_option.clear()
+
+	for scale_percent in SettingsManager.RENDER_SCALES:
+		var option_text: String = "%d%%" % scale_percent
+
+		if scale_percent == 100:
+			option_text += " (Native)"
+
+		render_scale_option.add_item(option_text, scale_percent)
+
+	var selected_index := render_scale_option.get_item_index(
+		SettingsManager.render_scale
+	)
+
+	if selected_index < 0:
+		selected_index = render_scale_option.get_item_index(
+			SettingsManager.DEFAULT_RENDER_SCALE
+		)
+
+	render_scale_option.select(selected_index)
+
+	render_scale_option.tooltip_text = (
+		"Lower values reduce 3D detail to improve GPU performance. "
+		+ "The UI remains at its normal resolution."
+	)
+
+	render_scale_option.item_selected.connect(_on_render_scale_changed)
+
+
+func _on_render_scale_changed(_index: int) -> void:
+	refresh_controls()
+
+
+func setup_anti_aliasing_options() -> void:
+	anti_aliasing_option.clear()
+
+	for mode in SettingsManager.ANTI_ALIASING_OPTIONS:
+		anti_aliasing_option.add_item(
+			SettingsManager.ANTI_ALIASING_OPTIONS[mode],
+			mode
+		)
+
+	var selected_index := anti_aliasing_option.get_item_index(
+		SettingsManager.anti_aliasing
+	)
+
+	if selected_index < 0:
+		selected_index = anti_aliasing_option.get_item_index(
+			SettingsManager.DEFAULT_ANTI_ALIASING
+		)
+
+	anti_aliasing_option.select(selected_index)
+
+	anti_aliasing_option.tooltip_text = (
+		"Smooths jagged edges. FXAA and SMAA are lightweight; "
+		+ "MSAA preserves sharp geometry; TAA can produce ghosting in motion."
+	)
+
+	anti_aliasing_option.item_selected.connect(_on_anti_aliasing_changed)
+
+
+func _on_anti_aliasing_changed(_index: int) -> void:
+	refresh_controls()
+
+
+func setup_shadow_quality_options() -> void:
+	shadow_quality_option.clear()
+
+	for level in SettingsManager.SHADOW_QUALITY_OPTIONS:
+		shadow_quality_option.add_item(
+			SettingsManager.SHADOW_QUALITY_OPTIONS[level],
+			level
+		)
+
+	var selected_index := shadow_quality_option.get_item_index(
+		SettingsManager.shadow_quality
+	)
+
+	if selected_index < 0:
+		selected_index = shadow_quality_option.get_item_index(
+			SettingsManager.DEFAULT_SHADOW_QUALITY
+		)
+
+	shadow_quality_option.select(selected_index)
+
+	shadow_quality_option.tooltip_text = (
+		"Controls shadow-map resolution and filtering. "
+		+ "Ultra uses larger shadow atlases and more graphics memory."
+	)
+
+	shadow_quality_option.item_selected.connect(_on_shadow_quality_changed)
+
+
+func _on_shadow_quality_changed(_index: int) -> void:
+	refresh_controls()
+
+
+func setup_graphics_preset_options() -> void:
+	graphics_preset_option.clear()
+
+	for preset_id in SettingsManager.GRAPHICS_PRESET_OPTIONS:
+		graphics_preset_option.add_item(
+			SettingsManager.GRAPHICS_PRESET_OPTIONS[preset_id],
+			preset_id
+		)
+
+	# Custom describes a combination that does not match a named preset.
+	# It is a status, not an operation which changes individual settings.
+	var custom_index := graphics_preset_option.get_item_index(
+		SettingsManager.GraphicsPreset.CUSTOM
+	)
+	graphics_preset_option.set_item_disabled(custom_index, true)
+
+	graphics_preset_option.tooltip_text = (
+		"Changes 3D render scale, anti-aliasing and shadow quality only. "
+		+ "Apply to save the new settings."
+	)
+
+	graphics_preset_option.item_selected.connect(_on_graphics_preset_changed)
+	refresh_graphics_preset()
+
+
+func refresh_graphics_preset() -> void:
+	var preset_id: int = SettingsManager.find_graphics_preset(
+		render_scale_option.get_selected_id(),
+		anti_aliasing_option.get_selected_id(),
+		shadow_quality_option.get_selected_id()
+	)
+
+	graphics_preset_option.select(
+		graphics_preset_option.get_item_index(preset_id)
+	)
+
+
+func _on_graphics_preset_changed(_index: int) -> void:
+	var preset_id := graphics_preset_option.get_selected_id()
+
+	if not SettingsManager.GRAPHICS_PRESETS.has(preset_id):
+		refresh_graphics_preset()
+		return
+
+	# Update the staged dropdown values; the manager is only changed by Apply.
+	var values: Vector3i = SettingsManager.GRAPHICS_PRESETS[preset_id]
+
+	render_scale_option.select(
+		render_scale_option.get_item_index(values.x)
+	)
+
+	anti_aliasing_option.select(
+		anti_aliasing_option.get_item_index(values.y)
+	)
+
+	shadow_quality_option.select(
+		shadow_quality_option.get_item_index(values.z)
+	)
+
 	refresh_controls()

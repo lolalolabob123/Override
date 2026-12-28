@@ -363,6 +363,96 @@ custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
+[node name="ResolutionRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=1160000351]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="ResolutionLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/ResolutionRow" unique_id=1117558508]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Resolution"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/ResolutionRow" unique_id=274501319]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResolutionOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/ResolutionRow" unique_id=1356920688]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="RenderScaleRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=136470114]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="RenderScaleLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/RenderScaleRow" unique_id=1422047303]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "3D Render Scale"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/RenderScaleRow" unique_id=1593292699]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RenderScaleOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/RenderScaleRow" unique_id=1523934708]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="AntiAliasingRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=349035324]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="AntiAliasingLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/AntiAliasingRow" unique_id=1718410432]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Anti-aliasing"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/AntiAliasingRow" unique_id=387835000]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AntiAliasingOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/AntiAliasingRow" unique_id=1500073724]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="ShadowQualityRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=26025172]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="ShadowQualityLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/ShadowQualityRow" unique_id=1249724234]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Shadow Quality"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/ShadowQualityRow" unique_id=722621199]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShadowQualityOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/ShadowQualityRow" unique_id=97999170]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="GraphicsPresetRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=222834174]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="GraphicsPresetLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/GraphicsPresetRow" unique_id=2130999352]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Graphics Preset"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/GraphicsPresetRow" unique_id=726808912]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GraphicsPresetOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/GraphicsPresetRow" unique_id=656128053]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
 [node name="Footer" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content" unique_id=2132883080]
 layout_mode = 2
 theme_override_constants/separation = 16
