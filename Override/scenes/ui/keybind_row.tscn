@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dplvgftf66wm0"]
+
+[ext_resource type="Theme" uid="uid://bc33vjke4ca70" path="res://scenes/ui/override_ui_theme.tres" id="1_y5lks"]
+[ext_resource type="Script" uid="uid://ca3ne6rwgpdu4" path="res://scripts/keybind_row.gd" id="2_3tir3"]
+
+[node name="KeybindRow" type="HBoxContainer" unique_id=1766775385]
+custom_minimum_size = Vector2(0, 52)
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+theme = ExtResource("1_y5lks")
+theme_override_constants/separation = 16
+script = ExtResource("2_3tir3")
+
+[node name="ActionLabel" type="Label" parent="." unique_id=1061728625]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Move forward"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="." unique_id=693205053]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BindingButton" type="Button" parent="." unique_id=772231770]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "W"

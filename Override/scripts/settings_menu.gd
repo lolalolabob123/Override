@@ -2,6 +2,10 @@ extends Control
 
 signal back_requested
 
+const KEYBIND_ROW_SCENE: PackedScene = preload(
+	"res://scenes/ui/keybind_row.tscn"
+)
+
 @onready var content: VBoxContainer = (
 	$PageMargin/Content/Body/SettingsPanel/Margin/Content
 )
@@ -162,10 +166,27 @@ signal back_requested
 	display_page.get_node("GraphicsPresetRow/GraphicsPresetOption")
 )
 
+@onready var performance_overlay_option: OptionButton = (
+	display_page.get_node(
+		"PerformanceOverlayRow/PerformanceOverlayOption"
+	)
+)
+
 var available_window_resolutions: Array[Vector2i] = []
 
 var opened_from_pause: bool = false
 
+@onready var keybind_list: VBoxContainer = (
+	controls_page.get_node(
+		"KeybindScroll/KeybindList"
+	)
+)
+
+var keybind_rows: Dictionary = {}
+
+var pending_bindings: Dictionary = {}
+
+var listening_row: KeybindRow = null
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -269,6 +290,22 @@ func _ready() -> void:
 	setup_anti_aliasing_options()
 	setup_shadow_quality_options()
 	setup_graphics_preset_options()
+	
+	setup_performance_overlay_options()
+
+	SettingsManager.performance_overlay_changed.connect(
+		_on_overlay_mode_changed
+	)
+	
+	pending_bindings = KeybindManager.get_bindings()
+
+	build_keybind_rows()
+	
+	KeybindManager.bindings_changed.connect(
+		update_binding_tooltips
+	)
+
+	update_binding_tooltips()
 
 	refresh_controls()
 
@@ -344,10 +381,15 @@ func refresh_controls() -> void:
 			!= SettingsManager.anti_aliasing
 		or shadow_quality_option.get_selected_id()
 			!= SettingsManager.shadow_quality
+		or performance_overlay_option.get_selected_id()
+			!= SettingsManager.performance_overlay_mode
+		or bindings_have_changed()
 	)
 
 	refresh_graphics_preset()
-	apply_button.disabled = not has_changes
+	apply_button.disabled = (
+		not has_changes or listening_row != null
+	)
 	status_label.text = "Unsaved changes" if has_changes else ""
 
 
@@ -413,6 +455,12 @@ func _on_reset_pressed() -> void:
 				SettingsManager.DEFAULT_SHADOW_QUALITY
 			)
 		)
+		
+		performance_overlay_option.select(
+			performance_overlay_option.get_item_index(
+				SettingsManager.DEFAULT_PERFORMANCE_OVERLAY
+			)
+		)
 
 	else:
 		sensitivity_slider.set_value_no_signal(
@@ -422,6 +470,10 @@ func _on_reset_pressed() -> void:
 		invert_y_toggle.set_pressed_no_signal(
 			SettingsManager.DEFAULT_INVERT_Y
 		)
+		
+		pending_bindings = KeybindManager.get_defaults()
+
+		refresh_keybind_rows()
 
 	refresh_controls()
 
@@ -474,7 +526,10 @@ func _on_apply_pressed() -> void:
 	var previous_render_scale: int = SettingsManager.render_scale
 	var previous_anti_aliasing: int = SettingsManager.anti_aliasing
 	var previous_shadow_quality: int = SettingsManager.shadow_quality
-
+	var previous_overlay_mode: int = (
+		SettingsManager.performance_overlay_mode
+	)
+	
 	SettingsManager.mouse_sensitivity = (
 		sensitivity_slider.value
 	)
@@ -520,6 +575,9 @@ func _on_apply_pressed() -> void:
 	SettingsManager.render_scale = render_scale_option.get_selected_id()
 	SettingsManager.anti_aliasing = anti_aliasing_option.get_selected_id()
 	SettingsManager.shadow_quality = shadow_quality_option.get_selected_id()
+	SettingsManager.performance_overlay_mode = (
+		performance_overlay_option.get_selected_id()
+	)
 
 	var error := SettingsManager.save_settings()
 
@@ -545,7 +603,9 @@ func _on_apply_pressed() -> void:
 		SettingsManager.window_resolution = previous_window_resolution
 		SettingsManager.render_scale = previous_render_scale
 		SettingsManager.anti_aliasing = previous_anti_aliasing
-		SettingsManager.shadow_quality = previous_shadow_quality
+		SettingsManager.performance_overlay_mode = (
+			previous_overlay_mode
+		)
 
 		refresh_controls()
 
@@ -554,8 +614,30 @@ func _on_apply_pressed() -> void:
 
 	SettingsManager.apply_audio_settings()
 	SettingsManager.apply_display_settings()
+	SettingsManager.performance_overlay_changed.emit(
+		SettingsManager.performance_overlay_mode
+	)
 
-	setup_resolution_options(SettingsManager.window_resolution)
+	setup_resolution_options(
+		SettingsManager.window_resolution
+	)
+
+	if bindings_have_changed():
+		var binding_error: Error = (
+			KeybindManager.save_bindings(
+				pending_bindings
+			)
+		)
+
+		if binding_error != OK:
+			refresh_controls()
+
+			status_label.text = (
+				"Settings saved, but key bindings failed."
+			)
+
+			return
+
 	refresh_controls()
 
 	status_label.text = "Settings saved."
@@ -899,3 +981,226 @@ func _on_graphics_preset_changed(_index: int) -> void:
 	)
 
 	refresh_controls()
+
+func setup_performance_overlay_options() -> void:
+	performance_overlay_option.clear()
+
+	for mode_id in SettingsManager.PERFORMANCE_OVERLAY_OPTIONS:
+		var mode_name: String = (
+			SettingsManager.PERFORMANCE_OVERLAY_OPTIONS[mode_id]
+		)
+
+		performance_overlay_option.add_item(
+			mode_name,
+			int(mode_id)
+		)
+
+	var selected_index: int = (
+		performance_overlay_option.get_item_index(
+			SettingsManager.performance_overlay_mode
+		)
+	)
+
+	if selected_index >= 0:
+		performance_overlay_option.select(selected_index)
+	else:
+		performance_overlay_option.select(0)
+
+	performance_overlay_option.item_selected.connect(
+		_on_performance_overlay_selected
+	)
+
+
+func _on_performance_overlay_selected(
+	_index: int
+) -> void:
+	refresh_controls()
+
+
+func _on_overlay_mode_changed(mode: int) -> void:
+	var selected_index: int = (
+		performance_overlay_option.get_item_index(mode)
+	)
+
+	if selected_index >= 0:
+		performance_overlay_option.select(selected_index)
+
+	refresh_controls()
+
+func build_keybind_rows() -> void:
+	keybind_rows.clear()
+
+	for child in keybind_list.get_children():
+		keybind_list.remove_child(child)
+		child.queue_free()
+
+	for action in KeybindManager.ACTIONS:
+		var row := (
+			KEYBIND_ROW_SCENE.instantiate() as KeybindRow
+		)
+
+		var display_name: String = (
+			KeybindManager.ACTIONS[action]
+		)
+
+		var binding: InputEvent = (
+			pending_bindings.get(action, null)
+		)
+
+		row.setup(
+			action,
+			display_name,
+			binding
+		)
+
+		keybind_list.add_child(row)
+
+		row.rebind_requested.connect(
+			_on_rebind_requested
+		)
+
+		keybind_rows[action] = row
+
+
+func refresh_keybind_rows() -> void:
+	for action in keybind_rows:
+		var row: KeybindRow = keybind_rows[action]
+
+		row.set_binding(
+			pending_bindings.get(action, null)
+		)
+
+
+func bindings_have_changed() -> bool:
+	for action in KeybindManager.ACTIONS:
+		var pending: InputEvent = (
+			pending_bindings.get(action, null)
+		)
+
+		var active: InputEvent = (
+			KeybindManager.get_binding(action)
+		)
+
+		if pending == null and active == null:
+			continue
+
+		if not KeybindManager.events_match(
+			pending,
+			active
+		):
+			return true
+
+	return false
+
+func _on_rebind_requested(row: KeybindRow) -> void:
+	if listening_row != null:
+		cancel_rebinding()
+
+	listening_row = row
+
+	KeybindManager.is_rebinding = true
+
+	listening_row.set_listening(true)
+
+	listening_row.binding_button.release_focus()
+
+	apply_button.disabled = true
+
+	status_label.text = (
+		"Press a key or mouse button. Escape to cancel."
+	)
+
+
+func cancel_rebinding() -> void:
+	if is_instance_valid(listening_row):
+		listening_row.set_listening(false)
+
+	listening_row = null
+
+	KeybindManager.is_rebinding = false
+
+	refresh_controls()
+
+func _input(event: InputEvent) -> void:
+	if listening_row == null:
+		return
+
+	if event is InputEventKey:
+		if not event.pressed or event.echo:
+			return
+
+		get_viewport().set_input_as_handled()
+
+		if event.keycode == KEY_ESCAPE:
+			cancel_rebinding()
+			return
+
+		var new_event := InputEventKey.new()
+
+		if event.physical_keycode != KEY_NONE:
+			new_event.physical_keycode = (
+				event.physical_keycode
+			)
+		else:
+			new_event.physical_keycode = event.keycode
+
+		assign_binding(new_event)
+
+	elif event is InputEventMouseButton:
+		if not event.pressed:
+			return
+
+		get_viewport().set_input_as_handled()
+
+		var new_event := InputEventMouseButton.new()
+
+		new_event.button_index = event.button_index
+
+		assign_binding(new_event)
+
+func assign_binding(event: InputEvent) -> void:
+	if not is_instance_valid(listening_row):
+		return
+
+	if not KeybindManager.is_valid_binding(event):
+		status_label.text = "Unsupported input."
+		return
+
+	var action: String = String(
+		listening_row.action_name
+	)
+
+	var conflict: String = KeybindManager.find_conflict(
+		action,
+		event,
+		pending_bindings
+	)
+
+	if not conflict.is_empty():
+		var conflicting_name: String = (
+			KeybindManager.ACTIONS[conflict]
+		)
+
+		status_label.text = (
+			"Already assigned to %s. Try another key."
+			% conflicting_name
+		)
+
+		return
+
+	pending_bindings[action] = event
+
+	listening_row.set_binding(event)
+
+	cancel_rebinding()
+
+func _exit_tree() -> void:
+	KeybindManager.is_rebinding = false
+
+func update_binding_tooltips() -> void:
+	performance_overlay_option.tooltip_text = (
+		KeybindManager.format_prompt(
+			"Display performance statistics. Press "
+			+ "{toggle_performance_overlay} to cycle modes."
+		)
+	)

@@ -53,9 +53,17 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
-		print("PAUSE INPUT RECEIVED")
+	if KeybindManager.is_rebinding:
+		return
+	
+	if (
+		get_tree().paused
+		and not overlay.visible
+		and not is_instance_valid(settings_menu)
+	):
+		return
 
+	if event.is_action_pressed("pause"):
 		if is_instance_valid(settings_menu):
 			close_settings()
 

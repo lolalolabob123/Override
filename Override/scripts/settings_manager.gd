@@ -1,4 +1,5 @@
 extends Node
+signal performance_overlay_changed(mode: int)
 
 const SAVE_PATH: String = "user://settings.cfg"
 
@@ -37,6 +38,19 @@ const WINDOW_RESOLUTIONS: Array[Vector2i] = [
 
 const DEFAULT_RENDER_SCALE: int = 100
 const RENDER_SCALES: Array[int] = [100, 85, 75, 67, 50]
+const DEFAULT_PERFORMANCE_OVERLAY: int = 0
+
+enum PerformanceOverlayMode {
+	OFF,
+	BASIC,
+	DETAILED
+}
+
+const PERFORMANCE_OVERLAY_OPTIONS: Dictionary = {
+	PerformanceOverlayMode.OFF: "Off",
+	PerformanceOverlayMode.BASIC: "Basic",
+	PerformanceOverlayMode.DETAILED: "Detailed"
+}
 
 # These are persistent menu IDs, independent of Godot's renderer enums.
 enum AntiAliasingMode {
@@ -130,6 +144,10 @@ var window_resolution: Vector2i = DEFAULT_WINDOW_RESOLUTION
 var render_scale: int = DEFAULT_RENDER_SCALE
 var anti_aliasing: int = DEFAULT_ANTI_ALIASING
 var shadow_quality: int = DEFAULT_SHADOW_QUALITY
+
+var performance_overlay_mode: int = (
+	DEFAULT_PERFORMANCE_OVERLAY
+)
 
 # The global shadow configuration and root viewport persist between scenes.
 var _applied_shadow_quality: int = -1
@@ -294,6 +312,16 @@ func load_settings() -> void:
 	if typeof(shadow_value) == TYPE_INT:
 		if SHADOW_QUALITY_OPTIONS.has(int(shadow_value)):
 			shadow_quality = int(shadow_value)
+	
+	var overlay_value: Variant = config.get_value(
+		"display",
+		"performance_overlay_mode",
+		DEFAULT_PERFORMANCE_OVERLAY
+	)
+
+	if typeof(overlay_value) == TYPE_INT:
+		if PERFORMANCE_OVERLAY_OPTIONS.has(overlay_value):
+			performance_overlay_mode = int(overlay_value)
 
 
 func save_settings() -> Error:
@@ -381,6 +409,12 @@ func save_settings() -> Error:
 		"display",
 		"shadow_quality",
 		shadow_quality
+	)
+	
+	config.set_value(
+		"display",
+		"performance_overlay_mode",
+		performance_overlay_mode
 	)
 
 	return config.save(SAVE_PATH)
@@ -703,3 +737,22 @@ func find_graphics_preset(
 			return preset_id
 
 	return GraphicsPreset.CUSTOM
+
+func cycle_performance_overlay() -> void:
+	var previous_mode: int = performance_overlay_mode
+
+	performance_overlay_mode = (
+		(performance_overlay_mode + 1)
+		% PERFORMANCE_OVERLAY_OPTIONS.size()
+	)
+
+	var error: Error = save_settings()
+
+	if error != OK:
+		performance_overlay_mode = previous_mode
+		push_warning("Unable to save performance overlay mode.")
+		return
+
+	performance_overlay_changed.emit(
+		performance_overlay_mode
+	)

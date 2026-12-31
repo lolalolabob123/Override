@@ -14,16 +14,20 @@ class_name TutorialHUD
 var prompt_tween: Tween
 var prompt_started_at: int = 0
 var pending_prompt_tween: Tween
+var current_prompt_template: String = ""
 
 func _ready() -> void:
 	prompt_panel.hide()
 
+	KeybindManager.bindings_changed.connect(
+		_refresh_prompt_text
+	)
+
 	if show_startup_prompt:
 		show_prompt(
-			"WASD — Move  •  Mouse — Look  •  SPACE — Jump",
+			"{move_forward}{move_left}{move_backward}{move_right} — Move  •  Mouse — Look  •  {jump} — Jump",
 			5.0
 		)
-
 
 func _display_prompt(message: String, duration: float = 4.0) -> void:
 	if not tutorials_enabled:
@@ -34,7 +38,8 @@ func _display_prompt(message: String, duration: float = 4.0) -> void:
 	if prompt_tween != null and prompt_tween.is_valid():
 		prompt_tween.kill()
 
-	prompt_label.text = message
+	current_prompt_template = message
+	_refresh_prompt_text()
 	prompt_panel.modulate.a = 0.0
 	prompt_panel.show()
 
@@ -83,3 +88,8 @@ func show_prompt(message: String, duration: float = 4.0) -> void:
 		return
 
 	_display_prompt(message, duration)
+
+func _refresh_prompt_text() -> void:
+	prompt_label.text = KeybindManager.format_prompt(
+		current_prompt_template
+	)

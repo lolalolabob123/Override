@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://hw4qlxbpw0ob"]
+
+[ext_resource type="Script" uid="uid://bflsrr8j2rvdn" path="res://scripts/performance_overlay.gd" id="1_segnp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xtol"]
+bg_color = Color(0.05882353, 0.09803922, 0.13333334, 0.8627451)
+border_width_right = 2
+border_color = Color(0.34509805, 0.76862746, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PerformanceOverlay" type="CanvasLayer" unique_id=1489778687]
+process_mode = 3
+layer = 30
+script = ExtResource("1_segnp")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=904254013]
+custom_minimum_size = Vector2(240, 0)
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -264.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4xtol")
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=2000425852]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin" unique_id=843169125]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="FPSLabel" type="Label" parent="Panel/Margin/Content" unique_id=1020246724]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.9098039, 0.5294118, 1)
+theme_override_font_sizes/font_size = 22
+text = "144 FPS"
+
+[node name="DetailedStats" type="VBoxContainer" parent="Panel/Margin/Content" unique_id=1377917338]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="FrameTimeLabel" type="Label" parent="Panel/Margin/Content/DetailedStats" unique_id=1985883992]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 15
+text = "Frame time: 6.94 ms"
+
+[node name="DrawCallsLabel" type="Label" parent="Panel/Margin/Content/DetailedStats" unique_id=1724258369]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 15
+text = "Draw calls: 342"
+
+[node name="PrimitivesLabel" type="Label" parent="Panel/Margin/Content/DetailedStats" unique_id=296421126]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
+theme_override_font_sizes/font_size = 15
+text = "Primitives: 184620"

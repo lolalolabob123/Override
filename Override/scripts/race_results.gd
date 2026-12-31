@@ -41,39 +41,96 @@ extends CanvasLayer
 
 var hidden_gameplay_huds: Array[CanvasLayer] = []
 
+var results_active: bool = false
+
+@onready var retry_button: Button = (
+	$Panel/Margin/Content/RetryButton
+)
+
+@onready var select_button: Button = (
+	$Panel/Margin/Content/SelectButton
+)
+
+@onready var menu_button: Button = (
+	$Panel/Margin/Content/MenuButton
+)
+
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	KeybindManager.bindings_changed.connect(
+		update_binding_prompts
+	)
+
+	update_binding_prompts()
+
 	panel.hide()
 	backdrop.hide()
 
+	retry_button.pressed.connect(_on_retry_pressed)
+
+	select_button.pressed.connect(
+		_on_select_pressed
+	)
+
+	menu_button.pressed.connect(
+		_on_menu_pressed
+	)
+
 	if not is_instance_valid(race_manager):
+		push_warning("RaceResults: RaceManager not assigned.")
 		return
 
-	race_manager.race_finished.connect(_on_race_finished)
-	race_manager.race_reset.connect(_on_race_reset)
+	race_manager.race_finished.connect(
+		_on_race_finished
+	)
 
+	race_manager.race_reset.connect(
+		_on_race_reset
+	)
 
 func _on_race_finished(final_time: float) -> void:
-	final_time_label.text = race_manager.format_time(final_time)
-	
-	checkpoint_restarts_label.text = (
-	"CHECKPOINT RESTARTS: %d"
-	% race_manager.checkpoint_respawn_count
+	results_active = true
+
+	final_time_label.text = race_manager.format_time(
+		final_time
 	)
-	
+
+	checkpoint_restarts_label.text = (
+		"CHECKPOINT RESTARTS: %d"
+		% race_manager.checkpoint_respawn_count
+	)
+
 	update_medal_display(final_time)
 	update_next_medal_display(final_time)
 
 	populate_lap_times()
 	update_personal_best_display()
-	
+
 	hide_gameplay_huds()
+
 	backdrop.show()
 	panel.show()
 
+	get_tree().paused = true
+
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	retry_button.grab_focus()
+
 func _on_race_reset() -> void:
+	if results_active:
+		results_active = false
+
+		get_tree().paused = false
+
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 	restore_gameplay_huds()
+
 	backdrop.hide()
 	panel.hide()
+
 	clear_lap_times()
 
 	fastest_lap_label.text = "FASTEST LAP: --"
@@ -211,21 +268,16 @@ func update_medal_display(final_time: float) -> void:
 			medal_label.modulate = Color("#A9B9C8")
 
 func update_next_medal_display(final_time: float) -> void:
-	var best_time: float = final_time
-
-	if race_manager.personal_best > 0.0:
-		best_time = minf(
-			final_time,
-			race_manager.personal_best
-		)
-
 	var target: Dictionary = (
-		race_manager.get_next_medal_target(best_time)
+		race_manager.get_next_medal_target(final_time)
 	)
 
 	if target.is_empty():
-		if race_manager.get_medal_name(best_time) != "NONE":
+		if race_manager.get_medal_name(final_time) == "GOLD":
 			next_medal_label.text = "HIGHEST MEDAL REACHED"
+
+			next_medal_label.modulate = Color("#FFD34E")
+
 			next_medal_label.show()
 		else:
 			next_medal_label.hide()
@@ -234,13 +286,81 @@ func update_next_medal_display(final_time: float) -> void:
 
 	var target_time: float = float(target["time"])
 
+	var improvement: float = maxf(
+		final_time - target_time,
+		0.0
+	)
+
 	next_medal_label.text = (
-		"NEXT: %s — %s\nImprove your best by %.3fs"
+		"NEXT: %s — %s\nImprove by %.3fs"
 		% [
 			str(target["name"]),
 			race_manager.format_time(target_time),
-			best_time - target_time
+			improvement
 		]
 	)
 
+	next_medal_label.modulate = Color("#A9B9C8")
 	next_medal_label.show()
+
+func _input(event: InputEvent) -> void:
+	if KeybindManager.is_rebinding:
+		return
+	
+	if not results_active:
+		return
+
+	if event.is_action_pressed("restart_race"):
+		get_viewport().set_input_as_handled()
+
+		_on_retry_pressed()
+
+
+func _on_retry_pressed() -> void:
+	if not results_active:
+		return
+
+	if not is_instance_valid(race_manager):
+		push_error("Unable to restart race.")
+		return
+
+	race_manager.reset_race()
+
+
+func _on_select_pressed() -> void:
+	change_menu_scene(
+		"res://scenes/ui/level_select.tscn"
+	)
+
+
+func _on_menu_pressed() -> void:
+	change_menu_scene(
+		"res://scenes/ui/main_menu.tscn"
+	)
+
+
+func change_menu_scene(scene_path: String) -> void:
+	if not results_active:
+		return
+
+	var tree := get_tree()
+
+	var error := tree.change_scene_to_file(
+		scene_path
+	)
+
+	if error != OK:
+		push_error(
+			"Unable to load scene: " + scene_path
+		)
+		return
+
+	tree.paused = false
+
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func update_binding_prompts() -> void:
+	retry_button.text = (
+		"RETRY RACE [%s]" %
+		KeybindManager.get_binding_text("restart_race")
+	)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d4haarhviq2pv"]
 
 [ext_resource type="Script" uid="uid://erboucgiicf4" path="res://scripts/race_results.gd" id="1_anqqs"]
+[ext_resource type="Theme" uid="uid://bc33vjke4ca70" path="res://scenes/ui/override_ui_theme.tres" id="2_rl2yw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_anqqs"]
 bg_color = Color(0.0627451, 0.10980392, 0.15294118, 0.98039216)
@@ -18,6 +19,8 @@ shadow_offset = Vector2(0, 6)
 color = Color(0.1882353, 0.2509804, 0.3019608, 1)
 
 [node name="RaceResults" type="CanvasLayer" unique_id=1160389673]
+process_mode = 3
+layer = 21
 script = ExtResource("1_anqqs")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=869876710]
@@ -26,7 +29,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=1535129161]
@@ -39,7 +41,7 @@ offset_left = -260.0
 offset_top = -280.0
 offset_right = 260.0
 offset_bottom = 280.0
-grow_horizontal = 0
+grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_anqqs")
 
@@ -119,8 +121,20 @@ text = "CHECKPOINT RESTARTS: 0"
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_anqqs")
 
-[node name="RestartHint" type="Label" parent="Panel/Margin/Content" unique_id=315137730]
+[node name="RetryButton" type="Button" parent="Panel/Margin/Content" unique_id=2032679677]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6627451, 0.7254902, 0.78431374, 1)
-theme_override_font_sizes/font_size = 16
-text = "	[R] Restart race"
+theme = ExtResource("2_rl2yw")
+text = "RETRY RACE [R]"
+
+[node name="SelectButton" type="Button" parent="Panel/Margin/Content" unique_id=2102518358]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme = ExtResource("2_rl2yw")
+text = "SELECT CIRCUIT"
+
+[node name="MenuButton" type="Button" parent="Panel/Margin/Content" unique_id=251761231]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme = ExtResource("2_rl2yw")
+text = "MAIN MENU"

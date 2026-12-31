@@ -129,7 +129,8 @@ size_flags_vertical = 3
 
 [node name="ControlsPage" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages" unique_id=193732916]
 layout_mode = 2
-theme_override_constants/separation = 16
+size_flags_vertical = 3
+theme_override_constants/separation = 12
 
 [node name="SensitivityRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage" unique_id=15920645]
 layout_mode = 2
@@ -167,6 +168,30 @@ text = "Invert Y"
 
 [node name="InvertYToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/InvertYRow" unique_id=744298278]
 layout_mode = 2
+
+[node name="KeybindSeparator" type="HSeparator" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage" unique_id=164943593]
+layout_mode = 2
+
+[node name="KeybindTitle" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage" unique_id=664102123]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "KEY BINDINGS"
+vertical_alignment = 1
+
+[node name="KeybindSeparator2" type="HSeparator" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage" unique_id=1242710207]
+layout_mode = 2
+
+[node name="KeybindScroll" type="ScrollContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage" unique_id=536941029]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="KeybindList" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/ControlsPage/KeybindScroll" unique_id=930450958]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
 [node name="GameplayPage" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages" unique_id=1284255306]
 visible = false
@@ -399,6 +424,24 @@ custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
+[node name="PerformanceOverlayRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=1979508907]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="PerformanceOverlayLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/PerformanceOverlayRow" unique_id=56594985]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Performance overlay"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/PerformanceOverlayRow" unique_id=1587577940]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PerformanceOverlayOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage/PerformanceOverlayRow" unique_id=192868785]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
 [node name="AntiAliasingRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/DisplayPage" unique_id=349035324]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
@@ -470,3 +513,9 @@ text = "RESET DEFAULTS"
 custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
 text = "APPLY"
+
+[node name="UnsavedChangesDialog" type="ConfirmationDialog" parent="." unique_id=42597292]
+process_mode = 3
+ok_button_text = "APPLY & EXIT"
+dialog_text = "You have unsaved changes. Would you like to apply them before leaving?"
+cancel_button_text = "Unsaved Changes"

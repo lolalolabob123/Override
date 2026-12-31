@@ -29,48 +29,50 @@ func _input(event: InputEvent) -> void:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			mouse_motion += event.relative
 
-
 func _draw() -> void:
 	draw_rect(
 		Rect2(Vector2.ZERO, Vector2(284, 172)),
 		BACKGROUND_COLOR
 	)
 
-	# Movement keys
-	draw_key("W", "move_forward", Vector2(50, 10))
-	draw_key("A", "move_left", Vector2(10, 50))
-	draw_key("S", "move_backward", Vector2(50, 50))
-	draw_key("D", "move_right", Vector2(90, 50))
+	# Movement
+	draw_key("move_forward", Vector2(50, 10))
+	draw_key("move_left", Vector2(10, 50))
+	draw_key("move_backward", Vector2(50, 50))
+	draw_key("move_right", Vector2(90, 50))
 
 	# Jumping and sliding
 	draw_key(
-		"CTRL", "slide",
-		Vector2(10, 90), Vector2(48, 36)
+		"slide",
+		Vector2(10, 90),
+		Vector2(48, 36)
 	)
 
 	draw_key(
-		"SPACE", "jump",
-		Vector2(62, 90), Vector2(104, 36)
+		"jump",
+		Vector2(62, 90),
+		Vector2(104, 36)
 	)
 
 	# Restart controls
-	draw_key("R", "restart_race", Vector2(130, 10))
-	draw_key("T", "restart_checkpoint", Vector2(130, 50))
+	draw_key("restart_race", Vector2(130, 10))
+	draw_key("restart_checkpoint", Vector2(130, 50))
 
-	# Mouse buttons
-	draw_key("LMB", "fire", Vector2(180, 10), Vector2(44, 36))
-	draw_key("RMB", "grapple", Vector2(230, 10), Vector2(44, 36))
+	# Abilities
+	draw_key("fire", Vector2(180, 10), Vector2(44, 36))
+	draw_key("grapple", Vector2(230, 10), Vector2(44, 36))
 
-	# Mouse movement
 	draw_mouse_motion()
 
-
 func draw_key(
-	key_text: String,
 	action: String,
 	key_position: Vector2,
 	key_size: Vector2 = KEY_SIZE
 ) -> void:
+	var key_text: String = KeybindManager.get_binding_text(
+		action
+	).to_upper()
+
 	var pressed: bool = Input.is_action_pressed(action)
 
 	var background: Color = (
@@ -88,6 +90,19 @@ func draw_key(
 
 	var font: Font = ThemeDB.fallback_font
 	var font_size: int = 13
+	
+	while font_size > 8:
+		var measured_size := font.get_string_size(
+			key_text,
+			HORIZONTAL_ALIGNMENT_LEFT,
+			-1,
+			font_size
+		)
+
+		if measured_size.x <= key_size.x - 4.0:
+			break
+
+		font_size -= 1
 
 	var text_size := font.get_string_size(
 		key_text,
