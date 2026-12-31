@@ -13,6 +13,13 @@ var mouse_motion: Vector2 = Vector2.ZERO
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(284, 172)
+	SettingsManager.hud_settings_changed.connect(
+		apply_hud_settings
+	)
+
+	resized.connect(update_input_pivot)
+
+	apply_hud_settings()
 
 
 func _process(delta: float) -> void:
@@ -161,3 +168,24 @@ func draw_mouse_motion() -> void:
 		12,
 		Color.WHITE
 	)
+
+func update_input_pivot() -> void:
+	pivot_offset = size
+
+
+func apply_hud_settings() -> void:
+	visible = SettingsManager.show_input_display
+
+	modulate.a = SettingsManager.hud_opacity
+
+	update_input_pivot()
+
+	scale = Vector2.ONE * SettingsManager.hud_scale
+
+	set_process(visible)
+	set_process_input(visible)
+
+	if not visible:
+		mouse_motion = Vector2.ZERO
+	else:
+		queue_redraw()

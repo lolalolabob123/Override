@@ -530,6 +530,7 @@ func respawn(use_checkpoint: bool = false) -> void:
 	head.rotation = Vector3.ZERO
 
 	is_sliding = false
+	is_diving = false
 	slide_time = 0.0
 	slide_entry_speed = 0.0
 	slide_target_speed = 0.0
@@ -646,17 +647,31 @@ func update_slide_state(delta: float) -> void:
 		0.0,
 		slide_cooldown_remaining - delta
 	)
-	
-	if is_grappling:
+
+	if is_grappling or not is_on_floor():
 		is_sliding = false
 		return
 
-	var horizontal_speed := Vector2(
+	var horizontal_speed: float = Vector2(
 		velocity.x,
 		velocity.z
 	).length()
 
-	if not is_on_floor() or not Input.is_action_pressed("slide"):
+	if SettingsManager.is_slide_toggle():
+		if Input.is_action_just_pressed("slide"):
+			if is_sliding:
+				is_sliding = false
+
+			elif horizontal_speed >= slide_min_speed:
+				start_slide(horizontal_speed)
+
+		if is_sliding and horizontal_speed <= slide_stop_speed:
+			is_sliding = false
+
+		return
+
+	# Standard hold behaviour
+	if not Input.is_action_pressed("slide"):
 		is_sliding = false
 		return
 
@@ -1209,6 +1224,16 @@ func stop_grapple(play_release_sound: bool = true) -> void:
 	grapple_attach_pull_remaining = 0.0
 
 func handle_grapple_input() -> void:
+	if SettingsManager.is_grapple_toggle():
+		if Input.is_action_just_pressed("grapple"):
+			if is_grappling:
+				stop_grapple()
+			else:
+				start_grapple()
+
+		return
+
+	# Standard hold behaviour
 	if Input.is_action_just_pressed("grapple"):
 		start_grapple()
 
@@ -1530,11 +1555,16 @@ func apply_air_dive(delta: float) -> void:
 		is_diving = false
 		return
 
-	if Input.is_action_just_pressed("slide"):
-		is_diving = true
+	if SettingsManager.is_slide_toggle():
+		if Input.is_action_just_pressed("slide"):
+			is_diving = not is_diving
 
-	if not Input.is_action_pressed("slide"):
-		is_diving = false
+	else:
+		if Input.is_action_just_pressed("slide"):
+			is_diving = true
+
+		if not Input.is_action_pressed("slide"):
+			is_diving = false
 
 	if not is_diving:
 		return
@@ -1696,7 +1726,10 @@ func apply_dive_landing_boost(
 	if not was_diving or is_grappling:
 		return
 
-	if not Input.is_action_pressed("slide"):
+	if (
+		not SettingsManager.is_slide_toggle()
+		and not Input.is_action_pressed("slide")
+	):
 		return
 
 	var downward_speed := maxf(

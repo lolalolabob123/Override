@@ -1,5 +1,7 @@
 extends Node
 signal performance_overlay_changed(mode: int)
+signal hud_settings_changed
+signal accessibility_settings_changed
 
 const SAVE_PATH: String = "user://settings.cfg"
 
@@ -125,6 +127,99 @@ const GRAPHICS_PRESETS: Dictionary[int, Vector3i] = {
 	)
 }
 
+# HUD defaults
+const DEFAULT_SHOW_RACE_HUD: bool = true
+const DEFAULT_SHOW_SPEED_HUD: bool = true
+const DEFAULT_SHOW_CROSSHAIR: bool = true
+const DEFAULT_SHOW_TUTORIALS: bool = true
+const DEFAULT_SHOW_SPLIT_TIMES: bool = true
+const DEFAULT_SHOW_INPUT_DISPLAY: bool = false
+
+const DEFAULT_HUD_OPACITY: float = 1.0
+const DEFAULT_HUD_SCALE: float = 1.0
+
+const MIN_HUD_OPACITY: float = 0.20
+const MAX_HUD_OPACITY: float = 1.00
+
+const MIN_HUD_SCALE: float = 0.75
+const MAX_HUD_SCALE: float = 1.25
+
+enum SpeedUnit {
+	KMH = 0,
+	MPH = 1,
+	MPS = 2
+}
+
+const DEFAULT_SPEED_UNIT: int = SpeedUnit.KMH
+
+const SPEED_UNIT_OPTIONS: Dictionary = {
+	SpeedUnit.KMH: "km/h",
+	SpeedUnit.MPH: "mph",
+	SpeedUnit.MPS: "m/s"
+}
+
+# Accessibility defaults
+const DEFAULT_REDUCE_FLASHES: bool = false
+const DEFAULT_REDUCE_MOTION: bool = false
+const DEFAULT_HIGH_CONTRAST: bool = false
+
+const DEFAULT_CROSSHAIR_SIZE: float = 1.0
+const DEFAULT_TUTORIAL_DURATION: float = 1.0
+
+const MIN_CROSSHAIR_SIZE: float = 0.5
+const MAX_CROSSHAIR_SIZE: float = 2.0
+
+const MIN_TUTORIAL_DURATION: float = 0.5
+const MAX_TUTORIAL_DURATION: float = 3.0
+
+enum CrosshairColour {
+	WHITE = 0,
+	GREEN = 1,
+	CYAN = 2,
+	YELLOW = 3,
+	ORANGE = 4,
+	PINK = 5,
+	RED = 6,
+	BLACK = 7
+}
+
+const DEFAULT_CROSSHAIR_COLOUR: int = CrosshairColour.WHITE
+
+const CROSSHAIR_COLOUR_OPTIONS: Dictionary = {
+	CrosshairColour.WHITE: "White",
+	CrosshairColour.GREEN: "Green",
+	CrosshairColour.CYAN: "Cyan",
+	CrosshairColour.YELLOW: "Yellow",
+	CrosshairColour.ORANGE: "Orange",
+	CrosshairColour.PINK: "Pink",
+	CrosshairColour.RED: "Red",
+	CrosshairColour.BLACK: "Black"
+}
+
+const CROSSHAIR_COLOURS: Dictionary = {
+	CrosshairColour.WHITE: Color("#FFFFFF"),
+	CrosshairColour.GREEN: Color("#39E887"),
+	CrosshairColour.CYAN: Color("#58C4FF"),
+	CrosshairColour.YELLOW: Color("#FFDA20"),
+	CrosshairColour.ORANGE: Color("#FF8C32"),
+	CrosshairColour.PINK: Color("#FF65B5"),
+	CrosshairColour.RED: Color("#FF4545"),
+	CrosshairColour.BLACK: Color("#000000")
+}
+
+enum ActionInputMode {
+	HOLD = 0,
+	TOGGLE = 1
+}
+
+const DEFAULT_GRAPPLE_MODE: int = ActionInputMode.HOLD
+const DEFAULT_SLIDE_MODE: int = ActionInputMode.HOLD
+
+const ACTION_INPUT_MODE_OPTIONS: Dictionary = {
+	ActionInputMode.HOLD: "Hold",
+	ActionInputMode.TOGGLE: "Toggle"
+}
+
 var mouse_sensitivity: float = DEFAULT_MOUSE_SENSITIVITY
 var field_of_view: float = DEFAULT_FOV
 var invert_y: bool = DEFAULT_INVERT_Y
@@ -153,6 +248,31 @@ var performance_overlay_mode: int = (
 var _applied_shadow_quality: int = -1
 var _applied_directional_atlas_size: int = -1
 
+# HUD settings
+var show_race_hud: bool = DEFAULT_SHOW_RACE_HUD
+var show_speed_hud: bool = DEFAULT_SHOW_SPEED_HUD
+var show_crosshair: bool = DEFAULT_SHOW_CROSSHAIR
+var show_tutorials: bool = DEFAULT_SHOW_TUTORIALS
+var show_split_times: bool = DEFAULT_SHOW_SPLIT_TIMES
+var show_input_display: bool = DEFAULT_SHOW_INPUT_DISPLAY
+
+var speed_unit: int = DEFAULT_SPEED_UNIT
+var hud_opacity: float = DEFAULT_HUD_OPACITY
+var hud_scale: float = DEFAULT_HUD_SCALE
+
+# Accessibility settings
+var reduce_flashes: bool = DEFAULT_REDUCE_FLASHES
+var reduce_motion: bool = DEFAULT_REDUCE_MOTION
+var high_contrast: bool = DEFAULT_HIGH_CONTRAST
+
+var crosshair_colour: int = DEFAULT_CROSSHAIR_COLOUR
+var crosshair_size: float = DEFAULT_CROSSHAIR_SIZE
+
+var grapple_mode: int = DEFAULT_GRAPPLE_MODE
+var slide_mode: int = DEFAULT_SLIDE_MODE
+
+var tutorial_duration: float = DEFAULT_TUTORIAL_DURATION
+
 func _ready() -> void:
 	load_settings()
 	window_resolution = resolve_window_resolution(window_resolution)
@@ -172,6 +292,9 @@ func load_settings() -> void:
 	if error != OK:
 		push_warning("Unable to load settings.")
 		return
+	
+	load_hud_settings(config)
+	load_accessibility_settings(config)
 
 	var value: Variant = config.get_value(
 		"controls",
@@ -417,6 +540,9 @@ func save_settings() -> Error:
 		performance_overlay_mode
 	)
 
+	save_hud_settings(config)
+	save_accessibility_settings(config)
+
 	return config.save(SAVE_PATH)
 
 func apply_audio_settings() -> void:
@@ -484,10 +610,14 @@ func apply_display_settings() -> void:
 	print("VSYNC ENABLED | ", vsync_enabled)
 
 func apply_window_mode() -> void:
-	if DisplayServer.window_get_mode() == window_mode:
+	set_runtime_window_mode(window_mode)
+
+
+func set_runtime_window_mode(mode: int) -> void:
+	if DisplayServer.window_get_mode() == mode:
 		return
 
-	match window_mode:
+	match mode:
 		DisplayServer.WINDOW_MODE_WINDOWED:
 			DisplayServer.window_set_mode(
 				DisplayServer.WINDOW_MODE_WINDOWED
@@ -502,7 +632,6 @@ func apply_window_mode() -> void:
 			DisplayServer.window_set_mode(
 				DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 			)
-
 
 # Windowed resolutions are client-area sizes, not the design viewport.
 # Leave room for the Windows taskbar, title bar and window decorations.
@@ -574,33 +703,40 @@ func apply_window_resolution() -> void:
 	if window_mode != DisplayServer.WINDOW_MODE_WINDOWED:
 		return
 
-	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+	window_resolution = resolve_window_resolution(
+		window_resolution
+	)
+
+	set_runtime_window_resolution(window_resolution)
+
+
+func set_runtime_window_resolution(
+	resolution: Vector2i
+) -> void:
+	if DisplayServer.window_get_mode() != (
+		DisplayServer.WINDOW_MODE_WINDOWED
+	):
 		return
 
-	window_resolution = resolve_window_resolution(window_resolution)
-
-	if DisplayServer.window_get_size() == window_resolution:
+	if DisplayServer.window_get_size() == resolution:
 		return
 
 	var usable_rect := DisplayServer.screen_get_usable_rect(
 		DisplayServer.window_get_current_screen()
 	)
 
-	# Headless or unsupported windowing environments have no usable screen.
 	if usable_rect.size.x <= 0 or usable_rect.size.y <= 0:
 		return
 
-	DisplayServer.window_set_size(window_resolution)
+	DisplayServer.window_set_size(resolution)
 
 	var centered_position := usable_rect.position + Vector2i(
-		Vector2(usable_rect.size - window_resolution) * 0.5
+		Vector2(usable_rect.size - resolution) * 0.5
 	)
 
 	DisplayServer.window_set_position(centered_position)
 
-	print("WINDOW RESOLUTION | ", window_resolution)
-
-
+	print("WINDOW RESOLUTION | ", resolution)
 # Change only the root viewport's 3D render buffer.
 # Canvas/UI rendering and the window size remain independent.
 func apply_render_scale() -> void:
@@ -756,3 +892,335 @@ func cycle_performance_overlay() -> void:
 	performance_overlay_changed.emit(
 		performance_overlay_mode
 	)
+
+func preview_display_settings(
+	mode: int,
+	resolution: Vector2i
+) -> void:
+	set_runtime_window_mode(mode)
+
+	if mode == DisplayServer.WINDOW_MODE_WINDOWED:
+		set_runtime_window_resolution(
+			resolve_window_resolution(resolution)
+		)
+
+func load_hud_bool(
+	config: ConfigFile,
+	key: String,
+	default_value: bool
+) -> bool:
+	var value: Variant = config.get_value(
+		"hud",
+		key,
+		default_value
+	)
+
+	if typeof(value) == TYPE_BOOL:
+		return value
+
+	return default_value
+
+
+func load_hud_float(
+	config: ConfigFile,
+	key: String,
+	default_value: float,
+	minimum: float,
+	maximum: float
+) -> float:
+	var value: Variant = config.get_value(
+		"hud",
+		key,
+		default_value
+	)
+
+	if typeof(value) == TYPE_FLOAT or typeof(value) == TYPE_INT:
+		var number := float(value)
+
+		if is_finite(number):
+			return clampf(number, minimum, maximum)
+
+	return default_value
+
+func load_hud_settings(config: ConfigFile) -> void:
+	show_race_hud = load_hud_bool(
+		config,
+		"show_race_hud",
+		DEFAULT_SHOW_RACE_HUD
+	)
+
+	show_speed_hud = load_hud_bool(
+		config,
+		"show_speed_hud",
+		DEFAULT_SHOW_SPEED_HUD
+	)
+
+	show_crosshair = load_hud_bool(
+		config,
+		"show_crosshair",
+		DEFAULT_SHOW_CROSSHAIR
+	)
+
+	show_tutorials = load_hud_bool(
+		config,
+		"show_tutorials",
+		DEFAULT_SHOW_TUTORIALS
+	)
+
+	show_split_times = load_hud_bool(
+		config,
+		"show_split_times",
+		DEFAULT_SHOW_SPLIT_TIMES
+	)
+
+	show_input_display = load_hud_bool(
+		config,
+		"show_input_display",
+		DEFAULT_SHOW_INPUT_DISPLAY
+	)
+
+	hud_opacity = load_hud_float(
+		config,
+		"hud_opacity",
+		DEFAULT_HUD_OPACITY,
+		MIN_HUD_OPACITY,
+		MAX_HUD_OPACITY
+	)
+
+	hud_scale = load_hud_float(
+		config,
+		"hud_scale",
+		DEFAULT_HUD_SCALE,
+		MIN_HUD_SCALE,
+		MAX_HUD_SCALE
+	)
+
+	var unit_value: Variant = config.get_value(
+		"hud",
+		"speed_unit",
+		DEFAULT_SPEED_UNIT
+	)
+
+	speed_unit = DEFAULT_SPEED_UNIT
+
+	if typeof(unit_value) == TYPE_INT:
+		if SPEED_UNIT_OPTIONS.has(unit_value):
+			speed_unit = int(unit_value)
+
+func save_hud_settings(config: ConfigFile) -> void:
+	config.set_value("hud", "show_race_hud", show_race_hud)
+	config.set_value("hud", "show_speed_hud", show_speed_hud)
+	config.set_value("hud", "show_crosshair", show_crosshair)
+	config.set_value("hud", "show_tutorials", show_tutorials)
+	config.set_value("hud", "show_split_times", show_split_times)
+	config.set_value("hud", "show_input_display", show_input_display)
+
+	config.set_value("hud", "speed_unit", speed_unit)
+	config.set_value("hud", "hud_opacity", hud_opacity)
+	config.set_value("hud", "hud_scale", hud_scale)
+
+func convert_speed(metres_per_second: float) -> float:
+	match speed_unit:
+		SpeedUnit.KMH:
+			return metres_per_second * 3.6
+
+		SpeedUnit.MPH:
+			return metres_per_second * 2.236936
+
+		SpeedUnit.MPS:
+			return metres_per_second
+
+	return metres_per_second * 3.6
+
+
+func get_speed_unit_label() -> String:
+	return str(
+		SPEED_UNIT_OPTIONS.get(speed_unit, "km/h")
+	)
+
+func load_accessibility_bool(
+	config: ConfigFile,
+	key: String,
+	default_value: bool
+) -> bool:
+	var value: Variant = config.get_value(
+		"accessibility",
+		key,
+		default_value
+	)
+
+	if typeof(value) == TYPE_BOOL:
+		return value
+
+	return default_value
+
+func load_accessibility_float(
+	config: ConfigFile,
+	key: String,
+	default_value: float,
+	minimum: float,
+	maximum: float
+) -> float:
+	var value: Variant = config.get_value(
+		"accessibility",
+		key,
+		default_value
+	)
+
+	if typeof(value) == TYPE_FLOAT or typeof(value) == TYPE_INT:
+		var number := float(value)
+
+		if is_finite(number):
+			return clampf(number, minimum, maximum)
+
+	return default_value
+
+func load_accessibility_option(
+	config: ConfigFile,
+	key: String,
+	default_value: int,
+	options: Dictionary
+) -> int:
+	var value: Variant = config.get_value(
+		"accessibility",
+		key,
+		default_value
+	)
+
+	if typeof(value) == TYPE_INT:
+		if options.has(value):
+			return int(value)
+
+	return default_value
+
+func load_accessibility_settings(config: ConfigFile) -> void:
+	reduce_flashes = load_accessibility_bool(
+		config,
+		"reduce_flashes",
+		DEFAULT_REDUCE_FLASHES
+	)
+
+	reduce_motion = load_accessibility_bool(
+		config,
+		"reduce_motion",
+		DEFAULT_REDUCE_MOTION
+	)
+
+	high_contrast = load_accessibility_bool(
+		config,
+		"high_contrast",
+		DEFAULT_HIGH_CONTRAST
+	)
+
+	crosshair_colour = load_accessibility_option(
+		config,
+		"crosshair_colour",
+		DEFAULT_CROSSHAIR_COLOUR,
+		CROSSHAIR_COLOUR_OPTIONS
+	)
+
+	crosshair_size = load_accessibility_float(
+		config,
+		"crosshair_size",
+		DEFAULT_CROSSHAIR_SIZE,
+		MIN_CROSSHAIR_SIZE,
+		MAX_CROSSHAIR_SIZE
+	)
+
+	grapple_mode = load_accessibility_option(
+		config,
+		"grapple_mode",
+		DEFAULT_GRAPPLE_MODE,
+		ACTION_INPUT_MODE_OPTIONS
+	)
+
+	slide_mode = load_accessibility_option(
+		config,
+		"slide_mode",
+		DEFAULT_SLIDE_MODE,
+		ACTION_INPUT_MODE_OPTIONS
+	)
+
+	tutorial_duration = load_accessibility_float(
+		config,
+		"tutorial_duration",
+		DEFAULT_TUTORIAL_DURATION,
+		MIN_TUTORIAL_DURATION,
+		MAX_TUTORIAL_DURATION
+	)
+
+func save_accessibility_settings(config: ConfigFile) -> void:
+	config.set_value(
+		"accessibility",
+		"reduce_flashes",
+		reduce_flashes
+	)
+
+	config.set_value(
+		"accessibility",
+		"reduce_motion",
+		reduce_motion
+	)
+
+	config.set_value(
+		"accessibility",
+		"high_contrast",
+		high_contrast
+	)
+
+	config.set_value(
+		"accessibility",
+		"crosshair_colour",
+		crosshair_colour
+	)
+
+	config.set_value(
+		"accessibility",
+		"crosshair_size",
+		crosshair_size
+	)
+
+	config.set_value(
+		"accessibility",
+		"grapple_mode",
+		grapple_mode
+	)
+
+	config.set_value(
+		"accessibility",
+		"slide_mode",
+		slide_mode
+	)
+
+	config.set_value(
+		"accessibility",
+		"tutorial_duration",
+		tutorial_duration
+	)
+
+func get_crosshair_colour() -> Color:
+	return CROSSHAIR_COLOURS.get(
+		crosshair_colour,
+		Color.WHITE
+	)
+
+
+func get_adjusted_tutorial_duration(
+	base_duration: float
+) -> float:
+	return base_duration * tutorial_duration
+
+
+func get_effective_camera_strength() -> float:
+	if reduce_motion:
+		return 0.0
+
+	return camera_effects_strength
+
+
+func is_grapple_toggle() -> bool:
+	return grapple_mode == ActionInputMode.TOGGLE
+
+
+func is_slide_toggle() -> bool:
+	return slide_mode == ActionInputMode.TOGGLE

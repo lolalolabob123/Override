@@ -24,10 +24,47 @@ extends Control
 @export var grapple_bracket_size: float = 16.0
 @export var grapple_bracket_length: float = 5.0
 
+@export_group("Accessibility")
+
+@export var outline_thickness: float = 1.5
+@export var outline_dot_padding: float = 1.25
+
 var pulse_ready: bool = true
 var grapple_ready: bool = false
 var pulse_target_available: bool = false
 var pulse_hit_confirmed: bool = false
+
+func _ready() -> void:
+	SettingsManager.hud_settings_changed.connect(
+		apply_hud_settings
+	)
+
+	SettingsManager.accessibility_settings_changed.connect(
+		apply_hud_settings
+	)
+
+	resized.connect(update_crosshair_pivot)
+
+	apply_hud_settings()
+
+func update_crosshair_pivot() -> void:
+	pivot_offset = size * 0.5
+
+
+func apply_hud_settings() -> void:
+	visible = SettingsManager.show_crosshair
+
+	modulate.a = SettingsManager.hud_opacity
+
+	crosshair_color = (
+		SettingsManager.get_crosshair_colour()
+	)
+
+	update_crosshair_pivot()
+
+	scale = Vector2.ONE * SettingsManager.crosshair_size
+
+	queue_redraw()
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(player):
@@ -78,10 +115,25 @@ func draw_inner_crosshair(center: Vector2) -> void:
 		length = pulse_target_length
 		thickness = pulse_target_thickness
 
+	# Centre dot outline
+	if SettingsManager.high_contrast:
+		draw_circle(
+			center,
+			centre_dot_radius + outline_dot_padding,
+			get_outline_colour(color),
+			true,
+			-1.0,
+			true
+		)
+
+	# Centre dot
 	draw_circle(
 		center,
 		centre_dot_radius,
-		color
+		color,
+		true,
+		-1.0,
+		true
 	)
 
 	var directions: Array[Vector2] = [
@@ -95,12 +147,11 @@ func draw_inner_crosshair(center: Vector2) -> void:
 		var start := center + direction * gap
 		var end := center + direction * (gap + length)
 
-		draw_line(
+		draw_accessible_line(
 			start,
 			end,
 			color,
-			thickness,
-			true
+			thickness
 		)
 
 func draw_grapple_brackets(center: Vector2) -> void:
@@ -114,26 +165,24 @@ func draw_grapple_brackets(center: Vector2) -> void:
 				y
 			) * grapple_bracket_size
 
-			draw_line(
+			draw_accessible_line(
 				corner,
 				corner + Vector2(
 					-x * grapple_bracket_length,
 					0.0
 				),
 				grapple_color,
-				1.5,
-				true
+				1.5
 			)
 
-			draw_line(
+			draw_accessible_line(
 				corner,
 				corner + Vector2(
 					0.0,
 					-y * grapple_bracket_length
 				),
 				grapple_color,
-				1.5,
-				true
+				1.5
 			)
 
 func draw_pulse_hit_marker(center: Vector2) -> void:
@@ -150,17 +199,52 @@ func draw_pulse_hit_marker(center: Vector2) -> void:
 				pulse_hit_gap + pulse_hit_length
 			)
 
-			draw_line(
+			draw_accessible_line(
 				start,
 				end,
 				pulse_hit_color,
-				pulse_hit_thickness,
-				true
+				pulse_hit_thickness
 			)
-
 func _draw() -> void:
 	var center := size / 2.0
 
 	draw_inner_crosshair(center)
 	draw_grapple_brackets(center)
 	draw_pulse_hit_marker(center)
+
+func get_outline_colour(
+	foreground: Color
+) -> Color:
+	if foreground.srgb_to_linear().get_luminance() > 0.179:
+		return Color.BLACK
+
+	return Color.WHITE
+
+func draw_accessible_line(
+	start: Vector2,
+	end: Vector2,
+	line_colour: Color,
+	thickness: float
+) -> void:
+	if SettingsManager.high_contrast:
+		var direction := (end - start).normalized()
+
+		var outline_colour := get_outline_colour(
+			line_colour
+		)
+
+		draw_line(
+			start - direction * outline_thickness,
+			end + direction * outline_thickness,
+			outline_colour,
+			thickness + outline_thickness * 2.0,
+			true
+		)
+
+	draw_line(
+		start,
+		end,
+		line_colour,
+		thickness,
+		true
+	)

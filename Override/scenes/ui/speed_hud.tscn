@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbujjwyovh58x"]
 
 [ext_resource type="Script" uid="uid://cew2f3fpakf15" path="res://scenes/ui/speed_hud.gd" id="1_5rbow"]
+[ext_resource type="PackedScene" uid="uid://b0opo0hdxfyri" path="res://scenes/ui/input_display.tscn" id="2_rm3vf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y7ya3"]
 bg_color = Color(0.0627451, 0.10980392, 0.15294118, 0.9490196)
@@ -79,3 +80,16 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_rm3vf")
 max_value = 130.0
 step = 0.1
 show_percentage = false
+
+[node name="InputDisplay" parent="." unique_id=1932787231 instance=ExtResource("2_rm3vf")]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -308.0
+offset_top = -196.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0

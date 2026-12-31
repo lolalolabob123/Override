@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @export var race_manager: Node
+@onready var race_panel: PanelContainer = $Panel
 
 @onready var timer_label: Label = $Panel/Margin/Stats/Timer
 @onready var checkpoint_label: Label = $Panel/Margin/Stats/CheckpointProgress
@@ -18,6 +19,43 @@ extends CanvasLayer
 @onready var section_delta_label: Label = (
 	$SectionPanel/Margin/Stats/SectionDelta
 )
+
+func _ready() -> void:
+	SettingsManager.hud_settings_changed.connect(
+		apply_hud_settings
+	)
+
+	section_panel.resized.connect(
+		update_section_pivot
+	)
+
+	apply_hud_settings()
+
+
+func apply_hud_settings() -> void:
+	race_panel.visible = SettingsManager.show_race_hud
+
+	var opacity: float = SettingsManager.hud_opacity
+	var hud_size: float = SettingsManager.hud_scale
+
+	race_panel.modulate.a = opacity
+	section_panel.modulate.a = opacity
+
+	race_panel.scale = Vector2.ONE * hud_size
+
+	update_section_pivot()
+
+	section_panel.scale = Vector2.ONE * hud_size
+
+	if is_instance_valid(race_manager):
+		update_section_comparison()
+
+
+func update_section_pivot() -> void:
+	section_panel.pivot_offset = Vector2(
+		section_panel.size.x,
+		0.0
+	)
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(race_manager):
@@ -56,13 +94,23 @@ func _process(_delta: float) -> void:
 	update_section_comparison()
 
 func update_section_comparison() -> void:
+	if not SettingsManager.show_race_hud:
+		section_panel.hide()
+		return
+
 	if race_manager.last_section_time < 0.0:
 		section_panel.hide()
 		return
-	
+
 	section_panel.show()
-	section_best_label.show()
-	section_delta_label.show()
+
+	section_best_label.visible = (
+		SettingsManager.show_split_times
+	)
+
+	section_delta_label.visible = (
+		SettingsManager.show_split_times
+	)
 
 	section_best_label.text = "BEST: %s" % (
 		race_manager.format_time(

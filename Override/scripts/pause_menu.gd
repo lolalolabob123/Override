@@ -55,19 +55,15 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if KeybindManager.is_rebinding:
 		return
-	
-	if (
-		get_tree().paused
-		and not overlay.visible
-		and not is_instance_valid(settings_menu)
-	):
+
+	if is_instance_valid(settings_menu):
+		return
+
+	if get_tree().paused and not overlay.visible:
 		return
 
 	if event.is_action_pressed("pause"):
-		if is_instance_valid(settings_menu):
-			close_settings()
-
-		elif overlay.visible:
+		if overlay.visible:
 			resume_game()
 
 		elif not get_tree().paused:

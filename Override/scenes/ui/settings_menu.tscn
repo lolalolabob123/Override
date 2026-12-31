@@ -87,6 +87,12 @@ layout_mode = 2
 toggle_mode = true
 text = "CONTROLS"
 
+[node name="HUDButton" type="Button" parent="PageMargin/Content/Body/CategoryList" unique_id=426624323]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+text = "HUD"
+
 [node name="DisplayButton" type="Button" parent="PageMargin/Content/Body/CategoryList" unique_id=165306746]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
@@ -98,6 +104,12 @@ custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 text = "AUDIO"
+
+[node name="AccessibilityButton" type="Button" parent="PageMargin/Content/Body/CategoryList" unique_id=111457611]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+text = "ACCESSIBILITY"
 
 [node name="SettingsPanel" type="PanelContainer" parent="PageMargin/Content/Body" unique_id=925013208]
 layout_mode = 2
@@ -243,6 +255,309 @@ step = 0.05
 value = 1.0
 
 [node name="CameraEffectsValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/GameplayPage/CameraEffectsRow" unique_id=495410657]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="HUDPage" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages" unique_id=1993481335]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RaceHUDRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=117524417]
+layout_mode = 2
+
+[node name="RaceHUDLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/RaceHUDRow" unique_id=1427623745]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Show race HUD"
+
+[node name="RaceHUDToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/RaceHUDRow" unique_id=703966801]
+layout_mode = 2
+button_pressed = true
+
+[node name="SpeedHUDRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=1609472080]
+layout_mode = 2
+
+[node name="SpeedHUDLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/SpeedHUDRow" unique_id=1580221476]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Show speedometer"
+
+[node name="SpeedHUDToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/SpeedHUDRow" unique_id=170396056]
+layout_mode = 2
+button_pressed = true
+
+[node name="CrosshairRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=387062584]
+layout_mode = 2
+
+[node name="CrosshairLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/CrosshairRow" unique_id=1444644813]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Show crosshair"
+
+[node name="CrosshairToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/CrosshairRow" unique_id=402357124]
+layout_mode = 2
+button_pressed = true
+
+[node name="TutorialsRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=1423360731]
+layout_mode = 2
+
+[node name="TutorialsLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/TutorialsRow" unique_id=1196953907]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Show tutorial prompts"
+
+[node name="TutorialsToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/TutorialsRow" unique_id=473601006]
+layout_mode = 2
+button_pressed = true
+
+[node name="SplitTimesRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=895018671]
+layout_mode = 2
+
+[node name="SplitTimesLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/SplitTimesRow" unique_id=44785605]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Show checkpoint time differences"
+
+[node name="SplitTimesToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/SplitTimesRow" unique_id=41029723]
+layout_mode = 2
+button_pressed = true
+
+[node name="InputDisplayRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=819959159]
+layout_mode = 2
+
+[node name="InputDisplayLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/InputDisplayRow" unique_id=155569074]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Show input display"
+
+[node name="InputDisplayToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/InputDisplayRow" unique_id=1379147518]
+layout_mode = 2
+
+[node name="SpeedUnitsRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=767944162]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="SpeedUnitsLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/SpeedUnitsRow" unique_id=49781116]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Speed units"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/SpeedUnitsRow" unique_id=2063993756]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeedUnitsOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/SpeedUnitsRow" unique_id=1517887233]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="HUDOpacityRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=1222091130]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="HUDOpacityLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/HUDOpacityRow" unique_id=1947082431]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "HUD opacity"
+
+[node name="HUDOpacitySlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/HUDOpacityRow" unique_id=420960436]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HUDOpacityValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/HUDOpacityRow" unique_id=1064883451]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="HUDScaleRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage" unique_id=1247304850]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="HUDScaleLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/HUDScaleRow" unique_id=32116784]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "HUD scale"
+
+[node name="HUDScaleSlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/HUDScaleRow" unique_id=1136360282]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.75
+max_value = 1.25
+step = 0.05
+value = 1.0
+
+[node name="HUDScaleValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/HUDPage/HUDScaleRow" unique_id=847370632]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="AccessibilityPage" type="VBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages" unique_id=1285250598]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ReduceFlashesRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage" unique_id=828593472]
+layout_mode = 2
+
+[node name="ReduceFlashesLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/ReduceFlashesRow" unique_id=1775966953]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Reduce flashes"
+
+[node name="ReduceFlashesToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/ReduceFlashesRow" unique_id=2029985255]
+layout_mode = 2
+
+[node name="ReduceMotionRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage" unique_id=372650391]
+layout_mode = 2
+
+[node name="ReduceMotionLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/ReduceMotionRow" unique_id=1395793459]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Reduce camera motion"
+
+[node name="ReduceMotionToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/ReduceMotionRow" unique_id=1682003153]
+layout_mode = 2
+
+[node name="HighContrastRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage" unique_id=2019553687]
+layout_mode = 2
+
+[node name="HighContrastLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/HighContrastRow" unique_id=262142622]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "High-contrast crosshair"
+
+[node name="HighContrastToggle" type="CheckButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/HighContrastRow" unique_id=626688321]
+layout_mode = 2
+
+[node name="CrosshairColourRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage" unique_id=635888497]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="CrosshairColourLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/CrosshairColourRow" unique_id=840817420]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Crosshair colour"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/CrosshairColourRow" unique_id=1848989768]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CrosshairColourOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/CrosshairColourRow" unique_id=1320873219]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="CrosshairSizeRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage" unique_id=476913613]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CrosshairSizeLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/CrosshairSizeRow" unique_id=1045049837]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Crosshair size"
+
+[node name="CrosshairSizeSlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/CrosshairSizeRow" unique_id=784806212]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.5
+max_value = 2.0
+step = 0.1
+value = 1.0
+
+[node name="CrosshairSizeValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/CrosshairSizeRow" unique_id=257176912]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="GrappleModeRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage" unique_id=983702936]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="GrappleModeLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/GrappleModeRow" unique_id=901706402]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Grapple input mode"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/GrappleModeRow" unique_id=1184412514]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GrappleModeOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/GrappleModeRow" unique_id=1614229171]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="SlideModeRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage" unique_id=496670438]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="SlideModeLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/SlideModeRow" unique_id=186873806]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Slide input mode"
+
+[node name="Spacer" type="Control" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/SlideModeRow" unique_id=93701917]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SlideModeOption" type="OptionButton" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/SlideModeRow" unique_id=434446259]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="TutorialDurationRow" type="HBoxContainer" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage" unique_id=135500177]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TutorialDurationLabel" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/TutorialDurationRow" unique_id=495519243]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Tutorial duration"
+
+[node name="TutorialDurationSlider" type="HSlider" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/TutorialDurationRow" unique_id=312747389]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.5
+max_value = 3.0
+step = 0.25
+value = 1.0
+
+[node name="TutorialDurationValue" type="Label" parent="PageMargin/Content/Body/SettingsPanel/Margin/Content/Pages/AccessibilityPage/TutorialDurationRow" unique_id=690042653]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.34509805, 0.76862746, 1, 1)
@@ -516,6 +831,17 @@ text = "APPLY"
 
 [node name="UnsavedChangesDialog" type="ConfirmationDialog" parent="." unique_id=42597292]
 process_mode = 3
+title = "Unsaved Changes"
 ok_button_text = "APPLY & EXIT"
 dialog_text = "You have unsaved changes. Would you like to apply them before leaving?"
-cancel_button_text = "Unsaved Changes"
+cancel_button_text = "CANCEL"
+
+[node name="DisplayConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=1101381593]
+title = "Keep Display Settings?"
+ok_button_text = "KEEP CHANGES"
+dialog_text = "Your display settings will revert in 15 seconds."
+cancel_button_text = "REVERT"
+
+[node name="RevertTimer" type="Timer" parent="DisplayConfirmationDialog" unique_id=2129581389]
+process_mode = 3
+ignore_time_scale = true
