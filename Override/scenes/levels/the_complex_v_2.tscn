@@ -2033,7 +2033,7 @@ player = NodePath("../Player")
 [node name="SlideTutorialTrigger" parent="TutorialTriggers" unique_id=1241243529 node_paths=PackedStringArray("tutorial_hud") instance=ExtResource("56_gqafj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33, 60)
 tutorial_hud = NodePath("../../TutorialHUD")
-message = "Hold {slide} — Slide to build speed"
+message = "{slide_instruction} {slide} — Slide to build speed"
 
 [node name="CollisionShape3D" parent="TutorialTriggers/SlideTutorialTrigger" index="0" unique_id=1183020545]
 shape = SubResource("BoxShape3D_vvssa")
@@ -2041,7 +2041,7 @@ shape = SubResource("BoxShape3D_vvssa")
 [node name="GrappleTutorialTrigger" parent="TutorialTriggers" unique_id=1349880382 node_paths=PackedStringArray("tutorial_hud") instance=ExtResource("56_gqafj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 5)
 tutorial_hud = NodePath("../../TutorialHUD")
-message = "Aim at a blue anchor • Hold {grapple} to grapple • Release to detach"
+message = "Aim at a blue anchor • {grapple_instruction} {grapple} to grapple • {grapple_release}"
 display_duration = 5.0
 
 [node name="CollisionShape3D" parent="TutorialTriggers/GrappleTutorialTrigger" index="0" unique_id=1183020545]
@@ -2059,7 +2059,7 @@ shape = SubResource("BoxShape3D_eqvbc")
 [node name="DiveTutorialTrigger" parent="TutorialTriggers" unique_id=499112504 node_paths=PackedStringArray("tutorial_hud") instance=ExtResource("56_gqafj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155, 22, -158)
 tutorial_hud = NodePath("../../TutorialHUD")
-message = "Jump, then hold {slide} — Dive onto downhill slopes for extra speed"
+message = "Jump, then {slide_instruction} {slide} — Dive onto downhill slopes for extra speed"
 display_duration = 6.0
 
 [node name="CollisionShape3D" parent="TutorialTriggers/DiveTutorialTrigger" index="0" unique_id=1183020545]

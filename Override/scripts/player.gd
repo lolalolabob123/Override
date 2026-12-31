@@ -190,6 +190,8 @@ var grapple_tension_mix: float = 0.0
 @export var grapple_tension_fade_in: float = 0.06
 @export var grapple_tension_fade_out: float = 0.10
 
+var pulse_material: StandardMaterial3D
+
 func _ready() -> void:
 	spawn_transform = global_transform
 	
@@ -248,6 +250,10 @@ func _ready() -> void:
 	)
 	
 	setup_pulse_visuals()
+	
+	SettingsManager.accessibility_settings_changed.connect(
+		apply_accessibility_effects
+	)
 	
 	pulse_impact_audio.top_level = true
 
@@ -781,7 +787,7 @@ func update_camera_effects(delta: float) -> void:
 	)
 
 	var effects_strength: float = (
-		SettingsManager.camera_effects_strength
+		SettingsManager.get_effective_camera_strength()
 	)
 
 	var target_fov: float = SettingsManager.field_of_view
@@ -1380,7 +1386,12 @@ func fire_pulse() -> void:
 
 		pulse_impact_remaining = pulse_impact_duration
 		pulse_impact.scale = Vector3.ONE * 0.65
-		pulse_impact.show()
+		
+		if not SettingsManager.reduce_flashes:
+			pulse_impact.show()
+		else:
+			pulse_impact.hide()
+			pulse_impact_remaining = 0.0
 
 		print("PULSE HIT: ", collider)
 
@@ -1428,15 +1439,16 @@ func setup_pulse_visuals() -> void:
 
 	pulse_impact.mesh = impact_mesh
 
-	var material := StandardMaterial3D.new()
+	pulse_material = StandardMaterial3D.new()
 
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = pulse_color
-	material.emission_enabled = true
-	material.emission = pulse_color
+	pulse_material.shading_mode = (
+		BaseMaterial3D.SHADING_MODE_UNSHADED
+	)
 
-	pulse_beam.material_override = material
-	pulse_impact.material_override = material
+	pulse_beam.material_override = pulse_material
+	pulse_impact.material_override = pulse_material
+
+	apply_accessibility_effects()
 
 	pulse_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pulse_impact.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -1519,6 +1531,8 @@ func update_pulse_visuals(delta: float) -> void:
 				0.05,
 				(impact_progress - 0.25) / 0.75
 			)
+		
+		pulse_impact.scale = Vector3.ONE * impact_scale
 
 		if pulse_impact_remaining <= 0.0:
 			pulse_impact.hide()
@@ -1839,3 +1853,23 @@ func is_valid_grapple_target(collider: Object) -> bool:
 		return collider.get_collision_layer_value(3)
 
 	return false
+
+func apply_accessibility_effects() -> void:
+	if not is_instance_valid(pulse_material):
+		return
+
+	if SettingsManager.reduce_flashes:
+		pulse_material.albedo_color = (
+			pulse_color.darkened(0.45)
+		)
+
+		pulse_material.emission_enabled = false
+
+		pulse_impact.hide()
+		pulse_impact_remaining = 0.0
+
+	else:
+		pulse_material.albedo_color = pulse_color
+
+		pulse_material.emission_enabled = true
+		pulse_material.emission = pulse_color
