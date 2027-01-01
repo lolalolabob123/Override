@@ -543,7 +543,10 @@ func save_settings() -> Error:
 	save_hud_settings(config)
 	save_accessibility_settings(config)
 
-	return config.save(SAVE_PATH)
+	return ConfigStorage.save_safely(
+		config,
+		SAVE_PATH
+	)
 
 func apply_audio_settings() -> void:
 	apply_bus_volume("Master", master_volume)

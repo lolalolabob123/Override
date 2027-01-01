@@ -212,7 +212,10 @@ func save_bindings(bindings: Dictionary) -> Error:
 				int(event.button_index)
 			)
 
-	var error: Error = config.save(SAVE_PATH)
+	var error: Error = ConfigStorage.save_safely(
+		config,
+		SAVE_PATH
+	)
 
 	if error != OK:
 		return error
