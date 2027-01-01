@@ -20,23 +20,18 @@ extends Resource
 
 
 func get_record_key() -> String:
-	return "%s_%d_laps" % [track_id, total_laps]
+	return RaceRules.get_record_key(
+		track_id,
+		total_laps
+	)
 
 func get_medal_name(time: float) -> String:
-	if time <= 0.0:
-		return "NONE"
-
-	if gold_time > 0.0 and time <= gold_time:
-		return "GOLD"
-
-	if silver_time > 0.0 and time <= silver_time:
-		return "SILVER"
-
-	if bronze_time > 0.0 and time <= bronze_time:
-		return "BRONZE"
-
-	return "NONE"
-
+	return RaceRules.get_medal_name(
+		time,
+		bronze_time,
+		silver_time,
+		gold_time
+	)
 
 func get_medal_color(time: float) -> Color:
 	match get_medal_name(time):

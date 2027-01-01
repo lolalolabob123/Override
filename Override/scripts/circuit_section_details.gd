@@ -169,17 +169,7 @@ func format_time(time: float) -> String:
 	if time <= 0.0:
 		return "--:--.---"
 
-	var total_ms := roundi(time * 1000.0)
-
-	var minutes := floori(total_ms / 60000.0)
-	var seconds := floori((total_ms % 60000) / 1000.0)
-	var milliseconds := total_ms % 1000
-
-	return "%02d:%02d.%03d" % [
-		minutes,
-		seconds,
-		milliseconds
-	]
+	return RaceTime.format_seconds(time)
 
 
 func clear_selection() -> void:

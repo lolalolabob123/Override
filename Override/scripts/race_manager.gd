@@ -142,17 +142,7 @@ func get_formatted_time() -> String:
 
 
 func format_time(time: float) -> String:
-	var total_ms: int = roundi(maxf(time, 0.0) * 1000.0)
-
-	var minutes: int = floori(total_ms / 60000.0)
-	var seconds: int = floori((total_ms % 60000) / 1000.0)
-	var milliseconds: int = total_ms % 1000
-
-	return "%02d:%02d.%03d" % [
-		minutes,
-		seconds,
-		milliseconds
-	]
+	return RaceTime.format_seconds(maxf(time, 0.0))
 
 func reach_checkpoint(
 	checkpoint_index: int,
@@ -248,7 +238,10 @@ func save_checkpoint_spawn(spawn: Transform3D) -> void:
 	has_checkpoint_spawn = true
 
 func get_record_key() -> String:
-	return "%s_%d_laps" % [track_id, total_laps]
+	return RaceRules.get_record_key(
+		track_id,
+		total_laps
+	)
 
 func update_race_records() -> void:
 	var record_key := get_record_key()
@@ -391,27 +384,28 @@ func get_medal_for_time(time: float) -> Medal:
 	if time <= 0.0 or total_laps != medal_laps:
 		return Medal.NONE
 
+	var medal_name: String
+
 	if circuit_data != null:
-		match circuit_data.get_medal_name(time):
-			"GOLD":
-				return Medal.GOLD
+		medal_name = circuit_data.get_medal_name(time)
 
-			"SILVER":
-				return Medal.SILVER
+	else:
+		medal_name = RaceRules.get_medal_name(
+			time,
+			bronze_medal_time,
+			silver_medal_time,
+			gold_medal_time
+		)
 
-			"BRONZE":
-				return Medal.BRONZE
+	match medal_name:
+		"GOLD":
+			return Medal.GOLD
 
-		return Medal.NONE
+		"SILVER":
+			return Medal.SILVER
 
-	if gold_medal_time > 0.0 and time <= gold_medal_time:
-		return Medal.GOLD
-
-	if silver_medal_time > 0.0 and time <= silver_medal_time:
-		return Medal.SILVER
-
-	if bronze_medal_time > 0.0 and time <= bronze_medal_time:
-		return Medal.BRONZE
+		"BRONZE":
+			return Medal.BRONZE
 
 	return Medal.NONE
 

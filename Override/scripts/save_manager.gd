@@ -45,52 +45,6 @@ func get_personal_best(track_id: String) -> float:
 
 	return best_time
 
-func save_personal_best(
-	track_id: String,
-	race_time: float
-) -> bool:
-
-	if track_id.strip_edges().is_empty():
-		push_warning("Cannot save a record without a track ID.")
-		return false
-
-	if not is_finite(race_time) or race_time <= 0.0:
-		push_warning("Cannot save an invalid race time.")
-		return false
-
-	var previous_best: float = get_personal_best(track_id)
-
-	if previous_best > 0.0 and race_time >= previous_best:
-		return false
-
-	var previous_value: Variant = null
-
-	if records.has_section_key("personal_bests", track_id):
-		previous_value = records.get_value(
-			"personal_bests",
-			track_id
-		)
-
-	records.set_value(
-		"personal_bests",
-		track_id,
-		race_time
-	)
-
-	var error := save_records()
-
-	if error != OK:
-		records.set_value(
-			"personal_bests",
-			track_id,
-			previous_value
-		)
-
-		push_error("Unable to save race records.")
-		return false
-
-	return true
-
 func save_records() -> Error:
 	var error := records.save(TEMP_PATH)
 

@@ -101,17 +101,7 @@ func update_circuit_details() -> void:
 
 
 func format_time(seconds: float) -> String:
-	var total_ms: int = roundi(seconds * 1000.0)
-
-	var minutes: int = floori(total_ms / 60000.0)
-	var secs: int = floori(total_ms / 1000.0) % 60
-	var milliseconds: int = total_ms % 1000
-
-	return "%02d:%02d.%03d" % [
-		minutes,
-		secs,
-		milliseconds
-	]
+	return RaceTime.format_seconds(seconds)
 
 func update_medal_display(personal_best: float) -> void:
 	var medal_name: String = circuit.get_medal_name(
