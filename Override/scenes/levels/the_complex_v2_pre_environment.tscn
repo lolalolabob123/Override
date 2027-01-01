@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bkkpiq0o8wyi1"]
+[gd_scene format=4 uid="uid://b3fwi73b8k06i"]
 
 [ext_resource type="Material" uid="uid://c28dqpmribbxp" path="res://assets/materials/mat_structure_dark.tres" id="1_ipmlk"]
 [ext_resource type="Material" uid="uid://eh72vv2raogr" path="res://assets/materials/mat_route_main.tres" id="2_mp522"]
@@ -47,7 +47,7 @@ size = Vector3(8, 0.5, 0.04)
 material = ExtResource("8_070k1")
 size = Vector3(11, 0.02, 0.6)
 
-[sub_resource type="Curve3D" id="Curve3D_ugh6t"]
+[sub_resource type="Curve3D" id="Curve3D_ipmlk"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, -6.667, 0, 0, 0, 0, 0, 6.667, 0, 0, -27.270164, 0, 0, -20, -27.270164, 0, 0, 10.608, 0, 0, 49.377, 0, -69.377, -10.608, 0, 0, 0, 0, 0, 81.2, 0, -69.377),
@@ -67,7 +67,7 @@ size = Vector3(0.04, 0.4, 4)
 material = ExtResource("8_070k1")
 size = Vector3(6, 0.04, 1.5)
 
-[sub_resource type="Curve3D" id="Curve3D_px0cx"]
+[sub_resource type="Curve3D" id="Curve3D_mp522"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, -13.333, 0, 0, 0, 0, 0, 13.333, 0, 0, -9.933, 0, 0, -40, 0, 0, 9.933, 0, 0, -27.270164, 0, 0, -69.8, -27.270164, 0, 0, 10.608, 0, 0, 49.377, 0, -119.177, -10.608, 0, 0, 0, 0, 0, 81.2, 0, -119.177),
@@ -75,13 +75,13 @@ _data = {
 }
 point_count = 5
 
-[sub_resource type="Curve" id="Curve_iie23"]
+[sub_resource type="Curve" id="Curve_bs0ub"]
 resource_local_to_scene = true
 _limits = [0.25, 3.0, 0.0, 1.0]
 _data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.223, 2), 0.0, 0.0, 0, 0, Vector2(0.389, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[sub_resource type="Curve3D" id="Curve3D_ockjo"]
+[sub_resource type="Curve3D" id="Curve3D_60nno"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, -2.54, 15.1, 0, 0, 0, 0, 2.54, -15.1, 0, -1.3, 8, 0, -7.63, 45.3, 6, 0, -10, -6, 0, 10, -14, -9.126, 73.5, 12, 0, 0, 0, 0, 0, -36, -9.126, 99.11),
@@ -89,7 +89,7 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="Curve3D" id="Curve3D_nrb5e"]
+[sub_resource type="Curve3D" id="Curve3D_5tjbs"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 8, 0, 0, 0, 0, 0, -7.595, 0, 0, 16.569, 0, 0, 22.784, 0, 0, 0, 0, -16.569, 0, 0, 1.3, 52.784, 0, 30, 0, 0, -1.167, 0, 0, 0, 52.784, 0, 33.5),
@@ -97,7 +97,7 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="Curve3D" id="Curve3D_lr3ka"]
+[sub_resource type="Curve3D" id="Curve3D_ai5sq"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 18.21656, 0, 0, 0, 18.21656, 0, 0, -0.1, 0, 0, -32.984, 0, 32.984, 0.067, 0, 0, 0, 0, 0, -33.184, 0, 32.984),
@@ -105,7 +105,7 @@ _data = {
 }
 point_count = 3
 
-[sub_resource type="Curve3D" id="Curve3D_culer"]
+[sub_resource type="Curve3D" id="Curve3D_30epg"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 7.595, 0, 0, 0, 0, 0, -7.595, 0, 0, 16.569, 0, 0, 22.784, 0, 0, 0, 0, -16.569, 0, 0, 8, 52.784, 0, 30, 0, 2.727, -7, 0, -2.727, 7, 52.784, -6.818, 50, 0, 0, -8, 0, 0, 10.601, 52.784, -13.636, 70, 0, 0, -10.601, 0, 0, 18.216, 52.784, -13.636, 101.803, 18.216, 0, 0, -30.533, 0, 0, 19.8, -13.636, 134.787, 30.533, 0, 0, 0, 0, 0, -71.8, -13.636, 134.787),
@@ -132,7 +132,7 @@ size = Vector3(0.25, 0.02, 102)
 material = ExtResource("8_070k1")
 size = Vector3(11, 0.02, 0.5)
 
-[sub_resource type="Curve3D" id="Curve3D_t3kwp"]
+[sub_resource type="Curve3D" id="Curve3D_070k1"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, -18, 0, 0, 10, 48.284, 0, 35, 0, 0, -10, 0, 0, 18, 48.284, 0, 67.568, 0, 0, -16, 0, 0, 0, 0, 0, 102.568),
@@ -140,7 +140,7 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="Curve3D" id="Curve3D_joyuh"]
+[sub_resource type="Curve3D" id="Curve3D_qi2g1"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, -3.333, 0, 0, 0, 0, 0, 3.333, 0, 0, -20.611267, 0, 0, -10, 0, 0, 0, 0, -20.611267, 0, 0, 5.0833, -47.32, 0, 37.32, 0, 0, -5.0233, 0, 0, 0, -47.32, 0, 52.39),
@@ -148,7 +148,7 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="Curve3D" id="Curve3D_ax3ks"]
+[sub_resource type="Curve3D" id="Curve3D_6xmaq"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 10, 0, 0, 0, 16.569, 0, 0, -16.569, 0, 0, -30, 5, 30, 0, -4, 16.569, 0, 4, -16.569, -60, 12, 0, 0, -3, 15, 0, 3, -15, -60, 20, -45, 0, 0, 16, 0, 0, -3.333, -11.88, 24.636, -78.368, 0, 0, 3.333, 0, 0, 0, -11.88, 24.636, -88.368),
@@ -501,7 +501,7 @@ material = ExtResource("1_ipmlk")
 [node name="ProcessingCornerTrack" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=536198486 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, -114.8)
 visible = false
-curve = SubResource("Curve3D_ugh6t")
+curve = SubResource("Curve3D_ipmlk")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
@@ -626,10 +626,10 @@ chevron_spacing = 8.0
 
 [node name="ProcessingMainTrack" parent="Geometry/Sector03_Transfer/ProcessingCircuit" unique_id=1064626918 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, -65)
-curve = SubResource("Curve3D_px0cx")
+curve = SubResource("Curve3D_mp522")
 track_width = 12.0
 use_variable_width = true
-width_profile = SubResource("Curve_iie23")
+width_profile = SubResource("Curve_bs0ub")
 track_thickness = 2.0
 sample_spacing = 0.5
 chevron_material = ExtResource("11_x4foj")
@@ -736,7 +736,7 @@ reverse_direction = true
 
 [node name="DescentTechnicalTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback/CompetitiveShortcut" unique_id=189022484 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 14.49, -148.5)
-curve = SubResource("Curve3D_ockjo")
+curve = SubResource("Curve3D_60nno")
 track_width = 8.0
 track_thickness = 2.0
 sample_spacing = 0.5
@@ -811,7 +811,7 @@ text = "02"
 [node name="DescentApproachTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=1417431659 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 19, -184.177)
 visible = false
-curve = SubResource("Curve3D_nrb5e")
+curve = SubResource("Curve3D_5tjbs")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
@@ -820,7 +820,7 @@ chevron_material = ExtResource("11_x4foj")
 [node name="DescentReturnTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=170072106 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183.784, 5.364, -82.374)
 visible = false
-curve = SubResource("Curve3D_lr3ka")
+curve = SubResource("Curve3D_ai5sq")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
@@ -828,7 +828,7 @@ chevron_material = ExtResource("11_x4foj")
 
 [node name="DescentMainTrack" parent="Geometry/Sector04_Descent/DescendingSwitchback" unique_id=496274694 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 19, -184.177)
-curve = SubResource("Curve3D_culer")
+curve = SubResource("Curve3D_30epg")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
@@ -1110,7 +1110,7 @@ text = "DIRECT CROSSING"
 
 [node name="CrossingBypassTrack" parent="Geometry/Sector05_Transformation/TransformationCircuit/IndustrialCrossing" unique_id=1100370068 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 5.364, 27.2)
-curve = SubResource("Curve3D_t3kwp")
+curve = SubResource("Curve3D_070k1")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
@@ -1120,7 +1120,7 @@ chevron_material = ExtResource("11_x4foj")
 
 [node name="TransformationApproachTrack" parent="Geometry/Sector05_Transformation/TransformationCircuit" unique_id=677679352 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.2, 5.364, -49.39)
-curve = SubResource("Curve3D_joyuh")
+curve = SubResource("Curve3D_qi2g1")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
@@ -1143,7 +1143,7 @@ chevron_length = 2.0
 
 [node name="AscentMainTrack" parent="Geometry/Sector06_Ascent/FinalAscent" unique_id=339333018 instance=ExtResource("10_6xmaq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.88, 5.364, 178.368)
-curve = SubResource("Curve3D_ax3ks")
+curve = SubResource("Curve3D_6xmaq")
 track_width = 12.0
 track_thickness = 2.0
 sample_spacing = 0.5
@@ -1281,7 +1281,6 @@ race_manager = NodePath("../RaceManager")
 [node name="CrosshairHUD" parent="." unique_id=1778288817 instance=ExtResource("22_hnc42")]
 
 [node name="Crosshair" parent="CrosshairHUD" index="0" unique_id=718711768 node_paths=PackedStringArray("player")]
-anchors_preset = 8
 player = NodePath("../../Player")
 
 [editable path="Geometry/Sector04_Descent/DescendingSwitchback/CheckpointGateway02"]
