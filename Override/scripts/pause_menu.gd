@@ -49,7 +49,7 @@ func _ready() -> void:
 	main_menu_button.disabled = false
 	main_menu_button.pressed.connect(return_to_main_menu)
 	
-	print("PAUSE MENU READY | ", get_path())
+	print_verbose("PAUSE MENU READY | ", get_path())
 
 
 func _input(event: InputEvent) -> void:

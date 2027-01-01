@@ -1393,10 +1393,10 @@ func fire_pulse() -> void:
 			pulse_impact.hide()
 			pulse_impact_remaining = 0.0
 
-		print("PULSE HIT: ", collider)
+		print_verbose("PULSE HIT: ", collider)
 
 	else:
-		print("PULSE MISSED")
+		print_verbose("PULSE MISSED")
 
 	show_pulse_beam(start, end)
 
@@ -1829,7 +1829,7 @@ func apply_dive_landing_boost(
 
 	apply_horizontal_speed_limit()
 
-	print(
+	print_verbose(
 		"DIVE LANDING | Before: %.2f | After: %.2f | Potential boost: +%.2f | Applied boost: +%.2f | Impact: %.2f m/s | Slope: %.1f | Alignment: %.2f"
 		% [
 			speed_before_boost * 3.6,

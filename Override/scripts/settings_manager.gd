@@ -279,7 +279,7 @@ func _ready() -> void:
 	apply_audio_settings()
 	apply_display_settings()
 
-	print("SETTINGS LOADED | Sensitivity: ", mouse_sensitivity)
+	print_verbose("SETTINGS LOADED | Sensitivity: ", mouse_sensitivity)
 
 
 func load_settings() -> void:
@@ -606,8 +606,8 @@ func apply_display_settings() -> void:
 		else DisplayServer.VSYNC_DISABLED
 	)
 
-	print("FPS LIMIT | ", Engine.max_fps)
-	print("VSYNC ENABLED | ", vsync_enabled)
+	print_verbose("FPS LIMIT | ", Engine.max_fps)
+	print_verbose("VSYNC ENABLED | ", vsync_enabled)
 
 func apply_window_mode() -> void:
 	set_runtime_window_mode(window_mode)
@@ -736,7 +736,7 @@ func set_runtime_window_resolution(
 
 	DisplayServer.window_set_position(centered_position)
 
-	print("WINDOW RESOLUTION | ", resolution)
+	print_verbose("WINDOW RESOLUTION | ", resolution)
 # Change only the root viewport's 3D render buffer.
 # Canvas/UI rendering and the window size remain independent.
 func apply_render_scale() -> void:
@@ -746,7 +746,7 @@ func apply_render_scale() -> void:
 	var scale_factor := float(render_scale) / 100.0
 	get_tree().root.scaling_3d_scale = scale_factor
 
-	print("RENDER SCALE | ", render_scale, "%")
+	print_verbose("RENDER SCALE | ", render_scale, "%")
 
 
 # Apply exactly one type of 3D anti-aliasing at a time.
@@ -789,7 +789,7 @@ func apply_anti_aliasing() -> void:
 	if viewport.use_taa != target_taa:
 		viewport.use_taa = target_taa
 
-	print("ANTI-ALIASING | ", ANTI_ALIASING_OPTIONS[anti_aliasing])
+	print_verbose("ANTI-ALIASING | ", ANTI_ALIASING_OPTIONS[anti_aliasing])
 
 
 # Tune the existing shadows without enabling shadow casting on any lights.
@@ -853,7 +853,7 @@ func apply_shadow_quality() -> void:
 
 	_applied_shadow_quality = shadow_quality
 
-	print(
+	print_verbose(
 		"SHADOW QUALITY | ",
 		SHADOW_QUALITY_OPTIONS[shadow_quality],
 		" | Atlas: ",
@@ -1224,3 +1224,10 @@ func is_grapple_toggle() -> bool:
 
 func is_slide_toggle() -> bool:
 	return slide_mode == ActionInputMode.TOGGLE
+
+func notify_hud_settings_changed() -> void:
+	hud_settings_changed.emit()
+
+
+func notify_accessibility_settings_changed() -> void:
+	accessibility_settings_changed.emit()

@@ -410,14 +410,14 @@ func generate_facades(all_sides: bool) -> void:
 			module_transforms
 		)
 
-	print("--- Facade Generation ---")
-	print("Modules: ", module_transforms.size())
-	print(
+	print_verbose("--- Facade Generation ---")
+	print_verbose("Modules: ", module_transforms.size())
+	print_verbose(
 		"Rendering mode: ",
 		"MultiMesh" if use_multimesh else "Scene Instances"
 	)
-	print("Generated nodes: ", container.get_child_count())
-	print("-------------------------")
+	print_verbose("Generated nodes: ", container.get_child_count())
+	print_verbose("-------------------------")
 
 func calculate_wall_transforms(
 	wall_width: float,
@@ -460,12 +460,6 @@ func calculate_wall_transforms(
 func _ready() -> void:
 	set_process(Engine.is_editor_hint())
 	request_rebuild()
-
-	print(
-		"FacadeGenerator: Editor processing enabled: ",
-		is_processing()
-	)
-
 
 func request_rebuild() -> void:
 	if not auto_generate:
@@ -544,7 +538,7 @@ func _process(delta: float) -> void:
 	if current_state == last_building_state:
 		return
 	
-	print("FacadeGenerator: Building change detected.")
+	print_verbose("FacadeGenerator: Building change detected.")
 
 	last_building_state = current_state
 
@@ -765,14 +759,14 @@ func generate_multimesh_front() -> void:
 		mesh_data
 	)
 
-	print("--- MultiMesh Generation ---")
-	print("Facade modules: ", module_transforms.size())
-	print("MultiMesh nodes: ", container.get_child_count())
-	print(
+	print_verbose("--- MultiMesh Generation ---")
+	print_verbose("Facade modules: ", module_transforms.size())
+	print_verbose("MultiMesh nodes: ", container.get_child_count())
+	print_verbose(
 		"Rendered mesh instances: ",
 		module_transforms.size() * mesh_data.size()
 	)
-	print("----------------------------")
+	print_verbose("----------------------------")
 
 func create_scene_instances(
 	container: Node3D,

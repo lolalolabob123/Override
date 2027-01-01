@@ -43,4 +43,4 @@ func update_sign() -> void:
 	sector_label.pixel_size = text_pixel_size
 
 	if not Engine.is_editor_hint():
-		print("SECTOR SIGN | ", name, " | ", sector_label.text)
+		print_verbose("SECTOR SIGN | ", name, " | ", sector_label.text)

@@ -112,7 +112,7 @@ func finish_race() -> void:
 	race_state = RaceState.FINISHED
 
 	update_race_records()
-	print("MEDAL | ", Medal.keys()[get_medal_for_time(elapsed_time)])
+	print_verbose("MEDAL | ", Medal.keys()[get_medal_for_time(elapsed_time)])
 
 	race_finished.emit(elapsed_time)
 
@@ -158,7 +158,7 @@ func reach_checkpoint(
 	checkpoint_index: int,
 	spawn: Transform3D
 ) -> void:
-	print(
+	print_verbose(
 		"CHECKPOINT ATTEMPT",
 		" | Received: ", checkpoint_index,
 		" | Expected: ", next_checkpoint,
@@ -167,22 +167,22 @@ func reach_checkpoint(
 	)
 
 	if race_state != RaceState.RACING:
-		print("CHECKPOINT REJECTED | Race not running")
+		print_verbose("CHECKPOINT REJECTED | Race not running")
 		return
 
 	if checkpoint_index != next_checkpoint:
-		print("CHECKPOINT REJECTED | Incorrect sequence")
+		print_verbose("CHECKPOINT REJECTED | Incorrect sequence")
 		return
 
 	if checkpoint_index > total_checkpoints:
-		print("CHECKPOINT REJECTED | Invalid index")
+		print_verbose("CHECKPOINT REJECTED | Invalid index")
 		return
 
 	save_checkpoint_spawn(spawn)
 
 	next_checkpoint += 1
 
-	print(
+	print_verbose(
 		"CHECKPOINT ACCEPTED | ", checkpoint_index,
 		" | Progress: ", next_checkpoint - 1,
 		"/", total_checkpoints
@@ -196,7 +196,7 @@ func all_checkpoints_completed() -> bool:
 	return next_checkpoint > total_checkpoints
 
 func complete_lap() -> void:
-	print(
+	print_verbose(
 		"LAP COMPLETION ATTEMPT",
 		" | Lap: ", current_lap,
 		" | Checkpoints: ", next_checkpoint - 1,
@@ -204,17 +204,17 @@ func complete_lap() -> void:
 	)
 
 	if race_state != RaceState.RACING:
-		print("LAP REJECTED | Race not running")
+		print_verbose("LAP REJECTED | Race not running")
 		return
 
 	if not all_checkpoints_completed():
-		print(
+		print_verbose(
 			"LAP REJECTED | Missing checkpoint ",
 			next_checkpoint
 		)
 		return
 
-	print("LAP ACCEPTED | ", current_lap)
+	print_verbose("LAP ACCEPTED | ", current_lap)
 	
 	complete_section(total_checkpoints + 1)
 
@@ -253,7 +253,7 @@ func get_record_key() -> String:
 func update_race_records() -> void:
 	var record_key := get_record_key()
 	
-	print("RACE RECORD KEY | ", record_key)
+	print_verbose("RACE RECORD KEY | ", record_key)
 
 	personal_best_save_failed = false
 
@@ -294,12 +294,12 @@ func update_race_records() -> void:
 		record_key
 	)
 
-	print(
+	print_verbose(
 		"STORED SECTION BESTS | ",
 		section_bests
 	)
 
-	print(
+	print_verbose(
 		"PB SPLITS STORED | ",
 		SaveManager.get_personal_best_sections(
 			record_key
@@ -340,7 +340,7 @@ func complete_section(section_index: int) -> void:
 		section_time
 	)
 
-	print(
+	print_verbose(
 		"LAP %d | SECTION %d | %s" % [
 			current_lap,
 			section_index,
@@ -382,7 +382,7 @@ func register_checkpoint_respawn() -> void:
 
 	checkpoint_respawn_count += 1
 
-	print(
+	print_verbose(
 		"CHECKPOINT RESPAWNS | ",
 		checkpoint_respawn_count
 	)

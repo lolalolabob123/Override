@@ -327,7 +327,7 @@ func set_selected_gate(gate_index: int) -> void:
 
 	gate_selected.emit(selected_gate_index)
 
-	print("SELECTED GATE | ", selected_gate_index)
+	print_verbose("SELECTED GATE | ", selected_gate_index)
 
 func load_map(new_map: PackedScene) -> void:
 	gate_labels.clear()
@@ -460,13 +460,13 @@ func highlight_section(section_index: int) -> void:
 			if groups.has(group_name):
 				matching_parts.append(geometry)
 			
-			print(
+			print_verbose(
 				"SECTION | ", section_index,
 				" | MATCHES: ", matching_parts.size()
 			)
 
 	for part in matching_parts:
-		print("MATCHED PART | ", part.name)
+		print_verbose("MATCHED PART | ", part.name)
 
 	for key in section_materials:
 		var geometry := key as GeometryInstance3D

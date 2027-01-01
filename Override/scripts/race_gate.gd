@@ -131,7 +131,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if not body is CharacterBody3D:
 		return
 
-	print(
+	print_verbose(
 		"GATE ENTERED | ", name,
 		" | Body: ", body.name
 	)
@@ -144,7 +144,7 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 
 	if body != player:
-		print(
+		print_verbose(
 			"GATE REJECTED | Wrong player",
 			" | Expected: ", player.get_path(),
 			" | Received: ", body.get_path()
@@ -161,7 +161,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if not is_valid_crossing_direction():
 		return
 
-	print(
+	print_verbose(
 		"GATE ACCEPTED | ", name,
 		" | Type: ", gate_type,
 		" | Index: ", checkpoint_index,
@@ -266,7 +266,7 @@ func is_valid_crossing_direction() -> bool:
 	)
 
 	if forward_speed <= minimum_forward_speed:
-		print(
+		print_verbose(
 			"GATE REJECTED | Wrong direction",
 			" | Forward speed: ", forward_speed
 		)

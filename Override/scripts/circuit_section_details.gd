@@ -49,13 +49,6 @@ func show_gate(gate_index: int) -> void:
 	section_route.text = get_section_route(section_index)
 
 	var record_key := circuit_data.get_record_key()
-	
-	print("SECTION PANEL KEY | ", record_key)
-
-	print(
-		"AVAILABLE SECTION BESTS | ",
-		SaveManager.get_section_bests(record_key)
-	)
 
 	var best_time := SaveManager.get_section_best(
 		record_key,

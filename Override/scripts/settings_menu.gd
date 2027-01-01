@@ -875,10 +875,10 @@ func apply_changes() -> bool:
 	SettingsManager.apply_display_settings()
 	
 	if hud_changed:
-		SettingsManager.hud_settings_changed.emit()
-	
+		SettingsManager.notify_hud_settings_changed()
+
 	if accessibility_changed:
-		SettingsManager.accessibility_settings_changed.emit()
+		SettingsManager.notify_accessibility_settings_changed()
 	
 	SettingsManager.performance_overlay_changed.emit(
 		SettingsManager.performance_overlay_mode
